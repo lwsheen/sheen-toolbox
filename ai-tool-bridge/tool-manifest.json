@@ -1,6 +1,6 @@
 {
   "version": "3.1",
-  "updated": "2026-10-31",
+  "updated": "2026-11-29",
   "note": "66 个顶级登记工具 + 5 个 PHA 聚合入口子页（risk-assessment / lopa-analysis / fault-tree-analysis / event-tree-analysis / bowtie-analysis，hub 页不单独占首页卡片，AI 仍可精确路由到对应标签页）+ 2 条兼容路由（已合并页的 noindex 跳转存根 fire-extinguisher-calculator / vehicle-fire-extinguisher）。查询类工具支持 ?q= 预填深链；PHA 家族支持 ?tab=（early/detail/quant/model/methods）与 ?tool=（fta/eta/bowtie/lopa）深链。 2026-10-31：occupational-risk-classification 由兼容路由升级为正式登记工具（补 standards/copyright/触发词）；environmental-impact-classification 因仅收录《名录》33 条节选，降级为 noindex 节选页并移出路由。",
   "fallback": {
     "noTool": "未匹配到专用工具。可换更具体的表述（如工具名/标准号），或前往「SHEEN环境健康安全」IMA 知识库检索法规原文。",
@@ -2106,6 +2106,34 @@
         "PPE可选配置"
       ],
       "page": "/sheen-toolbox/ppe-selector/",
+      "queryParam": "q",
+      "params": []
+    },
+    {
+      "id": "emergency-penalty-benchmark",
+      "title": "应急管理行政处罚裁量权基准查询",
+      "desc": "按《应急管理行政处罚裁量权基准》（应急管理部，2024 年 11 月）检索 233 项应急管理违法行为的裁量阶次：每项给出法律规定、处罚依据，以及 A / B / C / D 各阶次的适用条件与具体标准（罚款区间、是否停产停业整顿）。另附 7 项轻微违法可不予处罚事项清单与适用说明。适用于应急管理部门管辖范围，不含消防、矿山、地震。",
+      "descShort": "233 项违法行为 · 712 个裁量阶次 · A~D 档罚款标准比对",
+      "category": "查询",
+      "standards": [
+        "《应急管理行政处罚裁量权基准》（应急管理部，2024 年 11 月）"
+      ],
+      "copyright": "boundary",
+      "trigger": [
+        "行政处罚裁量",
+        "裁量权基准",
+        "应急管理处罚",
+        "罚款标准",
+        "罚多少",
+        "裁量阶次",
+        "从轻从重",
+        "不予处罚清单",
+        "首违不罚",
+        "安全生产法罚则",
+        "违法行为处罚",
+        "执法检查罚则"
+      ],
+      "page": "/sheen-toolbox/emergency-penalty-benchmark/",
       "queryParam": "q",
       "params": []
     }
