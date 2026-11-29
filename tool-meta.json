@@ -714,5 +714,15 @@
     "eff": "2022-01-01（GB 39800.1-2020）；2025-12-31（GB/T 12903-2025）",
     "dataUpdated": "2026-11-11",
     "released": "2026-11-11"
+  },
+  "emergency-penalty-benchmark": {
+    "hasStandard": true,
+    "standards": [
+      "《应急管理行政处罚裁量权基准》（应急管理部，2024 年 11 月）"
+    ],
+    "pub": "2024-11（应急管理部发布）",
+    "eff": "2024-11",
+    "dataUpdated": "2026-11-29",
+    "released": "2026-11-29"
   }
 }
