@@ -915,6 +915,12 @@
         <div class="filter-context" id="filterContext"></div>
     </div>
 
+    <!-- 最近更新（数据来自 tool-meta.json 的 dataUpdated，由 NEW 角标同一请求顺带渲染） -->
+    <section class="recent-updates" id="recentUpdates" aria-label="最近更新工具" hidden>
+        <h2 class="ru-title"><i class="fa-solid fa-clock-rotate-left"></i> 最近更新</h2>
+        <div class="ru-list" id="recentList"></div>
+    </section>
+
     <div class="tool-grid" id="toolGrid">
         <a href="/sheen-toolbox/safety-terms/" class="tool-card" draggable="true" data-cat="查询" data-zh-desc="GB/T 15236 征求意见稿 · 163 条 · 新增/修改标注" data-slug="safety-terms">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
@@ -1403,7 +1409,7 @@
     <div class="footer-extras">
         <div class="footer-qr">
             <div class="qr-img-wrap">
-                <img src="assets/qrcode-mp.jpg" alt="SHEEN环境健康安全公众号" id="qrImg" onerror="this.parentElement.innerHTML='<div class=qr-upload-hint><i class=fa-solid fa-qrcode></i><span>二维码加载失败</span></div>'" />
+                <img src="assets/qrcode-mp.jpg" alt="SHEEN环境健康安全公众号" id="qrImg" loading="lazy" decoding="async" onerror="this.parentElement.innerHTML='<div class=qr-upload-hint><i class=fa-solid fa-qrcode></i><span>二维码加载失败</span></div>'" />
             </div>
             <span class="qr-label"><span data-i18n="qrLabelTop">关注公众号</span><br><strong data-i18n="qrLabelBrand">SHEEN 环境健康安全</strong></span>
         </div>
@@ -1479,7 +1485,7 @@
         <div class="donate-qr-block">
           <p class="donate-qr-cap" data-i18n="donateQrCap">微信扫码支持</p>
           <div class="donate-qr-img-wrap">
-            <img src="assets/qrcode-donate.png" alt="微信收款码" onerror="this.parentElement.innerHTML='<div class=qr-upload-hint><i class=fa-solid fa-qrcode></i><span>请上传<br>收款码</span></div>'" />
+            <img src="assets/qrcode-donate.png" alt="微信收款码" loading="lazy" decoding="async" onerror="this.parentElement.innerHTML='<div class=qr-upload-hint><i class=fa-solid fa-qrcode></i><span>请上传<br>收款码</span></div>'" />
           </div>
         </div>
       </div>
@@ -1559,6 +1565,34 @@
                 // days < 0（发布日期在未来）不处理
             });
         }
+        // ===== 最近更新区块（与 NEW 角标共用 tool-meta 数据，不额外发请求）=====
+        // 按 dataUpdated 倒序取前 6 项；只展示首页确实有卡片的工具，避免指向迁移页。
+        function renderRecent(meta) {
+            var host = document.getElementById('recentUpdates');
+            var list = document.getElementById('recentList');
+            if (!host || !list) return;
+            var rows = [];
+            Object.keys(meta).forEach(function(slug) {
+                if (slug.charAt(0) === '_') return;
+                var e = meta[slug];
+                var card = document.querySelector('.tool-card[data-slug="' + slug + '"]');
+                if (!e || !e.dataUpdated || !card) return;
+                var h3 = card.querySelector('h3');
+                rows.push({ slug: slug, date: e.dataUpdated, name: h3 ? (h3.getAttribute('title') || h3.textContent) : slug });
+            });
+            rows.sort(function(a, b) { return a.date < b.date ? 1 : (a.date > b.date ? -1 : 0); });
+            rows = rows.slice(0, 6);
+            if (!rows.length) return;
+            function esc(s) {
+                return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+            }
+            list.innerHTML = rows.map(function(r) {
+                return '<a class="ru-item" href="/sheen-toolbox/' + r.slug + '/">' +
+                    '<b>' + esc(r.name) + '</b><time datetime="' + r.date + '">' + r.date + '</time></a>';
+            }).join('');
+            host.hidden = false;
+        }
         function fallbackMark() {
             FALLBACK_NEW_SLUGS.forEach(function(slug) {
                 var card = document.querySelector('.tool-card[data-slug="' + slug + '"]');
@@ -1571,7 +1605,12 @@
                 xhr.open('GET', '/sheen-toolbox/tool-meta.json', true);
                 xhr.onload = function() {
                     if (xhr.status === 200) {
-                        try { applyNew(JSON.parse(xhr.responseText)); return; } catch (e) {}
+                        try {
+                            var m = JSON.parse(xhr.responseText);
+                            applyNew(m);
+                            renderRecent(m);
+                            return;
+                        } catch (e) {}
                     }
                     fallbackMark();
                 };
@@ -2723,6 +2762,36 @@
             var r = e && e.reason ? (e.reason.message || String(e.reason)) : 'unknown';
             reportErr('Promise:' + r);
         });
+    })();
+    </script>
+
+    <!-- 首页事件埋点（P1-3）：工具卡点击 / 检索词，与工具页 share.js 里的埋点口径一致 -->
+    <script>
+    (function() {
+        var counts = {}, MAX = 5;
+        function track(cat, action, label) {
+            if (!window._hmt) return;
+            counts[cat] = (counts[cat] || 0) + 1;
+            if (counts[cat] > MAX) return;
+            try { window._hmt.push(['_trackEvent', cat, action, String(label || '').slice(0, 40)]); } catch (e) {}
+        }
+        document.addEventListener('click', function(e) {
+            var c = e.target && e.target.closest ? e.target.closest('.tool-card[data-slug]') : null;
+            if (c) track('Tool', 'click', c.getAttribute('data-slug'));
+        }, true);
+        var timer = null, last = '';
+        document.addEventListener('input', function(e) {
+            var el = e.target;
+            if (!el || el.id !== 'toolSearch') return;
+            var v = (el.value || '').trim();
+            if (v.length < 2) return;
+            clearTimeout(timer);
+            timer = setTimeout(function() {
+                if (v === last) return;
+                last = v;
+                track('Search', 'term', 'home|' + v.slice(0, 20));
+            }, 800);
+        }, true);
     })();
     </script>
 
