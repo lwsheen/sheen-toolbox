@@ -107,6 +107,9 @@
             });
             wrap.appendChild(btn);
 
+            // 结果链接按钮（P1-2）由 ensureResultLink() 在深链脚本就绪后补挂，
+            // 因为 deeplink.js 带 defer，DOMContentLoaded 时可能还没执行完。
+
             // 挂载点优先级：标准块 .tool-meta 之前（置于标准号信息上方）>
             // 静态 footer 之前 > main 末尾 > body 末尾（兜底无 .tool-meta 的页）。
             var tm = document.querySelector('.tool-meta');
@@ -125,10 +128,143 @@
         } catch (e) { /* 静默失败，不阻塞页面 */ }
     }
 
+    // —— 基础事件埋点（P1-3）——
+    // 只 push 到百度统计队列 _hmt（脚本未加载时数组也在，安全）；每类每页最多 5 次，避免刷屏。
+    // 检索词做 800ms 防抖并截断到 20 字符，不记录完整输入。
+    function initAnalytics() {
+        var MAX = 5, counts = {};
+        function track(cat, action, label) {
+            if (!window._hmt) return;
+            counts[cat] = (counts[cat] || 0) + 1;
+            if (counts[cat] > MAX) return;
+            try { window._hmt.push(['_trackEvent', cat, action, String(label || '').slice(0, 40)]); } catch (e) { }
+        }
+        var slug = (location.pathname.split('/').filter(Boolean).pop() || 'home');
+        document.addEventListener('click', function (e) {
+            var t = e.target;
+            if (!t || !t.closest) return;
+            var card = t.closest('.tool-card[data-slug]');
+            if (card) { track('Tool', 'click', card.getAttribute('data-slug')); return; }
+            var el = t.closest('button, a.btn, [role="button"]');
+            if (!el) return;
+            var text = (el.textContent || '').trim().replace(/\s+/g, ' ');
+            var cls = el.className || '';
+            if (/导出|下载|打印|复制结果|excel|copy/i.test(text + ' ' + cls)) {
+                track('Export', 'click', slug + '|' + text);
+            } else if (/计算|生成|分析|评估|查询|诊断|判定|开始|检测/i.test(text)) {
+                track('Calc', 'click', slug + '|' + text);
+            }
+        }, true);
+
+        var timer = null, last = '';
+        document.addEventListener('input', function (e) {
+            var el = e.target;
+            if (!el || el.tagName !== 'INPUT') return;
+            var key = (el.id || '') + ' ' + (el.className || '') + ' ' + (el.getAttribute('placeholder') || '');
+            if (!/search|keyword|query|搜索|检索|关键字|关键词|查/i.test(key)) return;
+            var v = (el.value || '').trim();
+            if (v.length < 2) return;
+            clearTimeout(timer);
+            timer = setTimeout(function () {
+                if (v === last) return;
+                last = v;
+                track('Search', 'term', slug + '|' + v.slice(0, 20));
+            }, 800);
+        }, true);
+    }
+
+    // —— 结果链接按钮（P1-2）——
+    // 只在通用深链脚本就绪后补挂；点击复制带 f_ 参数的 URL，对方打开即复现填写状态。
+    function ensureResultLink() {
+        try {
+            if (typeof window.sheenResultLink !== 'function') return;
+            var wrap = document.querySelector('.share-action');
+            if (!wrap || wrap.querySelector('.js-result-link')) return;
+            var btn = document.createElement('button');
+            btn.className = 'btn btn-outline js-result-link';
+            btn.innerHTML = '<i class="fa-solid fa-link"></i> 复制结果链接';
+            btn.addEventListener('click', function () {
+                var url = window.sheenResultLink();
+                var done = function () { showToast('结果链接已复制'); };
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(url).then(done, function () { prompt('复制此链接：', url); });
+                } else {
+                    prompt('复制此链接：', url);
+                }
+            });
+            wrap.appendChild(btn);
+        } catch (e) { /* 静默 */ }
+    }
+
+    // —— 相关工具（P1-1）——
+    // 数据来自 assets/related-tools.js（window.SHEEN_RELATED），按当前页面 slug 取 top3。
+    // 插在 .tool-meta 之前，紧邻分享按钮下方；纯静态链接，无脚本依赖。
+    function ensureRelatedTools() {
+        try {
+            if (document.querySelector('.related-tools')) return;
+            var data = window.SHEEN_RELATED;
+            if (!data) return;
+            var seg = location.pathname.split('/').filter(Boolean);
+            var slug = seg[seg.length - 1] || '';
+            var items = data[slug];
+            if (!items || !items.length) return;
+
+            var box = document.createElement('div');
+            box.className = 'related-tools';
+            var h = document.createElement('div');
+            h.className = 'rt-title';
+            h.innerHTML = '<i class="fa-solid fa-link"></i> 相关工具';
+            box.appendChild(h);
+
+            var list = document.createElement('div');
+            list.className = 'rt-list';
+            items.forEach(function (it) {
+                var a = document.createElement('a');
+                a.href = '/sheen-toolbox/' + it.slug + '/';
+                a.className = 'rt-item';
+                var nm = document.createElement('b');
+                nm.textContent = it.name;
+                var cat = document.createElement('span');
+                cat.textContent = it.cat;
+                a.appendChild(nm);
+                a.appendChild(cat);
+                list.appendChild(a);
+            });
+            box.appendChild(list);
+
+            var tm = document.querySelector('.tool-meta');
+            if (tm && tm.parentNode) {
+                tm.parentNode.insertBefore(box, tm);
+            } else {
+                var footer = document.querySelector('.sheen-footer');
+                if (footer && footer.parentNode) footer.parentNode.insertBefore(box, footer);
+                else {
+                    var mount = document.querySelector('main') || document.querySelector('.content-area');
+                    if (mount) mount.appendChild(box);
+                    else document.body.appendChild(box);
+                }
+            }
+        } catch (e) { /* 静默失败，不阻塞页面 */ }
+    }
+
     function initEnhancements() {
         function run() {
             ensureDisclaimer();
             ensureShareBtn();
+            initAnalytics();
+            // related-tools.js 加了 defer，DOMContentLoaded 时不一定已执行；
+            // 用短暂延迟轮询等待数据就绪，最多 2 秒。
+            var tries = 0;
+            (function waitDeps() {
+                ensureResultLink();
+                // 相关工具与结果链接各自独立等待：有的页面已有自有深链、不加载 deeplink.js，
+                // 若把两者绑在同一个条件上，相关工具会被白等 2 秒（巡检 1.5s 内看不到）。
+                if (window.SHEEN_RELATED) ensureRelatedTools();
+                if ((window.SHEEN_RELATED && window.sheenResultLink) || tries++ > 20) {
+                    ensureRelatedTools();
+                    ensureResultLink();
+                } else setTimeout(waitDeps, 100);
+            })();
         }
         if (document.readyState === 'loading') {
             document.addEventListener('DOMContentLoaded', run);
