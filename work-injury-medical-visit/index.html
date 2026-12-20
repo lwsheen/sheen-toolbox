@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head data-seo="sheen">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="工伤职工跨省异地就医备案办事清单：四类红线、三类人员判定、直接结算与手工报销备案、四个线上入口、填表关键、八步办理流程、材料清单、结算范围与关键时间节点，可勾选可打印 — SHEEN Toolbox">
+    <title>工伤异地就医备案清单 — SHEEN Toolbox</title>
+    <meta property="og:title" content="工伤异地就医备案清单 | SHEEN Toolbox">
+    <meta property="og:description" content="2026年11月1日起手工报销备案也能线上办：谁能在异地就医、怎么办备案、去哪办、能报什么，一页纸清单照着勾就能办完">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://lwsheen.pages.dev/sheen-toolbox/work-injury-medical-visit/">
+    <meta property="og:image" content="https://lwsheen.pages.dev/sheen-toolbox/assets/share/work-injury-medical-visit.png">
+    <link rel="canonical" href="https://lwsheen.pages.dev/sheen-toolbox/work-injury-medical-visit/">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"工伤异地就医备案清单","url":"https://lwsheen.pages.dev/sheen-toolbox/work-injury-medical-visit/","description":"依据人社厅函〔2026〕102号、人社部发〔2025〕17号整理：跨省异地就医备案的人员判定、备案类型、线上入口、填表关键、八步流程、材料与结算范围，可勾选可打印","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"zh-CN","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"publisher":{"@type":"Organization","name":"SHEEN Toolbox"}}</script>
+
+    <link rel="stylesheet" href="/sheen-toolbox/assets/fa/all.min.css">
+    <link rel="stylesheet" href="/sheen-toolbox/common.css">
+
+    <style>
+        .wim-wrap { max-width: 940px; margin: 0 auto; }
+        .wim-toolbar { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin:0 0 16px; }
+        .wim-progress { font-size:13px; color:var(--text-secondary); margin-left:auto; }
+        .wim-progress b { color:var(--brand-red); font-size:16px; }
+        .wim-sec { background:var(--white); border:1px solid var(--border); border-radius:var(--radius-md); padding:16px 18px; margin-bottom:14px; }
+        .wim-sec h2 { font-size:16px; color:var(--brand-red); margin:0 0 12px; display:flex; align-items:center; gap:8px; }
+        .wim-sec h2 .n { display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; border-radius:50%; background:var(--brand-red); color:#fff; font-size:13px; flex:0 0 auto; }
+        .wim-redline { background:var(--brand-red-light); border:1px solid var(--brand-red); border-radius:var(--radius-md); padding:14px 18px; margin-bottom:16px; }
+        .wim-redline h2 { font-size:16px; color:var(--brand-red); margin:0 0 10px; }
+        .wim-redline ol { margin:0; padding-left:22px; }
+        .wim-redline li { font-size:13.5px; line-height:1.8; color:var(--text-primary); margin-bottom:4px; }
+        .wim-table { width:100%; border-collapse:collapse; table-layout:fixed; font-size:13px; }
+        .wim-table th, .wim-table td { border:1px solid var(--border); padding:8px 10px; vertical-align:top; word-break:break-word; line-height:1.6; }
+        .wim-table thead th { background:var(--brand-red); color:#fff; text-align:left; font-weight:700; }
+        .wim-table tbody tr:nth-child(even) td { background:var(--bg-page); }
+        .wim-table .c1 { width:20%; }
+        .wim-table .c2 { width:80%; }
+        .wim-table .cno { width:7%; text-align:center; color:var(--text-secondary); font-weight:700; }
+        .wim-note { font-size:12px; color:var(--text-secondary); margin-top:10px; line-height:1.7; }
+        .wim-steps { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:8px; }
+        .wim-step { display:flex; gap:10px; align-items:flex-start; padding:10px 12px; border:1px solid var(--border); border-radius:var(--radius-sm); font-size:13px; line-height:1.6; cursor:pointer; background:var(--white); }
+        .wim-step.done { background:var(--brand-red-light); border-color:var(--brand-red); }
+        .wim-step.done .wim-step-t { text-decoration:line-through; color:var(--text-secondary); }
+        .wim-step input { margin-top:3px; accent-color:var(--brand-red); flex:0 0 auto; }
+        .wim-step .sn { font-weight:800; color:var(--brand-red); flex:0 0 auto; }
+        .wim-entry { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:10px; }
+        .wim-entry label { display:flex; gap:8px; align-items:flex-start; padding:12px; border:1px solid var(--border); border-radius:var(--radius-sm); font-size:13px; cursor:pointer; }
+        .wim-entry input { accent-color:var(--brand-red); margin-top:2px; }
+        .wim-timeline { display:flex; flex-direction:column; gap:8px; }
+        .wim-tl-item { display:flex; gap:14px; align-items:flex-start; }
+        .wim-tl-date { flex:0 0 120px; font-weight:700; color:var(--brand-red); font-size:13px; }
+        .wim-tl-txt { font-size:13px; line-height:1.65; color:var(--text-primary); }
+        .wim-disclaimer { font-size:12px; color:var(--text-secondary); line-height:1.75; margin-top:8px; }
+        @media print {
+            .wim-toolbar, .breadcrumb, .sheen-footer, .print-time, .no-print { display:none !important; }
+            .wim-sec, .wim-redline { break-inside:avoid; page-break-inside:avoid; }
+            body { font-size:11pt; }
+            @page { size:A4; margin:14mm; }
+        }
+        @media (max-width:600px){
+            .wim-table .c1,.wim-table .c2{ width:auto; }
+            .wim-tl-date{ flex-basis:92px; }
+        }
+    </style>
+    <!-- Baidu Tongji -->
+    <script>
+    var _hmt = _hmt || [];
+    (function() {
+      var hm = document.createElement("script");
+      hm.src = "https://hm.baidu.com/hm.js?9b8c3df212619adec1f70f01695f4160";
+      var s = document.getElementsByTagName("script")[0];
+      s.parentNode.insertBefore(hm, s);
+      if (location.hostname.indexOf("github.io") >= 0) {
+        var hm2 = document.createElement("script");
+        hm2.src = "https://hm.baidu.com/hm.js?5ceec8bd8bf10bd9d1f4ddceaebdae6f";
+        s.parentNode.insertBefore(hm2, s);
+      }
+    })();
+    </script>
+    <link rel="icon" href="/sheen-toolbox/favicon.ico" type="image/x-icon">
+    <link rel="icon" type="image/png" sizes="192x192" href="/sheen-toolbox/assets/icon-192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/sheen-toolbox/assets/icon-512.png">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SHEEN Toolbox","item":"https://lwsheen.pages.dev/sheen-toolbox/"},{"@type":"ListItem","position":2,"name":"工伤异地就医备案清单","item":"https://lwsheen.pages.dev/sheen-toolbox/work-injury-medical-visit/"}]}</script>
+    <script src="/sheen-toolbox/assets/related-tools.js" defer></script>
+    <script src="/sheen-toolbox/assets/deeplink.js" defer></script>
+</head>
+<body>
+
+    <div class="breadcrumb">
+        <a href="/sheen-toolbox/"><i class="fa-solid fa-arrow-left"></i> 返回首页</a>
+        <span> / 工伤异地就医备案清单</span>
+    </div>
+
+    <main class="app-container container-calc">
+        <div class="wim-wrap">
+        <h1 class="page-title">工伤异地就医备案清单 <i class="fa-solid fa-file-circle-check"></i></h1>
+        <p class="page-subtitle" style="margin-bottom:18px;">跨省异地就医，照着勾就能办完 · 依据人社厅函〔2026〕102号，<b>2026年11月1日起手工报销备案纳入线上办理</b></p>
+
+        <div class="wim-toolbar no-print">
+            <button type="button" class="btn btn-primary" onclick="window.print()"><i class="fa-solid fa-print"></i> 打印 / 存PDF</button>
+            <button type="button" class="btn" onclick="wimCheckAll(true)"><i class="fa-solid fa-check-double"></i> 全部勾选</button>
+            <button type="button" class="btn" onclick="wimCheckAll(false)"><i class="fa-solid fa-eraser"></i> 清除勾选</button>
+            <span class="wim-progress">已确认 <b id="wimDone">0</b> / <span id="wimTotal">0</span> 项</span>
+        </div>
+
+        <div class="wim-redline">
+            <h2><i class="fa-solid fa-triangle-exclamation"></i> 先记住四条，办错就得重来</h2>
+            <ol>
+                <li><b>先备案、后就医</b>：原则上就医前完成备案；突发工伤或工伤复发可先就医、后补办。</li>
+                <li><b>必须去协议机构</b>：备案后到省外工伤保险协议机构就医；非协议机构费用不予直接结算。</li>
+                <li><b>手工报销也能线上办</b>：2026年11月1日起，手工报销备案纳入全国统一线上渠道，不用再跑参保地窗口。</li>
+                <li><b>机构名单先查两库</b>：全国工伤保险协议机构库、跨省直接结算协议机构库，机构变动3个工作日内更新。</li>
+            </ol>
+        </div>
+
+        <section class="wim-sec">
+            <h2><span class="n">1</span> 先判断你属于哪一类</h2>
+            <table class="wim-table">
+                <thead><tr><th>人员类型</th><th>判定条件</th></tr></thead>
+                <tbody>
+                    <tr><td class="c1">异地长期居住（工作）</td><td class="c2">在参保省外居住或工作半年（含）及以上，且符合参保地异地就医、康复、辅助器具配置要求</td></tr>
+                    <tr><td class="c1">异地转诊转院</td><td class="c2">参保地协议机构因医疗技术和设备不能诊治或配置，符合参保地转诊转院要求，需转往省外就医</td></tr>
+                    <tr><td class="c1">异地配置辅助器具</td><td class="c2">需跨省配置辅助器具，按参保地规定提供转诊意见或异地居住（工作）佐证</td></tr>
+                </tbody>
+            </table>
+            <div class="wim-note">前提：已参加工伤保险，并完成工伤认定、工伤复发确认、工伤康复确认或辅助器具配置确认。还没做认定的，先办认定，别急着备案。</div>
+        </section>
+
+        <section class="wim-sec">
+            <h2><span class="n">2</span> 办哪种备案（11月1日的变化）</h2>
+            <table class="wim-table">
+                <thead><tr><th>备案类型</th><th>怎么变</th></tr></thead>
+                <tbody>
+                    <tr><td class="c1">直接结算备案</td><td class="c2">原已可线上办理。备案到就医地市或直辖市，可在就医地所有开通跨省直接结算的协议机构结算</td></tr>
+                    <tr><td class="c1">手工报销备案</td><td class="c2"><b>本次新增线上办理。</b>异地长期居住（工作）、转诊转院工伤职工（含职业伤害人员）门诊、住院费用手工报销备案纳入线上</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="wim-sec">
+            <h2><span class="n">3</span> 四个线上入口（任选其一）</h2>
+            <div class="wim-entry">
+                <label><input type="checkbox" class="wim-cb"> 国家社会保险公共服务平台</label>
+                <label><input type="checkbox" class="wim-cb"> 全国人社政务服务平台</label>
+                <label><input type="checkbox" class="wim-cb"> 电子社保卡（手机端）</label>
+                <label><input type="checkbox" class="wim-cb"> 掌上12333APP（手机端）</label>
+            </div>
+            <div class="wim-note">均设有"工伤保险跨省异地就医备案申请"服务事项。线下参保地经办窗口仍为备用渠道，有条件省份还有本省线上入口。</div>
+        </section>
+
+        <section class="wim-sec">
+            <h2><span class="n">4</span> 填表关键：备案到哪、填几家机构</h2>
+            <table class="wim-table">
+                <thead><tr><th>情形</th><th>填法</th></tr></thead>
+                <tbody>
+                    <tr><td class="c1">异地长期居住（工作）·手工报销</td><td class="c2">原则上备案到就医地市或直辖市，参保地有特殊规定的从其规定</td></tr>
+                    <tr><td class="c1">转诊转院·申请单有拟转入机构</td><td class="c2">在备案表中准确填写该协议机构信息</td></tr>
+                    <tr><td class="c1">转诊转院·申请单无拟转入机构</td><td class="c2">在就医地选择1—2家工伤保险协议机构</td></tr>
+                    <tr><td class="c1">突发工伤／工伤复发紧急就医</td><td class="c2">可先就医、后补办备案；费用按规定直接结算或回参保地手工报销</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="wim-sec">
+            <h2><span class="n">5</span> 办事步骤（照着勾）</h2>
+            <div class="wim-steps" id="wimSteps">
+                <label class="wim-step"><input type="checkbox" class="wim-cb"><span class="sn">1</span><span class="wim-step-t">确认工伤认定／复发／康复／辅助器具配置状态已完成</span></label>
+                <label class="wim-step"><input type="checkbox" class="wim-cb"><span class="sn">2</span><span class="wim-step-t">判断人员类型，确定备案到就医地还是填具体机构</span></label>
+                <label class="wim-step"><input type="checkbox" class="wim-cb"><span class="sn">3</span><span class="wim-step-t">通过两库或四个线上入口查询就医地协议机构名单</span></label>
+                <label class="wim-step"><input type="checkbox" class="wim-cb"><span class="sn">4</span><span class="wim-step-t">在就医前通过线上入口提交备案申请（紧急情况可后补）</span></label>
+                <label class="wim-step"><input type="checkbox" class="wim-cb"><span class="sn">5</span><span class="wim-step-t">备齐材料，按要求上传或窗口提交</span></label>
+                <label class="wim-step"><input type="checkbox" class="wim-cb"><span class="sn">6</span><span class="wim-step-t">跟踪审核：原则上5个工作日内办结并告知；不通过须注明原因</span></label>
+                <label class="wim-step"><input type="checkbox" class="wim-cb"><span class="sn">7</span><span class="wim-step-t">持社会保障卡（含电子社保卡）到协议机构就医，主动表明身份</span></label>
+                <label class="wim-step"><input type="checkbox" class="wim-cb"><span class="sn">8</span><span class="wim-step-t">直接结算或按规定回参保地手工报销；保留就医、费用凭证</span></label>
+            </div>
+        </section>
+
+        <section class="wim-sec">
+            <h2><span class="n">6</span> 材料清单</h2>
+            <table class="wim-table">
+                <thead><tr><th>情形</th><th>需备材料</th></tr></thead>
+                <tbody>
+                    <tr><td class="c1">异地长期居住（工作）</td><td class="c2">备案表 + 异地长期居住佐证或常驻异地工作佐证</td></tr>
+                    <tr><td class="c1">异地转诊转院</td><td class="c2">备案表 + 参保省规定的协议机构转诊转院意见</td></tr>
+                    <tr><td class="c1">异地配置辅助器具</td><td class="c2">备案表 + 转诊意见／异地居住（工作）佐证</td></tr>
+                    <tr><td class="c1">紧急补办</td><td class="c2">工伤认定书等身份信息材料，按参保地要求补正</td></tr>
+                </tbody>
+            </table>
+            <div class="wim-note">表单：《工伤保险跨省异地就医（康复）直接结算备案表》《工伤保险跨省异地配置辅助器具直接结算备案表》；手工报销用表见人社厅函〔2026〕102号附件。具体以参保地经办机构要求为准。</div>
+        </section>
+
+        <section class="wim-sec">
+            <h2><span class="n">7</span> 能直接结算什么、不能结算什么</h2>
+            <table class="wim-table">
+                <thead><tr><th>类别</th><th>范围</th></tr></thead>
+                <tbody>
+                    <tr><td class="c1">纳入直接结算</td><td class="c2">无第三方责任的住院工伤医疗费、住院工伤康复费、辅助器具配置费。医疗／康复执行就医地目录与标准，辅助器具执行参保地目录</td></tr>
+                    <tr><td class="c1">需回参保地报销</td><td class="c2">住院伙食补助费、异地转诊转院交通食宿费——由参保地经办机构按参保地政策审核报销</td></tr>
+                    <tr><td class="c1">不予支付</td><td class="c2">治疗非工伤费用、超标准／超目录／不符合诊疗常规费用；未按规定备案或在非协议机构发生的费用不予直接结算</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="wim-sec">
+            <h2><span class="n">8</span> 关键时间节点</h2>
+            <div class="wim-timeline">
+                <div class="wim-tl-item"><span class="wim-tl-date">2025-04-01</span><span class="wim-tl-txt">人社部发〔2025〕17号实施，全部地级市开展跨省异地就医直接结算</span></div>
+                <div class="wim-tl-item"><span class="wim-tl-date">2026 年底</span><span class="wim-tl-txt">原试点地区50%、新纳入地区30%以上三级协议机构支持跨省直接结算；各省50%以上康复和辅助器具配置协议机构支持</span></div>
+                <div class="wim-tl-item"><span class="wim-tl-date">2026-11-01</span><span class="wim-tl-txt">人社厅函〔2026〕102号执行，手工报销备案线上办理正式上线</span></div>
+                <div class="wim-tl-item"><span class="wim-tl-date">"十五五"末</span><span class="wim-tl-txt">原则上全部地区所有三级工伤协议医疗机构均支持跨省直接结算</span></div>
+            </div>
+        </section>
+
+        <section class="wim-sec">
+            <h2><span class="n">9</span> 一句话收尾</h2>
+            <p style="font-size:14px;line-height:1.8;margin:0;"><b>先认定、再分类、后备案、去协议机构。</b>顺序对了，就能少跑一趟。各地备案有效期、材料要求、经办口径以参保地及参保省规定为准；浙江等地已转发落地，具体表单名称按当地最新要求执行。</p>
+        </section>
+
+        <section class="tool-meta" data-toolmeta="sheen">
+            <div class="tm-head">
+                <span class="tm-std-code">人社厅函〔2026〕102号</span>
+                <span class="tm-std-code">人社部发〔2025〕17号</span>
+                <span class="tm-std-name">《关于推进工伤保险跨省异地就医备案管理有关工作的通知》等</span>
+            </div>
+            <div class="tm-line"><span class="tm-dt"><i>发布</i><span class="tm-dt-val">2026-08-13 / 2025-04-10</span></span><span class="tm-sep">·</span><span class="tm-dt"><i>实施</i><span class="tm-dt-val">2026-11-01 / 2025-04-01</span></span><span class="tm-sep">·</span><span class="tm-dt"><i>更新</i><span class="tm-dt-val">2026-12-20</span></span></div>
+        </section>
+
+        <p class="wim-disclaimer">本清单依据人社厅函〔2026〕102号、人社部发〔2025〕17号整理，供工伤职工及经办人办事自查使用，不替代官方办事指南与经办机构答复。勾选状态仅本机临时保存，刷新后不保留。</p>
+
+        </div>
+    </main>
+
+    <footer class="sheen-footer">
+        <img src="../assets/sheen-logo.png" alt="SHEEN Toolbox" class="sheen-logo-sm"> &nbsp;<strong>SHEEN Toolbox</strong> · 工伤异地就医备案清单
+    </footer>
+
+    <div class="print-time" id="printTime"></div>
+
+    <script>
+    (function(){
+        var cbs = document.querySelectorAll('.wim-cb');
+        var done = document.getElementById('wimDone');
+        var total = document.getElementById('wimTotal');
+        function upd(){
+            var d = document.querySelectorAll('.wim-cb:checked').length;
+            done.textContent = d;
+            cbs.forEach(function(cb){
+                var step = cb.closest('.wim-step');
+                if (step) step.classList.toggle('done', cb.checked);
+            });
+        }
+        if (total) total.textContent = cbs.length;
+        cbs.forEach(function(cb){ cb.addEventListener('change', upd); });
+        window.wimCheckAll = function(on){
+            cbs.forEach(function(cb){ cb.checked = on; });
+            upd();
+        };
+        upd();
+    })();
+    </script>
+
+    <script src="/sheen-toolbox/assets/i18n.js"></script>
+    <script src="/sheen-toolbox/assets/share.js"></script>
+    <script src="/sheen-toolbox/assets/print-preview.js"></script>
+    <script>if (typeof initPrintPreview === 'function') initPrintPreview();</script>
+</body>
+</html>
