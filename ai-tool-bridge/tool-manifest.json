@@ -183,25 +183,33 @@
       "filterFns": []
     },
     {
-      "id": "electrical-safety-checklist",
-      "title": "用电安全检查表",
-      "desc": "覆盖变配电室、配电箱、线路敷设、照明插座、移动设备、接地等电位、临时用电、标识消防、用电管理九大类，可按场所实际增减检查项目。",
-      "descShort": "按GB/T 13869查用电安全九大类",
+      "id": "electrical-safety",
+      "title": "电气安全检查工具",
+      "desc": "电气安全检查三表合一：用电安全检查表（GB/T 13869-2026）、施工现场临时用电检查表（JGJ/T 46-2024）、手持式电动工具检查记录表（GB/T 3787-2017），页面内 Tab 切换。",
+      "descShort": "用电/临时用电/手持电动工具三表合一",
       "category": "其他",
       "standards": [
-        "GB/T 13869-2026《用电安全导则》及电气安全检查相关规范"
+        "GB/T 13869-2026《用电安全导则》及电气安全检查相关规范",
+        "JGJ/T 46-2024 建筑与市政工程施工现场临时用电安全技术标准",
+        "GB/T 3787-2017《手持式电动工具的管理、使用、检查和维修安全技术规程》"
       ],
       "copyright": "boundary",
       "trigger": [
-        "用电安全",
-        "电气安全",
         "临时用电",
-        "配电",
+        "临时用电检查表",
+        "手持式电动工具检查记录表",
+        "手持电动工具",
+        "接地",
+        "漏电",
+        "用电安全",
+        "用电安全检查表",
+        "电工持证",
+        "电气安全",
         "电气检查",
-        "漏电"
+        "配电"
       ],
-      "page": "/sheen-toolbox/electrical-safety-checklist/",
-      "queryParam": null,
+      "page": "/sheen-toolbox/electrical-safety/",
+      "queryParam": "tab",
       "params": []
     },
     {
@@ -1212,28 +1220,6 @@
       "filterFns": []
     },
     {
-      "id": "power-tool-inspection",
-      "title": "手持式电动工具检查记录表",
-      "desc": "依据 GB/T 3787—2026《手持式电动工具的管理、使用、检查和维修安全技术要求》附录 A 编制。",
-      "descShort": "按GB/T 3787检查手持电动工具",
-      "category": "其他",
-      "standards": [
-        "GB/T 3787-2017《手持式电动工具的管理、使用、检查和维修安全技术规程》"
-      ],
-      "copyright": "boundary",
-      "trigger": [
-        "手持电动工具",
-        "电动工具",
-        "I类",
-        "II类",
-        "检查表",
-        "手持式电动工具检查记录表"
-      ],
-      "page": "/sheen-toolbox/power-tool-inspection/",
-      "queryParam": null,
-      "params": []
-    },
-    {
       "id": "pssr-checklist",
       "title": "PSSR 开车前安全审查检查表",
       "desc": "PSSR 开车前安全审查检查表",
@@ -1714,28 +1700,6 @@
       "params": []
     },
     {
-      "id": "temporary-power-checklist",
-      "title": "施工现场临时用电检查表",
-      "desc": "依据 JGJ/T 46-2024《建筑与市政工程施工现场临时用电安全技术标准》· 覆盖开关箱、漏电保护、接地保护、线路敷设、箱体管理、电工持证等检查项,三态判定 + 一键导出。",
-      "descShort": "按JGJ/T 46查临时用电安全",
-      "category": "其他",
-      "standards": [
-        "JGJ/T 46-2024 建筑与市政工程施工现场临时用电安全技术标准"
-      ],
-      "copyright": "boundary",
-      "trigger": [
-        "临时用电检查",
-        "施工用电",
-        "现场用电",
-        "临时线路",
-        "检查表",
-        "施工现场临时用电"
-      ],
-      "page": "/sheen-toolbox/temporary-power-checklist/",
-      "queryParam": null,
-      "params": []
-    },
-    {
       "id": "three-in-one-checklist",
       "title": "三合一场所火灾隐患排查表",
       "desc": "依据 GB 50016《建筑设计防火规范》、GB 50140《建筑灭火器配置设计规范》、GB 50116《火灾自动报警系统设计规范》等消防技术标准。\n            检查住宿与生产、储存、经营等用途混合设置的\"三合一\"场所火灾隐患。",
@@ -2136,6 +2100,31 @@
       "page": "/sheen-toolbox/emergency-penalty-benchmark/",
       "queryParam": "q",
       "params": []
+    },
+    {
+      "id": "work-injury-medical-visit",
+      "title": "工伤异地就医备案清单",
+      "desc": "跨省异地就医备案办事清单：依据人社厅函〔2026〕102号与人社部发〔2025〕17号，给出四类红线、三类人员判定（长期居住/转诊转院/配置辅助器具）、直接结算与手工报销备案、四个线上入口、填表关键、八步办理流程、材料清单、结算范围与关键时间节点，可勾选可打印。",
+      "descShort": "2026-11-1起手工报销备案线上办 · 三类人员 · 四入口 · 八步流程",
+      "category": "办理",
+      "standards": [
+        "人社厅函〔2026〕102号",
+        "人社部发〔2025〕17号"
+      ],
+      "copyright": "boundary",
+      "trigger": [
+        "工伤异地就医",
+        "异地就医备案",
+        "工伤跨省就医",
+        "手工报销备案",
+        "直接结算备案",
+        "工伤备案怎么办",
+        "异地就医去哪备案",
+        "工伤报销异地",
+        "协议机构",
+        "转诊转院工伤",
+        "工伤职工外地看病"
+      ]
     }
   ]
 }
