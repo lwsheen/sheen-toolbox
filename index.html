@@ -20,16 +20,16 @@
     <link rel="icon" type="image/png" sizes="512x512" href="/sheen-toolbox/assets/icon-512.png">
 
     <title>SHEEN Toolbox · 环境健康安全专业工具箱</title>
-    <meta name="description" content="EHS  专业计算、查询与分析工具集 · 68 款免费在线工具">
+    <meta name="description" content="EHS  专业计算、查询与分析工具集 · 67 款免费在线工具">
     <meta property="og:title" content="SHEEN Toolbox · 环境健康安全专业工具箱">
-    <meta property="og:description" content="EHS 专业计算、查询与分析工具集 · 68 款免费在线工具">
+    <meta property="og:description" content="EHS 专业计算、查询与分析工具集 · 67 款免费在线工具">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="zh_CN">
     <meta property="og:locale:alternate" content="en_US">
     <meta property="og:url" content="https://lwsheen.pages.dev/sheen-toolbox/">
     <meta property="og:image" content="https://lwsheen.pages.dev/sheen-toolbox/assets/share/home.png">
     <link rel="canonical" href="https://lwsheen.pages.dev/sheen-toolbox/">
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "SHEEN Toolbox · 环境健康安全专业工具箱", "url": "https://lwsheen.pages.dev/sheen-toolbox/", "description": "EHS 专业计算、查询与分析工具集 · 68 款免费在线工具", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "zh-CN", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}, "publisher": {"@type": "Organization", "name": "SHEEN Toolbox"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "SHEEN Toolbox · 环境健康安全专业工具箱", "url": "https://lwsheen.pages.dev/sheen-toolbox/", "description": "EHS 专业计算、查询与分析工具集 · 67 款免费在线工具", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "zh-CN", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}, "publisher": {"@type": "Organization", "name": "SHEEN Toolbox"}}</script>
 
     <link rel="stylesheet" href="/sheen-toolbox/assets/fa/all.min.css" />
 <link rel="stylesheet" href="/sheen-toolbox/common.css">
@@ -910,6 +910,7 @@
             <button type="button" class="chip" data-cat="查询" data-i18n="catQuery" aria-pressed="false">查询</button>
             <button type="button" class="chip" data-cat="分析" data-i18n="catAnalysis" aria-pressed="false">分析</button>
             <button type="button" class="chip" data-cat="检查" data-i18n="catInspect" aria-pressed="false">检查</button>
+            <button type="button" class="chip" data-cat="办理" data-i18n="catHandle" aria-pressed="false">办理</button>
         </div>
         <div class="filter-hint"><span data-i18n="filterHintPre">拖动卡片可自定义顺序 · </span><a id="resetOrder">重置顺序</a><button type="button" id="editOrderToggle" class="edit-toggle" style="display:none">排序</button><span data-i18n="filterHintMid"> · 当前显示 </span><b id="visCount">0</b><span data-i18n="filterHintPost"> 个</span></div>
         <div class="filter-context" id="filterContext"></div>
@@ -999,6 +1000,12 @@
             <div class="tool-icon"><i class="fa-solid fa-calendar-check"></i></div>
             <div class="card-text"><h3 title="安全生产天数计算器">安全生产天数计算器</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
+        </a>
+        <a href="/sheen-toolbox/work-injury-medical-visit/" class="tool-card" draggable="true" data-cat="办理" data-zh-title="工伤异地就医备案清单" data-zh-desc="人社厅函〔2026〕102号 · 异地就医备案一页纸清单 2026-11-1起手工报销备案线上办 · 三类人员 · 四入口 · 八步流程" data-slug="work-injury-medical-visit">
+            <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
+            <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
+            <div class="tool-icon"><i class="fa-solid fa-file-circle-check"></i></div>
+            <div class="card-text"><h3 title="工伤异地就医备案清单">工伤异地就医备案清单</h3></div>
         </a>
         <a href="/sheen-toolbox/work-injury-calculator/" class="tool-card" draggable="true" data-cat="计算" data-zh-desc="依据《工伤保险条例》估算赔偿" data-slug="work-injury-calculator">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
@@ -1189,25 +1196,11 @@
             <div class="card-text"><h3 title="碳足迹计算器">碳足迹计算器</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
-        <a href="/sheen-toolbox/power-tool-inspection/" class="tool-card" draggable="true" data-cat="检查" data-zh-desc="GB/T 3787 绝缘标准" data-slug="power-tool-inspection">
-            <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
-            <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
-            <div class="tool-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
-            <div class="card-text"><h3 title="手持式电动工具检查记录表">手持式电动工具检查记录表</h3></div>
-            <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
-        </a>
-        <a href="/sheen-toolbox/temporary-power-checklist/" class="tool-card" draggable="true" data-cat="检查" data-zh-desc="JGJ/T 46-2024 十项检查" data-slug="temporary-power-checklist">
-            <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
-            <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
-            <div class="tool-icon"><i class="fa-solid fa-plug-circle-bolt"></i></div>
-            <div class="card-text"><h3 title="施工现场临时用电检查表">施工现场临时用电检查表</h3></div>
-            <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
-        </a>
-        <a href="/sheen-toolbox/electrical-safety-checklist/" class="tool-card" draggable="true" data-cat="检查" data-zh-desc="九大类电气安全检查" data-slug="electrical-safety-checklist">
+        <a href="/sheen-toolbox/electrical-safety/" class="tool-card" draggable="true" data-cat="检查" data-zh-desc="用电安全 · 临时用电 · 手持电动工具 三表合一" data-slug="electrical-safety">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-bolt"></i></div>
-            <div class="card-text"><h3 title="用电安全检查表">用电安全检查表</h3></div>
+            <div class="card-text"><h3 title="电气安全检查工具">电气安全检查工具</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/harness-inspection/" class="tool-card" draggable="true" data-cat="检查" data-zh-desc="六部件 GB 6095 检查" data-slug="harness-inspection">
@@ -1905,6 +1898,7 @@
 
         // ===== 中英文词典（首页语言切换用） =====
         var I18N = {
+            'electrical-safety': {t:'Electrical Safety Tools', d:'GB/T 13869 / JGJ/T 46 / GB/T 3787 checklists'},
             'pssr-checklist': {t:'PSSR Pre-Startup Safety Review Checklist', d:'Enhanced multi-industry checklist'},
             'safety-signs': {t:'Safety Colours & Signs Lookup', d:'GB 2894-2025 · 139 graphic signs 1:1'},
             'eyewash': {t:'Eyewash Safety Checklist', d:'GB 38144-2025 on-site inspection'},
@@ -1914,6 +1908,7 @@
             'safety-production-cost-calculator': {t:'Work Safety Investment Calculator', d:'Per Caiqi [2022] No.136'},
             'safety-days-calculator': {t:'Accident-Free Days Calculator', d:'Consecutive incident-free days & milestones'},
             'work-injury-calculator': {t:'Work Injury Compensation Calculator', d:'Estimate per Work Injury Insurance Regulation'},
+            'work-injury-medical-visit': {t:'Cross-Province Medical Visit Filing', d:'Work injury medical visit filing checklist per 2026 rules'},
             'jsa-lec': {t:'JSA + LEC Risk Analysis', d:'Job safety analysis + risk assessment'},
             'industry-classification': {t:'Industry Classification Lookup', d:'National economic industry classification'},
             'occupational-risk-classification': {t:'Occupational Hazard Risk Classification', d:'Construction project OHS risk grading'},
@@ -1937,8 +1932,6 @@
             'safety-light-curtain': {t:'Safety Light Curtain Sizing Calculator', d:'ISO 13855 safety distance'},
             'lifting-calculator': {t:'Lifting Operation Calculator', d:'Load / rigging / boom length'},
             'rope-chain-selector': {t:'Wire Rope & Lifting Chain Selector', d:'Condition-based selection / diameter rec.'},
-            'power-tool-inspection': {t:'Portable Power Tool Inspection Record', d:'GB/T 3787 insulation standard'},
-            'electrical-safety-checklist': {t:'Electrical Safety Checklist', d:'Nine categories electrical safety check'},
             'harness-inspection': {t:'Fall Protection Harness Inspection', d:'Six-component GB 6095 check'},
             'grinder-inspection': {t:'Grinder Safety Checklist', d:'Eight-item GB 4674 check'},
             'wire-rope-inspection': {t:'Wire Rope Safety Checklist', d:'11-item GB/T 5972 check'},
@@ -1962,7 +1955,7 @@
             'emergency-penalty-benchmark': {t:'Emergency Penalty Discretion Benchmark', d:'233 violations · 712 discretion tiers · tier A–D conditions and fines'}
         };
         // ===== 工具标题拼音首字母索引（用于拼音搜索） =====
-        var PINYIN = {"pssr-checklist":"pssrkchqaqab","safety-signs":"aqcahbzcx","eyewash":"xqqaqjcxb","three-in-one-checklist":"sythzhb","fire-extinguisher":"mhqpct","carbon-footprint-calculator":"szjjs","safety-production-cost-calculator":"aqscxstzjs","safety-days-calculator":"aqtsjs","work-injury-calculator":"gsbjjs","jsa-lec":"jsalcfx","industry-classification":"hyflcx","occupational-risk-classification":"zybfxflcx","accident-classification":"sgdjflcx","working-height-classification":"gzgdhtcx","dangerous-goods-query":"wxhpdcx","hazardous-chemicals-query":"whxpcx","special-work-query":"tzzycx","special-equipment-query":"tssbcx","hazardous-waste-query":"wfwwcx","illuminance-standard":"zmgbzcx","five-why-analysis":"whgyyfx","iso14001-environmental-factors":"hjya","heat-stress-classification":"zrgzfl","niosh-lifting-calculator":"nlzjs","explosion-venting-calculator":"bapfcal","environmental-tax-calculator":"hbbjs","noise-calculator":"zsjs","major-hazard-identification":"zdwxy","fire-separation-distance":"jzhljjl","safety-light-curtain":"mbaqmb","lifting-calculator":"szczjs","rope-chain-selector":"gslssxz","power-tool-inspection":"dydjqc","electrical-safety-checklist":"dqaqjcxb","harness-inspection":"hbhqc","grinder-inspection":"mmjqc","wire-rope-inspection":"gssqc","chain-inspection":"tslsqc","synthetic-fiber-sling-inspection":"hfbdqc","hook-shackle-inspection":"ggsqc","portable-ladder-inspection":"bdtyqc","portable-ladder-params":"bdtycsh","fixed-ladder-params":"gdtlcsh","oel-query":"zyccx","occupational-disease-query":"zybdcx","heat-index":"grswzs","heat-stroke-first-aid":"rzjzjj","chemical-burn-lookup":"hxpfsz","enterprise-size-classification":"qygmflcx","regulation-standards":"ehsfgbz","seasonal-safety-checklist":"jjxaqjcb","holiday-safety-checklist":"jjraqjcb","pha-analysis":"phgchwsygzb","forklift-safety-checklist":"ccaqjcb","fire-safety-signs":"xfaqbzcx","ppe-selector":"ppejpyxxcx","emergency-penalty-benchmark":"yjjlzcqfxlljzcx"};
+        var PINYIN = {"pssr-checklist":"pssrkchqaqab","safety-signs":"aqcahbzcx","eyewash":"xqqaqjcxb","three-in-one-checklist":"sythzhb","fire-extinguisher":"mhqpct","carbon-footprint-calculator":"szjjs","safety-production-cost-calculator":"aqscxstzjs","safety-days-calculator":"aqtsjs","work-injury-calculator":"gsbjjs","work-injury-medical-visit":"gsyydyba","jsa-lec":"jsalcfx","industry-classification":"hyflcx","occupational-risk-classification":"zybfxflcx","accident-classification":"sgdjflcx","working-height-classification":"gzgdhtcx","dangerous-goods-query":"wxhpdcx","hazardous-chemicals-query":"whxpcx","special-work-query":"tzzycx","special-equipment-query":"tssbcx","hazardous-waste-query":"wfwwcx","illuminance-standard":"zmgbzcx","five-why-analysis":"whgyyfx","iso14001-environmental-factors":"hjya","heat-stress-classification":"zrgzfl","niosh-lifting-calculator":"nlzjs","explosion-venting-calculator":"bapfcal","environmental-tax-calculator":"hbbjs","noise-calculator":"zsjs","major-hazard-identification":"zdwxy","fire-separation-distance":"jzhljjl","safety-light-curtain":"mbaqmb","lifting-calculator":"szczjs","rope-chain-selector":"gslssxz","electrical-safety":"dqaqjcgj","harness-inspection":"hbhqc","grinder-inspection":"mmjqc","wire-rope-inspection":"gssqc","chain-inspection":"tslsqc","synthetic-fiber-sling-inspection":"hfbdqc","hook-shackle-inspection":"ggsqc","portable-ladder-inspection":"bdtyqc","portable-ladder-params":"bdtycsh","fixed-ladder-params":"gdtlcsh","oel-query":"zyccx","occupational-disease-query":"zybdcx","heat-index":"grswzs","heat-stroke-first-aid":"rzjzjj","chemical-burn-lookup":"hxpfsz","enterprise-size-classification":"qygmflcx","regulation-standards":"ehsfgbz","seasonal-safety-checklist":"jjxaqjcb","holiday-safety-checklist":"jjraqjcb","pha-analysis":"phgchwsygzb","forklift-safety-checklist":"ccaqjcb","fire-safety-signs":"xfaqbzcx","ppe-selector":"ppejpyxxcx","emergency-penalty-benchmark":"yjjlzcqfxlljzcx"};
 
         var UI = {
             heroTitle: {en:'Professional EHS Tools, All in One Place'},
@@ -1973,6 +1966,7 @@
             catQuery: {en:'Query'},
             catAnalysis: {en:'Analysis'},
             catInspect: {en:'Inspection'},
+            catHandle: {en:'Handling'},
             filterHintPre: {en:'Drag cards to reorder · '},
             filterHintMid: {en:' · Showing '},
             filterHintPost: {en:' tools'},
@@ -2018,12 +2012,11 @@
             '/sheen-toolbox/safety-light-curtain/',
             '/sheen-toolbox/lifting-calculator/',
             '/sheen-toolbox/rope-chain-selector/',
-            '/sheen-toolbox/power-tool-inspection/',
             '/sheen-toolbox/heat-index/',
             '/sheen-toolbox/heat-stroke-first-aid/',
             '/sheen-toolbox/chemical-burn-lookup/',
             '/sheen-toolbox/special-equipment-query/',
-            '/sheen-toolbox/electrical-safety-checklist/',
+            '/sheen-toolbox/electrical-safety/',
             '/sheen-toolbox/harness-inspection/',
             '/sheen-toolbox/grinder-inspection/',
             '/sheen-toolbox/wire-rope-inspection/',
@@ -2330,7 +2323,7 @@
             // 文档标题 & description
             document.title = en ? 'SHEEN Toolbox · Professional EHS Toolbox' : ORIG_TITLE;
             var metaDesc = document.querySelector('meta[name="description"]');
-            if (metaDesc) metaDesc.content = en ? 'EHS calculation, query and analysis tools · 68 free online tools' : 'EHS 专业计算、查询与分析工具集 · 68 款免费在线工具';
+            if (metaDesc) metaDesc.content = en ? 'EHS calculation, query and analysis tools · 67 free online tools' : 'EHS 专业计算、查询与分析工具集 · 67 款免费在线工具';
             // 通用 data-i18n 文本
             document.querySelectorAll('[data-i18n]').forEach(function(el) {
                 var key = el.getAttribute('data-i18n');
