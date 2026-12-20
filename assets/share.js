@@ -110,10 +110,14 @@
             // 结果链接按钮（P1-2）由 ensureResultLink() 在深链脚本就绪后补挂，
             // 因为 deeplink.js 带 defer，DOMContentLoaded 时可能还没执行完。
 
-            // 挂载点优先级：标准块 .tool-meta 之前（置于标准号信息上方）>
+            // 挂载点优先级：页面声明的外壳挂载点 [data-sheen-append]（多 Tab 合并页用，
+            // 保证切换 Tab 后分享按钮仍可见）> 标准块 .tool-meta 之前（置于标准号信息上方）>
             // 静态 footer 之前 > main 末尾 > body 末尾（兜底无 .tool-meta 的页）。
+            var appendMount = document.querySelector('[data-sheen-append]');
             var tm = document.querySelector('.tool-meta');
-            if (tm && tm.parentNode) {
+            if (appendMount && appendMount.parentNode) {
+                appendMount.parentNode.insertBefore(wrap, appendMount);
+            } else if (tm && tm.parentNode) {
                 tm.parentNode.insertBefore(wrap, tm);
             } else {
                 var footer = document.querySelector('.sheen-footer');
@@ -232,10 +236,14 @@
             });
             box.appendChild(list);
 
-            var tm = document.querySelector('.tool-meta');
-            if (tm && tm.parentNode) {
-                tm.parentNode.insertBefore(box, tm);
+            var appendMount = document.querySelector('[data-sheen-append]');
+            if (appendMount && appendMount.parentNode) {
+                appendMount.parentNode.insertBefore(box, appendMount);
             } else {
+              var tm = document.querySelector('.tool-meta');
+              if (tm && tm.parentNode) {
+                tm.parentNode.insertBefore(box, tm);
+              } else {
                 var footer = document.querySelector('.sheen-footer');
                 if (footer && footer.parentNode) footer.parentNode.insertBefore(box, footer);
                 else {
@@ -243,6 +251,7 @@
                     if (mount) mount.appendChild(box);
                     else document.body.appendChild(box);
                 }
+              }
             }
         } catch (e) { /* 静默失败，不阻塞页面 */ }
     }
