@@ -37,15 +37,6 @@
     "eff": "2025-10-01",
     "dataUpdated": "2026-08-04"
   },
-  "electrical-safety-checklist": {
-    "hasStandard": true,
-    "standards": [
-      "GB/T 13869-2026《用电安全导则》及电气安全检查相关规范"
-    ],
-    "pub": "2026-07-02",
-    "eff": "2027-02-01",
-    "dataUpdated": "2026-08-18"
-  },
   "environmental-tax-calculator": {
     "hasStandard": true,
     "standards": [
@@ -288,15 +279,6 @@
     "eff": "2027-01-01",
     "dataUpdated": "2026-08-04"
   },
-  "power-tool-inspection": {
-    "hasStandard": true,
-    "standards": [
-      "GB/T 3787-2017《手持式电动工具的管理、使用、检查和维修安全技术规程》"
-    ],
-    "pub": "2017-07-12",
-    "eff": "2018-02-01",
-    "dataUpdated": "2026-08-04"
-  },
   "pssr-checklist": {
     "hasStandard": false,
     "standards": [],
@@ -429,15 +411,6 @@
     "hasStandard": false,
     "dataUpdated": "2026-08-15",
     "merged": "compliance-evaluation"
-  },
-  "temporary-power-checklist": {
-    "hasStandard": true,
-    "standards": [
-      "JGJ/T 46-2024 建筑与市政工程施工现场临时用电安全技术标准"
-    ],
-    "pub": "2024-09-09",
-    "eff": "2025-01-01",
-    "dataUpdated": "2026-08-16"
   },
   "loto-decision": {
     "hasStandard": true,
@@ -724,5 +697,28 @@
     "eff": "2024-11",
     "dataUpdated": "2026-11-29",
     "released": "2026-11-29"
+  },
+  "electrical-safety": {
+    "hasStandard": true,
+    "standards": [
+      "GB/T 13869-2026《用电安全导则》及电气安全检查相关规范",
+      "JGJ/T 46-2024 建筑与市政工程施工现场临时用电安全技术标准",
+      "GB/T 3787-2017《手持式电动工具的管理、使用、检查和维修安全技术规程》"
+    ],
+    "pub": "2024-09-09",
+    "eff": "2027-02-01",
+    "dataUpdated": "2026-08-18",
+    "released": "2026-12-12"
+  },
+  "work-injury-medical-visit": {
+    "hasStandard": true,
+    "standards": [
+      "人社厅函〔2026〕102号《关于推进工伤保险跨省异地就医备案管理有关工作的通知》",
+      "人社部发〔2025〕17号《关于全面开展工伤保险跨省异地就医直接结算工作的通知》"
+    ],
+    "pub": "2026-08-13 / 2025-04-10",
+    "eff": "2026-11-01（手工报销备案线上办理上线）",
+    "dataUpdated": "2026-12-20",
+    "released": "2026-12-20"
   }
 }
