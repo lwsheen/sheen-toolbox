@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,follow">
+<title>页面未找到 — SHEEN Toolbox</title>
+<link rel="icon" href="/sheen-toolbox/favicon.ico" type="image/x-icon">
+<link rel="stylesheet" href="/sheen-toolbox/assets/fa/all.min.css">
+<link rel="stylesheet" href="/sheen-toolbox/common.css">
+<style>
+  body { min-height: 100vh; display: flex; flex-direction: column; background: var(--bg-page); }
+  .nf-header { background: var(--black); color: #fff; padding: 14px 24px; display: flex; align-items: center; gap: 10px; border-bottom: 2px solid var(--brand-red); }
+  .nf-header img { width: 30px; height: 30px; border-radius: 6px; }
+  .nf-header b { font-size: 16px; letter-spacing: .5px; }
+  .nf-main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 48px 20px; }
+  .nf-card { max-width: 560px; width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg, 20px); padding: 40px 32px; text-align: center; box-shadow: 0 8px 30px rgba(0,0,0,.06); }
+  .nf-code { font-size: 72px; font-weight: 800; line-height: 1; color: var(--brand-red); letter-spacing: 2px; }
+  .nf-card h1 { font-size: 22px; margin: 16px 0 10px; color: var(--text-primary); }
+  .nf-card p { font-size: 14px; color: var(--text-secondary); line-height: 1.8; margin: 0 0 24px; }
+  .nf-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  .nf-btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 24px; border-radius: 60px; font-size: 14px; font-weight: 600; text-decoration: none; transition: .2s; }
+  .nf-btn-primary { background: var(--brand-red); color: #fff; }
+  .nf-btn-primary:hover { background: #d12e47; }
+  .nf-btn-ghost { background: var(--bg-card); color: var(--text-primary); border: 1.5px solid var(--border); }
+  .nf-btn-ghost:hover { border-color: var(--brand-red); color: var(--brand-red); }
+  .nf-tip { margin-top: 22px; font-size: 12px; color: var(--text-secondary); opacity: .85; }
+</style>
+</head>
+<body>
+  <header class="nf-header">
+    <img src="/sheen-toolbox/assets/sheen-logo.png" alt="SHEEN Toolbox">
+    <b>SHEEN Toolbox</b>
+  </header>
+  <main class="nf-main">
+    <div class="nf-card">
+      <div class="nf-code">404</div>
+      <h1>抱歉，这个页面不存在</h1>
+      <p>链接可能已失效，或工具已更名、合并。<br>你可以返回首页，使用搜索或分类查找需要的 EHS 工具。</p>
+      <div class="nf-actions">
+        <a class="nf-btn nf-btn-primary" href="/sheen-toolbox/"><i class="fa-solid fa-house"></i> 返回首页</a>
+        <a class="nf-btn nf-btn-ghost" href="/sheen-toolbox/#toolSearch"><i class="fa-solid fa-magnifying-glass"></i> 搜索工具</a>
+      </div>
+      <div class="nf-tip">SHEEN Toolbox · 环境健康安全专业工具箱</div>
+    </div>
+  </main>
+</body>
+</html>
