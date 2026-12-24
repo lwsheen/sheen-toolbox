@@ -20,7 +20,7 @@
     <link rel="icon" type="image/png" sizes="512x512" href="/sheen-toolbox/assets/icon-512.png">
 
     <title>SHEEN Toolbox · 环境健康安全专业工具箱</title>
-    <meta name="description" content="EHS  专业计算、查询与分析工具集 · 67 款免费在线工具">
+    <meta name="description" content="EHS 专业计算、查询与分析工具集 · 67 款免费在线工具">
     <meta property="og:title" content="SHEEN Toolbox · 环境健康安全专业工具箱">
     <meta property="og:description" content="EHS 专业计算、查询与分析工具集 · 67 款免费在线工具">
     <meta property="og:type" content="website">
@@ -846,7 +846,7 @@
     </style>
 
 </head>
-<a href="#main-content" class="sr-only">跳转到主要内容</a>
+<a href="#main-content" class="sr-only" data-i18n="skipToContent">跳转到主要内容</a>
 <body id="main-content">
 
     <header class="sheen-header">
@@ -871,7 +871,7 @@
             <i class="fa-solid fa-magnifying-glass"></i>
             <input type="text" id="toolSearch" data-i18n-ph="searchPh" placeholder="搜索工具名称或关键字，如 灭火器 / 危化品 / 风险" autocomplete="off" />
             <button type="button" id="searchClear" class="search-clear" title="清除"><i class="fa-solid fa-xmark"></i></button>
-            <button type="button" class="ai-icon-btn" id="aiIconBtn" onclick="sheenOpenAiModal()" aria-label="问 AI 助手" title="问 AI 助手"><i class="fa-solid fa-robot"></i><span class="ai-icon-label">问 AI</span></button>
+            <button type="button" class="ai-icon-btn" id="aiIconBtn" onclick="sheenOpenAiModal()" aria-label="问 AI 助手" title="问 AI 助手"><i class="fa-solid fa-robot"></i><span class="ai-icon-label" data-i18n="askAi">问 AI</span></button>
             <!-- 搜索历史下拉 -->
             <div id="searchHistory" class="search-history">
                 <div class="search-history-header" id="searchHistoryHeader">
@@ -899,7 +899,7 @@
                 <div class="ai-modal-body" id="aiModalBody"></div>
                 <div class="ai-modal-foot">
                     <input type="text" id="aiModalInput" placeholder="如「工业企业 200 人、营收 5000 万，什么规模？」或「安全生产法 安全培训」" autocomplete="off" />
-                    <button type="button" class="ai-ask-btn" id="aiModalBtn" onclick="sheenAiModalSend()">问 AI</button>
+                    <button type="button" class="ai-ask-btn" id="aiModalBtn" onclick="sheenAiModalSend()" data-i18n="askAi">问 AI</button>
                 </div>
             </div>
         </div>
@@ -912,13 +912,13 @@
             <button type="button" class="chip" data-cat="检查" data-i18n="catInspect" aria-pressed="false">检查</button>
             <button type="button" class="chip" data-cat="办理" data-i18n="catHandle" aria-pressed="false">办理</button>
         </div>
-        <div class="filter-hint"><span data-i18n="filterHintPre">拖动卡片可自定义顺序 · </span><a id="resetOrder">重置顺序</a><button type="button" id="editOrderToggle" class="edit-toggle" style="display:none">排序</button><span data-i18n="filterHintMid"> · 当前显示 </span><b id="visCount">0</b><span data-i18n="filterHintPost"> 个</span></div>
+        <div class="filter-hint"><span data-i18n="filterHintPre">拖动卡片可自定义顺序 · </span><a id="resetOrder" data-i18n="resetOrder">重置顺序</a><button type="button" id="editOrderToggle" class="edit-toggle" style="display:none">排序</button><span data-i18n="filterHintMid"> · 当前显示 </span><b id="visCount">0</b><span data-i18n="filterHintPost"> 个</span></div>
         <div class="filter-context" id="filterContext"></div>
     </div>
 
     <!-- 最近更新（数据来自 tool-meta.json 的 dataUpdated，由 NEW 角标同一请求顺带渲染） -->
     <section class="recent-updates" id="recentUpdates" aria-label="最近更新工具" hidden>
-        <h2 class="ru-title"><i class="fa-solid fa-clock-rotate-left"></i> 最近更新</h2>
+        <h2 class="ru-title"><i class="fa-solid fa-clock-rotate-left"></i> <span data-i18n="recentUpdatesTitle">最近更新</span></h2>
         <div class="ru-list" id="recentList"></div>
     </section>
 
@@ -975,7 +975,7 @@
         <a href="/sheen-toolbox/regulation-standards/" class="tool-card tool-core" draggable="true" data-cat="查询" data-zh-desc="法规标准速查 · 47 工具对照 · 合规评价" data-slug="regulation-standards">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
-            <span class="core-badge">核心</span>
+            <span class="core-badge" data-i18n="coreBadge">核心</span>
             <div class="tool-icon"><i class="fa-solid fa-scale-balanced"></i></div>
             <div class="card-text"><h3 title="EHS 法规标准清单">EHS 法规标准清单</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
@@ -1394,7 +1394,7 @@
         </a>
         <div class="tool-card placeholder">
             <div class="tool-icon"><i class="fa-solid fa-diagram-project"></i></div>
-            <div class="card-text"><h3>更多工具推出中</h3></div>
+            <div class="card-text"><h3 data-i18n="moreTools">更多工具推出中</h3></div>
             <span class="coming-badge"></span>
         </div>
     </div>
@@ -1428,7 +1428,6 @@
     </button>
 
     <div id="apiToggle" onclick="toggleApi()" title="API配置" style="position:fixed;bottom:24px;left:24px;z-index:99;width:28px;height:28px;border-radius:6px;background:rgba(255,255,255,0.92);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:13px;box-shadow:0 1px 4px rgba(0,0,0,0.06);color:var(--text-secondary);"><i class="fa-solid fa-key"></i></div>
-    <span id="apiStatusH" style="position:fixed;bottom:24px;left:62px;z-index:99;display:flex;align-items:center;gap:6px;padding:6px 12px;background:rgba(255,255,255,0.92);color: var(--brand-red);border:1px solid #F03752;border-radius:6px;font-size:12px;font-weight:500;box-shadow:0 1px 4px rgba(0,0,0,0.06);"><i class="fa-solid fa-circle-xmark" style="font-size:11px"></i><span id="apiStatusText" data-i18n="apiNotConfigured">未配置</span></span>
 
     <!-- API 配置弹窗 -->
     <div id="apiModalH" style="display:none;position:fixed;bottom:80px;left:24px;width:360px;z-index:100;background:var(--bg-card);border-radius:16px;box-shadow:0 8px 32px rgba(0,0,0,0.15);padding:20px;">
@@ -1600,8 +1599,10 @@
                     if (xhr.status === 200) {
                         try {
                             var m = JSON.parse(xhr.responseText);
+                            window.__SHEEN_META = m; // 供搜索索引补充「标准号 / 法规名」
                             applyNew(m);
                             renderRecent(m);
+                            if (window.__sheenRefreshSearch) window.__sheenRefreshSearch();
                             return;
                         } catch (e) {}
                     }
@@ -1858,6 +1859,7 @@
           var p = localStorage.getItem('sheen_5why_proxy');
           var m = localStorage.getItem('sheen_5why_mode');
           var el = document.getElementById('apiStatusH');
+          if (!el) return; // 首页已移除常驻状态浮标，避免遮挡内容
           var text = document.getElementById('apiStatusText');
           var base = 'position:fixed;bottom:24px;left:62px;z-index:99;display:flex;align-items:center;gap:6px;padding:6px 12px;background:rgba(255,255,255,0.92);border-radius:6px;font-size:12px;font-weight:500;box-shadow:0 1px 4px rgba(0,0,0,0.06);';
           if (m==='proxy') {
@@ -1952,7 +1954,19 @@
             'forklift-safety-checklist': {t:'Forklift Safety Checklist', d:'Diesel / electric / LPG pre-use inspection with saved records'},
             'fire-safety-signs': {t:'Fire Safety Signs & Evacuation Plan', d:'Sign lookup · 3D installation view · online plan editor (demo data)'},
             'ppe-selector': {t:'PPE Family Tree & Options', d:'9 categories · 49 standard codes · name / type / selectable configurations'},
-            'emergency-penalty-benchmark': {t:'Emergency Penalty Discretion Benchmark', d:'233 violations · 712 discretion tiers · tier A–D conditions and fines'}
+            'emergency-penalty-benchmark': {t:'Emergency Penalty Discretion Benchmark', d:'233 violations · 712 discretion tiers · tier A–D conditions and fines'},
+            'safety-terms': {t:'Work Safety Terms Lookup', d:'GB/T 15236 draft · 163 terms with change notes'},
+            'change-management': {t:'Management of Change Assessment', d:'Change classification · risk assessment · approval'},
+            'loto-decision': {t:'Lockout/Tagout (LOTO) Decision Tool', d:'Isolation decision & energy control checklist'},
+            'major-hazard-query': {t:'Major Accident Hazard Determination Lookup', d:'382 determination items across 6 industries'},
+            'three-simultaneous-classification': {t:'“Three Simultaneous” Classification Lookup', d:'EIA / safety / occupational health classification'},
+            'sign-mount-calculator': {t:'Safety Sign Mounting Selector', d:'Fastener selection by sign load & wind'},
+            'osha-recordable': {t:'OSHA Recordable Incident Assistant', d:'Recordability determination per 29 CFR 1904'},
+            'seasonal-safety-checklist': {t:'Seasonal Safety Checklist', d:'General + spring / summer / autumn / winter focus items'},
+            'holiday-safety-checklist': {t:'Holiday Safety Checklist', d:'Pre-holiday shutdown · duty · post-holiday restart'},
+            'machine-guard-design': {t:'Machine Guard Design Data Lookup', d:'Guard opening & safety distance reference'},
+            'bund-capacity-calculator': {t:'Bund Capacity Calculator', d:'Effective containment volume'},
+            'relief-device-sizing': {t:'Relief Load & Valve / Rupture Disc Sizing', d:'Relief load calculation and device selection'}
         };
         // ===== 工具标题拼音首字母索引（用于拼音搜索） =====
         var PINYIN = {"pssr-checklist":"pssrkchqaqab","safety-signs":"aqcahbzcx","eyewash":"xqqaqjcxb","three-in-one-checklist":"sythzhb","fire-extinguisher":"mhqpct","carbon-footprint-calculator":"szjjs","safety-production-cost-calculator":"aqscxstzjs","safety-days-calculator":"aqtsjs","work-injury-calculator":"gsbjjs","work-injury-medical-visit":"gsyydyba","jsa-lec":"jsalcfx","industry-classification":"hyflcx","occupational-risk-classification":"zybfxflcx","accident-classification":"sgdjflcx","working-height-classification":"gzgdhtcx","dangerous-goods-query":"wxhpdcx","hazardous-chemicals-query":"whxpcx","special-work-query":"tzzycx","special-equipment-query":"tssbcx","hazardous-waste-query":"wfwwcx","illuminance-standard":"zmgbzcx","five-why-analysis":"whgyyfx","iso14001-environmental-factors":"hjya","heat-stress-classification":"zrgzfl","niosh-lifting-calculator":"nlzjs","explosion-venting-calculator":"bapfcal","environmental-tax-calculator":"hbbjs","noise-calculator":"zsjs","major-hazard-identification":"zdwxy","fire-separation-distance":"jzhljjl","safety-light-curtain":"mbaqmb","lifting-calculator":"szczjs","rope-chain-selector":"gslssxz","electrical-safety":"dqaqjcgj","harness-inspection":"hbhqc","grinder-inspection":"mmjqc","wire-rope-inspection":"gssqc","chain-inspection":"tslsqc","synthetic-fiber-sling-inspection":"hfbdqc","hook-shackle-inspection":"ggsqc","portable-ladder-inspection":"bdtyqc","portable-ladder-params":"bdtycsh","fixed-ladder-params":"gdtlcsh","oel-query":"zyccx","occupational-disease-query":"zybdcx","heat-index":"grswzs","heat-stroke-first-aid":"rzjzjj","chemical-burn-lookup":"hxpfsz","enterprise-size-classification":"qygmflcx","regulation-standards":"ehsfgbz","seasonal-safety-checklist":"jjxaqjcb","holiday-safety-checklist":"jjraqjcb","pha-analysis":"phgchwsygzb","forklift-safety-checklist":"ccaqjcb","fire-safety-signs":"xfaqbzcx","ppe-selector":"ppejpyxxcx","emergency-penalty-benchmark":"yjjlzcqfxlljzcx"};
@@ -1983,7 +1997,13 @@
             donateTitle: {en:'Thank You for Your Support'},
             donateLine1: {en:"If it's been useful to you, your support is welcome."},
             donateLine2: {en:'Every kind word is why we keep this free.'},
-            donateQrCap: {en:'Scan with WeChat to support'}
+            donateQrCap: {en:'Scan with WeChat to support'},
+            askAi: {en:'Ask AI'},
+            resetOrder: {en:'Reset order'},
+            recentUpdatesTitle: {en:'Recently updated'},
+            moreTools: {en:'More tools coming soon'},
+            skipToContent: {en:'Skip to main content'},
+            coreBadge: {en:'Core'}
         };
         var ARROW_EN = 'Open Tool ';
         var ARROW_ZH = '进入工具 ';
@@ -2085,6 +2105,7 @@
             return active ? active.getAttribute('data-cat') : 'all';
         }
 
+        window.__sheenRefreshSearch = applyFilter;
         function applyFilter() {
             var term = norm(searchInput ? searchInput.value.trim() : '');
             var cat = currentCat();
@@ -2097,7 +2118,9 @@
                 var desc = card.querySelector('.desc');
                 var slug = (card.getAttribute('href') || '').replace('/sheen-toolbox/','').replace(/\/$/,'');
                 var en = I18N[slug];
-                var text = norm((h3 ? h3.textContent : '') + ' ' + (desc ? desc.textContent : '') + ' ' + (en ? en.t : '') + ' ' + (en ? en.d : '') + ' ' + (card.dataset.zhTitle || '') + ' ' + (card.dataset.zhDesc || ''));
+                var metaEntry = window.__SHEEN_META && window.__SHEEN_META[slug];
+                var stdText = (metaEntry && metaEntry.standards) ? metaEntry.standards.join(' ') : '';
+                var text = norm((h3 ? h3.textContent : '') + ' ' + (desc ? desc.textContent : '') + ' ' + (en ? en.t : '') + ' ' + (en ? en.d : '') + ' ' + (card.dataset.zhTitle || '') + ' ' + (card.dataset.zhDesc || '') + ' ' + stdText);
                 var catOk = (cat === 'all') || (c === cat);
                 var termOk = (term === '') || (text.indexOf(term) !== -1) || ((PINYIN[slug] || '').indexOf(term) !== -1);
                 if (catOk && termOk) {
@@ -2467,6 +2490,13 @@
     <script src="/sheen-toolbox/ai-tool-bridge/orchestrator.js"></script>
     <script>
     (function () {
+      // 仅当服务端已配置微信公众号草稿凭证时才展示「生成公众号草稿」按钮
+      var wechatDraftReady = false;
+      fetch('/sheen-toolbox/api/wechat-draft-v2', { method: 'GET', cache: 'no-store' })
+        .then(function (r) { return r.json(); })
+        .then(function (j) { wechatDraftReady = !!(j && j.configured); })
+        .catch(function () { wechatDraftReady = false; });
+
       function sheenOpenAiModal() {
         var overlay = document.getElementById('aiModalOverlay');
         overlay.classList.add('open');
@@ -2598,8 +2628,8 @@
           a.innerHTML = '<i class="fa-solid fa-arrow-up-right-from-square"></i> ' + escapeHtml(out.linkText || '前往工具页');
           m.appendChild(a);
         }
-        // P3：用户确认过答/工具结果后，可一键生成公众号草稿
-        if ((out.generated && out.generated.answer) || out.text || out.link) {
+        // P3：用户确认过答/工具结果后，可一键生成公众号草稿（服务端未配置凭证时不展示）
+        if (wechatDraftReady && ((out.generated && out.generated.answer) || out.text || out.link)) {
           var dwrap = document.createElement('div');
           dwrap.className = 'ai-draft-row';
           var dbtn = document.createElement('button');
