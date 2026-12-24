@@ -871,7 +871,7 @@
             <i class="fa-solid fa-magnifying-glass"></i>
             <input type="text" id="toolSearch" data-i18n-ph="searchPh" placeholder="搜索工具名称或关键字，如 灭火器 / 危化品 / 风险" autocomplete="off" />
             <button type="button" id="searchClear" class="search-clear" title="清除"><i class="fa-solid fa-xmark"></i></button>
-            <button type="button" class="ai-icon-btn" id="aiIconBtn" onclick="sheenOpenAiModal()" aria-label="问 AI 助手" title="问 AI 助手"><i class="fa-solid fa-robot"></i><span class="ai-icon-label" data-i18n="askAi">问 AI</span></button>
+            <button type="button" class="ai-icon-btn" id="aiIconBtn" onclick="sheenOpenAiModal()" aria-label="问 AI 助手" title="问 AI 助手" data-i18n-aria="askAiFull" data-i18n-title="askAiFull"><i class="fa-solid fa-robot"></i><span class="ai-icon-label" data-i18n="askAi">问 AI</span></button>
             <!-- 搜索历史下拉 -->
             <div id="searchHistory" class="search-history">
                 <div class="search-history-header" id="searchHistoryHeader">
@@ -892,13 +892,13 @@
             <div class="ai-modal" role="dialog" aria-modal="true" aria-labelledby="aiModalTitle">
                 <div class="ai-modal-head">
                     <i class="fa-solid fa-robot"></i>
-                    <span id="aiModalTitle">AI 助手</span>
-                    <span class="ai-modal-sub">法规标准解读 · 工具调用</span>
-                    <button class="ai-modal-close" type="button" onclick="sheenCloseAiModal()" aria-label="关闭">&times;</button>
+                    <span id="aiModalTitle" data-i18n="aiModalTitle">AI 助手</span>
+                    <span class="ai-modal-sub" data-i18n="aiModalSub">法规标准解读 · 工具调用</span>
+                    <button class="ai-modal-close" type="button" onclick="sheenCloseAiModal()" aria-label="关闭" data-i18n-aria="close">&times;</button>
                 </div>
                 <div class="ai-modal-body" id="aiModalBody"></div>
                 <div class="ai-modal-foot">
-                    <input type="text" id="aiModalInput" placeholder="如「工业企业 200 人、营收 5000 万，什么规模？」或「安全生产法 安全培训」" autocomplete="off" />
+                    <input type="text" id="aiModalInput" placeholder="如「工业企业 200 人、营收 5000 万，什么规模？」或「安全生产法 安全培训」" data-i18n-ph="aiModalPh" autocomplete="off" />
                     <button type="button" class="ai-ask-btn" id="aiModalBtn" onclick="sheenAiModalSend()" data-i18n="askAi">问 AI</button>
                 </div>
             </div>
@@ -972,7 +972,7 @@
             <div class="card-text"><h3 title="三合一场所火灾隐患排查表">三合一场所火灾隐患排查表</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
-        <a href="/sheen-toolbox/regulation-standards/" class="tool-card tool-core" draggable="true" data-cat="查询" data-zh-desc="法规标准速查 · 47 工具对照 · 合规评价" data-slug="regulation-standards">
+        <a href="/sheen-toolbox/regulation-standards/" class="tool-card tool-core" draggable="true" data-cat="查询" data-zh-desc="法规标准速查 · 40 工具对照 · 合规评价" data-slug="regulation-standards">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <span class="core-badge" data-i18n="coreBadge">核心</span>
@@ -1570,7 +1570,8 @@
                 var card = document.querySelector('.tool-card[data-slug="' + slug + '"]');
                 if (!e || !e.dataUpdated || !card) return;
                 var h3 = card.querySelector('h3');
-                rows.push({ slug: slug, date: e.dataUpdated, name: h3 ? (h3.getAttribute('title') || h3.textContent) : slug });
+                // 卡片标题已由 applyLang 按当前语言改写，直接取可见文本即可跟随中/英文切换
+                rows.push({ slug: slug, date: e.dataUpdated, name: h3 ? h3.textContent : slug });
             });
             rows.sort(function(a, b) { return a.date < b.date ? 1 : (a.date > b.date ? -1 : 0); });
             rows = rows.slice(0, 6);
@@ -1585,6 +1586,7 @@
             }).join('');
             host.hidden = false;
         }
+        window.__sheenRenderRecent = renderRecent;
         function fallbackMark() {
             FALLBACK_NEW_SLUGS.forEach(function(slug) {
                 var card = document.querySelector('.tool-card[data-slug="' + slug + '"]');
@@ -2003,7 +2005,12 @@
             recentUpdatesTitle: {en:'Recently updated'},
             moreTools: {en:'More tools coming soon'},
             skipToContent: {en:'Skip to main content'},
-            coreBadge: {en:'Core'}
+            coreBadge: {en:'Core'},
+            askAiFull: {en:'Ask AI assistant'},
+            close: {en:'Close'},
+            aiModalTitle: {en:'AI Assistant'},
+            aiModalSub: {en:'Regulation Q&A · tool calling'},
+            aiModalPh: {en:'e.g. "200 employees, ¥50M revenue — what size?" or "safety training"'}
         };
         var ARROW_EN = 'Open Tool ';
         var ARROW_ZH = '进入工具 ';
@@ -2353,12 +2360,22 @@
                 if (!el.dataset.zh) el.dataset.zh = el.textContent;
                 el.textContent = (lang === 'en' && UI[key]) ? UI[key].en : el.dataset.zh;
             });
-            // 搜索框占位符
-            if (searchInput && searchInput.hasAttribute('data-i18n-ph')) {
-                var pk = searchInput.getAttribute('data-i18n-ph');
-                if (!searchInput.dataset.phZh) searchInput.dataset.phZh = searchInput.getAttribute('placeholder') || '';
-                searchInput.placeholder = (lang === 'en' && UI[pk]) ? UI[pk].en : searchInput.dataset.phZh;
-            }
+            // 占位符 / aria-label / title（搜索框、AI 弹窗等）
+            document.querySelectorAll('[data-i18n-ph]').forEach(function(el) {
+                var pk = el.getAttribute('data-i18n-ph');
+                if (!el.dataset.phZh) el.dataset.phZh = el.getAttribute('placeholder') || '';
+                el.placeholder = (lang === 'en' && UI[pk]) ? UI[pk].en : el.dataset.phZh;
+            });
+            document.querySelectorAll('[data-i18n-aria]').forEach(function(el) {
+                var ak = el.getAttribute('data-i18n-aria');
+                if (!el.dataset.ariaZh) el.dataset.ariaZh = el.getAttribute('aria-label') || '';
+                el.setAttribute('aria-label', (lang === 'en' && UI[ak]) ? UI[ak].en : el.dataset.ariaZh);
+            });
+            document.querySelectorAll('[data-i18n-title]').forEach(function(el) {
+                var tk = el.getAttribute('data-i18n-title');
+                if (!el.dataset.titleZh) el.dataset.titleZh = el.getAttribute('title') || '';
+                el.setAttribute('title', (lang === 'en' && UI[tk]) ? UI[tk].en : el.dataset.titleZh);
+            });
             // 卡片标题/描述 + 箭头
             grid.querySelectorAll('.tool-card:not(.placeholder)').forEach(function(card) {
                 var slug = slugOf(card);
@@ -2382,6 +2399,7 @@
             var langLabel = document.getElementById('langLabel');
             if (langLabel) langLabel.textContent = (lang === 'en') ? '中' : 'EN';
             applyFilter();
+            if (window.__sheenRenderRecent && window.__SHEEN_META) window.__sheenRenderRecent(window.__SHEEN_META);
         }
         var langToggle = document.getElementById('langToggle');
         var savedLang = localStorage.getItem('sheen_lang') || 'zh';
@@ -2497,6 +2515,11 @@
         .then(function (j) { wechatDraftReady = !!(j && j.configured); })
         .catch(function () { wechatDraftReady = false; });
 
+      function isEnLang() {
+        try { return localStorage.getItem('sheen_lang') === 'en'; } catch (e) { return false; }
+      }
+      function T(zh, en) { return isEnLang() ? en : zh; }
+
       function sheenOpenAiModal() {
         var overlay = document.getElementById('aiModalOverlay');
         overlay.classList.add('open');
@@ -2515,18 +2538,20 @@
         var ri = out.routeInfo || {};
         if (ri.via === 'llm') {
           var pct = Math.round((ri.confidence || 0) * 100);
-          return '<i class="fa-solid fa-robot"></i> <b>AI 语义理解匹配</b>' +
-            (pct ? ' · 置信度 ' + pct + '%' : '') +
+          return '<i class="fa-solid fa-robot"></i> <b>' + T('AI 语义理解匹配', 'AI semantic match') + '</b>' +
+            (pct ? T(' · 置信度 ', ' · confidence ') + pct + '%' : '') +
             (ri.reasoning ? ' · ' + escapeHtml(ri.reasoning) : '');
         }
         if (ri.via === 'keyword-fallback') {
-          return '<i class="fa-solid fa-search"></i> <b>关键词回退匹配</b> · AI 未返回有效工具，已用关键词兜底';
+          return '<i class="fa-solid fa-search"></i> <b>' + T('关键词回退匹配', 'Keyword fallback') + '</b>' +
+            T(' · AI 未返回有效工具，已用关键词兜底', ' · AI returned no valid tool; keyword fallback used');
         }
         if (ri.via === 'keyword') {
-          return '<i class="fa-solid fa-search"></i> <b>关键词精确匹配</b>';
+          return '<i class="fa-solid fa-search"></i> <b>' + T('关键词精确匹配', 'Exact keyword match') + '</b>';
         }
         if (ri.via === 'rag' || !out.matched) {
-          return '<i class="fa-solid fa-book"></i> <b>未匹配专用工具</b> · 转知识库检索';
+          return '<i class="fa-solid fa-book"></i> <b>' + T('未匹配专用工具', 'No dedicated tool matched') + '</b>' +
+            T(' · 转知识库检索', ' · searching the knowledge base');
         }
         return '';
       }
@@ -2536,20 +2561,20 @@
           return src;
         }
         if (out.blocked === 'paramMissing') {
-          return src + '<br><span class="chip">' + escapeHtml(out.tool.title) + '</span><b>参数不足：</b>' + (out.missing || []).join('、');
+          return src + '<br><span class="chip">' + escapeHtml(out.tool.title) + '</span><b>' + T('参数不足：', 'Missing parameters: ') + '</b>' + (out.missing || []).join(T('、', ', '));
         }
         if (out.error) {
-          return src + '<br><b>调用出错：</b>' + escapeHtml(out.error.code || '');
+          return src + '<br><b>' + T('调用出错：', 'Call error: ') + '</b>' + escapeHtml(out.error.code || '');
         }
         if (out.link) {
-          return src + '<br><span class="chip">' + escapeHtml(out.tool.title) + '</span><b>已匹配工具：</b>' + escapeHtml(out.tool.id);
+          return src + '<br><span class="chip">' + escapeHtml(out.tool.title) + '</span><b>' + T('已匹配工具：', 'Matched tool: ') + '</b>' + escapeHtml(out.tool.id);
         }
         var argStr = Object.keys(out.args || {}).filter(function (k) { return k.indexOf('_') !== 0; })
-          .map(function (k) { return k + '=' + out.args[k]; }).join('，');
+          .map(function (k) { return k + '=' + out.args[k]; }).join(T('，', ', '));
         return src + '<br><span class="chip">' + escapeHtml(out.tool.title) + '</span>' +
-          '<b>调用工具：</b>' + escapeHtml(out.tool.id) + '<br>' +
-          '<b>传入参数：</b>' + escapeHtml(argStr) + '<br>' +
-          '<b>依据标准：</b>' + (out.standards || []).join('、');
+          '<b>' + T('调用工具：', 'Calling tool: ') + '</b>' + escapeHtml(out.tool.id) + '<br>' +
+          '<b>' + T('传入参数：', 'Arguments: ') + '</b>' + escapeHtml(argStr) + '<br>' +
+          '<b>' + T('依据标准：', 'Basis: ') + '</b>' + (out.standards || []).join(T('、', ', '));
       }
       function appendUser(q) {
         var body = document.getElementById('aiModalBody');
@@ -2576,7 +2601,7 @@
           if (out.generated.citations && out.generated.citations.length) {
             var src = document.createElement('div');
             src.className = 'ai-sources';
-            var sh = document.createElement('div'); sh.className = 'ai-sub'; sh.textContent = '依据来源（IMA 知识库）';
+            var sh = document.createElement('div'); sh.className = 'ai-sub'; sh.textContent = T('依据来源（IMA 知识库）', 'Sources (IMA knowledge base)');
             src.appendChild(sh);
             out.generated.citations.forEach(function (c) {
               var it = document.createElement('div'); it.className = 'ai-src-item';
@@ -2589,7 +2614,7 @@
           if (out.generated.relatedTools && out.generated.relatedTools.length) {
             var rt = document.createElement('div');
             rt.className = 'ai-related';
-            var rh = document.createElement('div'); rh.className = 'ai-sub'; rh.textContent = '相关工具';
+            var rh = document.createElement('div'); rh.className = 'ai-sub'; rh.textContent = T('相关工具', 'Related tools');
             rt.appendChild(rh);
             out.generated.relatedTools.forEach(function (t) {
               var a = document.createElement('a');
@@ -2610,7 +2635,8 @@
         if (out.args && out.args._industryMissing) {
           var w = document.createElement('div');
           w.className = 'copyright-note';
-          w.textContent = '⚠ 未指定具体行业，按「其他未列明行业」（X 单指标）计算。如需精确判定请补充行业词，如「工业企业 118 人」。';
+          w.textContent = '⚠ ' + T('未指定具体行业，按「其他未列明行业」（X 单指标）计算。如需精确判定请补充行业词，如「工业企业 118 人」。',
+            'No industry specified; calculated under "Other unlisted industries" (single indicator X). Add an industry term for an exact determination, e.g. "industrial enterprise, 118 employees".');
           m.appendChild(w);
         }
         if (out.copyrightNote) {
@@ -2625,7 +2651,7 @@
           a.href = out.link;
           a.target = '_blank';
           a.rel = 'noopener';
-          a.innerHTML = '<i class="fa-solid fa-arrow-up-right-from-square"></i> ' + escapeHtml(out.linkText || '前往工具页');
+          a.innerHTML = '<i class="fa-solid fa-arrow-up-right-from-square"></i> ' + escapeHtml(out.linkText || T('前往工具页', 'Open tool'));
           m.appendChild(a);
         }
         // P3：用户确认过答/工具结果后，可一键生成公众号草稿（服务端未配置凭证时不展示）
@@ -2635,7 +2661,7 @@
           var dbtn = document.createElement('button');
           dbtn.className = 'ai-link-btn ai-draft-btn';
           dbtn.type = 'button';
-          dbtn.innerHTML = '<i class="fa-solid fa-pen-to-square"></i> 生成公众号草稿';
+          dbtn.innerHTML = '<i class="fa-solid fa-pen-to-square"></i> ' + T('生成公众号草稿', 'Create WeChat draft');
           dbtn.addEventListener('click', function () {
             generateWechatDraft(out, window.__lastAiQuery || '', dwrap);
           });
@@ -2653,25 +2679,25 @@
         appendUser(q);
         input.value = '';
         var btn = document.getElementById('aiModalBtn');
-        btn.disabled = true; btn.textContent = '思考中…';
+        btn.disabled = true; btn.textContent = T('思考中…', 'Thinking…');
         // thinking 占位
         var body = document.getElementById('aiModalBody');
         var thinking = document.createElement('div');
         thinking.className = 'ai-msg bot thinking';
-        thinking.textContent = 'AI 正在分析…';
+        thinking.textContent = T('AI 正在分析…', 'AI is analyzing…');
         body.appendChild(thinking);
         body.scrollTop = body.scrollHeight;
 
         window.SHEEN_ORCH.run(q).then(function (out) {
           body.removeChild(thinking);
-          btn.disabled = false; btn.textContent = '问 AI';
+          btn.disabled = false; btn.textContent = T('问 AI', 'Ask AI');
           appendBot(out);
         }).catch(function (e) {
           body.removeChild(thinking);
-          btn.disabled = false; btn.textContent = '问 AI';
+          btn.disabled = false; btn.textContent = T('问 AI', 'Ask AI');
           var m = document.createElement('div');
           m.className = 'ai-msg bot';
-          m.textContent = '出错了：' + (e && e.message ? e.message : e);
+          m.textContent = T('出错了：', 'Error: ') + (e && e.message ? e.message : e);
           body.appendChild(m);
         });
       }
@@ -2717,7 +2743,7 @@
       // P3：调用 wechat-draft-v2 Function 生成草稿，按钮原地替换为结果
       function generateWechatDraft(out, query, wrap) {
         var btn = wrap.querySelector('.ai-draft-btn');
-        if (btn) { btn.disabled = true; btn.textContent = '生成中…'; }
+        if (btn) { btn.disabled = true; btn.textContent = T('生成中…', 'Generating…'); }
         var content = formatWechatArticle(out, query);
         var title = (query || 'EHS 法规问答').slice(0, 64);
         fetch('/sheen-toolbox/api/wechat-draft-v2', {
@@ -2729,13 +2755,13 @@
         }).then(function (res) {
           if (res.body && res.body.ok) {
             var mid = String(res.body.media_id || '');
-            wrap.innerHTML = '<span class="ai-draft-ok">✓ 草稿已生成（media_id: ' + escapeHtml(mid.slice(0, 18)) + (mid.length > 18 ? '…' : '') + '），请到微信公众平台「草稿箱」查看并发布。</span>';
+            wrap.innerHTML = '<span class="ai-draft-ok">✓ ' + T('草稿已生成（media_id: ', 'Draft created (media_id: ') + escapeHtml(mid.slice(0, 18)) + (mid.length > 18 ? '…' : '') + T('），请到微信公众平台「草稿箱」查看并发布。', '). Open the WeChat Official Accounts "Drafts" folder to review and publish.') + '</span>';
           } else {
             var msg = (res.body && res.body.error) || ('HTTP ' + res.status);
-            wrap.innerHTML = '<span class="ai-draft-err">✗ 生成失败：' + escapeHtml(msg) + '</span>';
+            wrap.innerHTML = '<span class="ai-draft-err">✗ ' + T('生成失败：', 'Generation failed: ') + escapeHtml(msg) + '</span>';
           }
         }).catch(function (e) {
-          wrap.innerHTML = '<span class="ai-draft-err">✗ 网络错误：' + escapeHtml(e.message || e) + '</span>';
+          wrap.innerHTML = '<span class="ai-draft-err">✗ ' + T('网络错误：', 'Network error: ') + escapeHtml(e.message || e) + '</span>';
         });
       }
       document.addEventListener('keydown', function (e) {
