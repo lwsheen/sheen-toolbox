@@ -229,6 +229,13 @@
       .main-grid { grid-template-columns: 1fr !important; }
 
     }
+    /* 移动端：放在桌面 .sidebar 规则之后，覆盖 position/padding 并消除侧栏最小宽度撑出的横向滚动 */
+    @media (max-width: 900px) {
+      .main-grid { grid-template-columns: minmax(0, 1fr); }
+      .main-grid > * { min-width: 0; }
+      .sidebar { position: static; max-height: none; padding: 12px 16px; }
+      .tree-container { min-width: 0; }
+    }
 
   </style>
 
