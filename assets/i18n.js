@@ -62,7 +62,15 @@
     'occupational-disease-query': { t: 'Occupational Disease Catalog Lookup', d: '12 categories · 135 types' },
     'heat-index': { t: 'NWS Heat Index (Apparent Temperature) Lookup', d: 'Temp + humidity → feels-like' },
     'heat-stroke-first-aid': { t: 'Heat Stroke Emergency Treatment', d: 'Select the heat-stroke grade (single choice) the patient belongs to; the tool instantly shows graded cooling and transport steps. Based on GBZ 41-2019.' },
-    'chemical-burn-lookup': { t: 'Common Chemical Burn First-Aid Lookup', d: 'Based on <b>GBZ 51-2002 Annex D</b>, search by chemical name or filter by category to view the corresponding <b>cleaner</b> and <b>special treatment plan</b>. Total <b>28</b> common chemicals · <b>6</b> categories. This tool is for on-site preliminary reference only — for severe burns, <b>call 120 immediately</b>.' }
+    'chemical-burn-lookup': { t: 'Common Chemical Burn First-Aid Lookup', d: 'Based on <b>GBZ 51-2002 Annex D</b>, search by chemical name or filter by category to view the corresponding <b>cleaner</b> and <b>special treatment plan</b>. Total <b>28</b> common chemicals · <b>6</b> categories. This tool is for on-site preliminary reference only — for severe burns, <b>call 120 immediately</b>.' },
+    'safety-terms': { t: 'Work Safety Terms Lookup', d: 'GB/T 15236 draft · 163 terms with change notes' },
+    'change-management': { t: 'Management of Change Assessment', d: 'MOC · change grading · review checklist' },
+    'major-hazard-query': { t: 'Major Accident Hazard Determination Lookup', d: '382 determination items across 6 industries' },
+    'carbon-footprint-calculator': { t: 'Carbon Footprint Calculator', d: 'Personal & product lifecycle per GB/T 24067-2024' },
+    'three-simultaneous-classification': { t: '“Three Simultaneous” Classification Lookup', d: 'EIA / safety / occupational health classification' },
+    'enterprise-size-classification': { t: 'Enterprise Size Classification', d: 'Large / medium / small / micro per industry thresholds' },
+    'osha-recordable': { t: 'OSHA Recordable Incident Assistant', d: 'Recordability determination per 29 CFR 1904' },
+    'bund-capacity-calculator': { t: 'Bund Capacity Calculator', d: 'Effective containment volume' }
   };
 
   /* ---------- 2. 通用 UI / 区块标签（精确匹配整段文本后翻译） ---------- */
