@@ -266,12 +266,15 @@
       if (bc) {
         var a = bc.querySelector('a');
         if (a) {
-          for (var i = 0; i < a.childNodes.length; i++) {
-            var n = a.childNodes[i];
-            if (n.nodeType === 3 && n.textContent.trim() === '返回首页') {
-              if (!a.dataset.zh) a.dataset.zh = n.textContent;
-              n.textContent = en ? 'Home' : a.dataset.zh;
+          if (!a._zhNode) {
+            for (var i = 0; i < a.childNodes.length; i++) {
+              var n = a.childNodes[i];
+              if (n.nodeType === 3 && n.textContent.trim() === '返回首页') { a._zhNode = n; break; }
             }
+          }
+          if (a._zhNode) {
+            if (!a.dataset.zh) a.dataset.zh = a._zhNode.textContent;
+            a._zhNode.textContent = en ? 'Home' : a.dataset.zh;
           }
         }
         var span = bc.querySelector('span');
