@@ -89,7 +89,7 @@
         .sheen-header-brand {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 9px;
             color: var(--white);
             font-size: 16px;
             font-weight: 700;
@@ -98,6 +98,9 @@
             white-space: nowrap;
         }
         .sheen-header-brand i { color: var(--brand-red); font-size: 20px; }
+        .brand-wordmark { display: flex; align-items: baseline; gap: 7px; line-height: 1; }
+        .brand-wordmark strong { font-size: 16px; font-weight: 800; letter-spacing: 1px; color: var(--white); }
+        .brand-wordmark span { font-size: 10px; font-weight: 500; letter-spacing: 2.2px; color: rgba(255,255,255,0.48); }
         .sheen-logo {
             width: 28px;
             height: 28px;
@@ -161,15 +164,25 @@
         /* ===== 主区 ===== */
         .hero {
             text-align: center;
-            padding: 24px 24px 0;
+            padding: 22px 24px 0;
             max-width: 720px;
             margin: 0 auto;
         }
         .hero h1 {
-            font-size: 20px;
+            font-size: 22px;
             font-weight: 700;
             color: var(--text-primary);
-            margin-bottom: 4px;
+            letter-spacing: -0.2px;
+            margin-bottom: 6px;
+        }
+        .hero h1::after {
+            content: '';
+            display: block;
+            width: 26px;
+            height: 3px;
+            border-radius: 2px;
+            background: var(--brand-red);
+            margin: 10px auto 0;
         }
         .hero p {
             font-size: 13px;
@@ -191,8 +204,8 @@
         .tool-card {
             background: var(--bg-card);
             border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 9px 12px;
+            border-radius: 12px;
+            padding: 10px 12px;
             text-decoration: none;
             transition: all 0.2s ease;
             display: flex;
@@ -201,9 +214,9 @@
             position: relative;
         }
         .tool-card:hover {
-            border-color: var(--brand-red);
+            border-color: rgba(240,55,82,0.55);
             transform: translateY(-2px);
-            box-shadow: 0 4px 16px rgba(240,55,82,0.10);
+            box-shadow: 0 6px 20px rgba(240,55,82,0.10);
         }
         .tool-card:active { transform: scale(0.98); }
 
@@ -220,13 +233,14 @@
                白 on #F03752 = 3.91:1 已达标；surface 档（#F03752 / 5.01:1）
                是给「白字压在红底上」的**文本**用的，套到图标上只会把品牌红压暗。
                （2026-10-31 修正：这一处曾被 #470 的规则误伤） */
-            background: var(--brand-red);
-            color: var(--white);
+            background: var(--brand-red-light);
+            color: var(--brand-red);
             flex-shrink: 0;
             transition: all 0.2s ease;
         }
         .tool-card:hover .tool-icon {
             background: var(--brand-red);
+            color: var(--white);
         }
 
         .tool-card .card-text {
@@ -288,13 +302,14 @@
             right: 5px;
             width: 18px;
             height: 18px;
-            color: var(--border);
+            color: var(--text-tertiary);
             font-size: 11px;
             cursor: grab;
-            opacity: 0.4;
+            opacity: 0;
             transition: all 0.2s;
         }
-        .tool-card:hover .drag-handle { color: var(--brand-red); opacity: 1; }
+        .tool-card:hover .drag-handle, .tool-card:focus-within .drag-handle { color: var(--brand-red); opacity: 0.85; }
+        @media (hover: none) { .tool-card .drag-handle { display: none; } }
         .tool-grid.filtering .tool-card .drag-handle { display: none; }
         .tool-card .core-badge{position:absolute;top:50%;right:12px;transform:translateY(-50%);color: var(--brand-red);font-size:12px;font-weight:600;letter-spacing:1px;z-index:2}
         .tool-card .coming-badge { display: none; }
@@ -573,8 +588,9 @@
         }
         .chip:hover { border-color: var(--brand-red); color: var(--brand-red); }
         .chip.active { background: var(--brand-red); border-color: var(--brand-red); color: var(--white); }
-        .filter-hint { text-align: center; font-size: 12px; color: var(--text-secondary); margin-top: 10px; }
-        .filter-hint a { color: var(--brand-red); text-decoration: none; cursor: pointer; }
+        .filter-hint { display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 11.5px; color: var(--text-tertiary); margin-top: 8px; }
+        .filter-hint .filter-count b { color: var(--text-secondary); font-weight: 600; }
+        .filter-hint a { color: var(--brand-red); text-decoration: none; cursor: pointer; font-size: 11.5px; }
         .filter-hint a:hover { text-decoration: underline; }
         /* chips 键盘焦点可达性 */
         .chip:focus-visible { outline: 2px solid var(--tech-blue); outline-offset: 2px; }
@@ -813,14 +829,18 @@
         .site-counter b { color: var(--text-primary); font-weight: 700; }
 
         @media (max-width: 720px) {
-            .hero { padding: 20px 16px 0; }
-            .hero h1 { font-size: 18px; }
+            .hero { padding: 18px 16px 0; }
+            .hero h1 { font-size: 19px; }
             .tool-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); padding: 14px 16px 28px; gap: 8px; }
             .home-filter { padding: 0 16px; }
             .search-box { max-width: 100%; }
             .sheen-header { padding: 8px 16px; }
             .sheen-header-brand { font-size: 14px; }
+            .brand-wordmark strong { font-size: 15px; }
             .sheen-header-info { font-size: 12px; gap: 10px; }
+            .cat-chips { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; gap: 6px; margin-top: 10px; padding: 0 2px 2px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+            .cat-chips::-webkit-scrollbar { display: none; }
+            .chip { flex: 0 0 auto; padding: 5px 14px; }
             .tool-card { padding: 8px 11px; }
             .tool-card .tool-icon { width: 28px; height: 28px; font-size: 13px; border-radius: 7px; }
             .tool-card h3 { font-size: 12px; }
@@ -834,9 +854,11 @@
             .tool-card { padding: 8px 10px; border-radius: 8px; }
             .tool-card h3 { font-size: 11.5px; }
             .tool-card .tool-icon { width: 24px; height: 24px; font-size: 12px; border-radius: 6px; }
-            .sheen-header { padding: 8px 12px; gap: 6px 8px; flex-wrap: wrap; }
-            .sheen-header-brand { font-size: 13px; flex: 1 1 100%; }
-            .sheen-header-info { font-size: 12px; gap: 8px; flex: 1 1 100%; justify-content: flex-end; }
+            .sheen-header { padding: 8px 12px; gap: 8px; flex-wrap: nowrap; }
+            .sheen-header-brand { font-size: 13px; }
+            .brand-wordmark strong { font-size: 14px; }
+            .brand-wordmark span { display: none; }
+            .sheen-header-info { font-size: 12px; gap: 10px; flex: 0 0 auto; }
             .sheen-footer { padding: 12px 16px; font-size: 12px; }
             .recent-bar { padding: 0 12px; }
             .recent-bar-inner { padding: 6px 0; }
@@ -852,24 +874,23 @@
     <header class="sheen-header">
         <div class="sheen-header-brand">
             <img src="assets/sheen-logo.png" alt="SHEEN Toolbox" class="sheen-logo" />
-            SHEEN Toolbox
+            <span class="brand-wordmark"><strong>SHEEN</strong><span>TOOLBOX</span></span>
         </div>
         <div class="sheen-header-info">
-            <span><i class="fa-solid fa-clock"></i> <span id="liveTime"></span></span>
             <button type="button" id="donateBtn" class="donate-btn" onclick="openDonate()"><i class="fa-solid fa-heart"></i> <span data-i18n="donateBtn">支持作者</span></button>
             <button type="button" id="langToggle" class="lang-toggle" aria-label="切换语言 / Switch language"><i class="fa-solid fa-globe" aria-hidden="true"></i><span id="langLabel">EN</span></button>
         </div>
     </header>
 
     <div class="hero">
-        <h1 data-i18n="heroTitle">专业 EHS 工具，一站直达</h1>
-        <p data-i18n="heroSub">依据国家标准与行业规范，面向环境健康安全领域的专业计算与检查工具集。</p>
+        <h1 data-i18n="heroTitle">EHS 专业工具，一站直达</h1>
+        <p data-i18n="heroSub">标准为据 · 安全有方</p>
     </div>
 
     <div class="home-filter no-print">
         <div class="search-box" style="position:relative">
             <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="text" id="toolSearch" data-i18n-ph="searchPh" placeholder="搜索工具名称或关键字，如 灭火器 / 危化品 / 风险" autocomplete="off" />
+            <input type="text" id="toolSearch" data-i18n-ph="searchPh" placeholder="搜索工具、标准号或关键词" autocomplete="off" />
             <button type="button" id="searchClear" class="search-clear" title="清除"><i class="fa-solid fa-xmark"></i></button>
             <button type="button" class="ai-icon-btn" id="aiIconBtn" onclick="sheenOpenAiModal()" aria-label="问 AI 助手" title="问 AI 助手" data-i18n-aria="askAiFull" data-i18n-title="askAiFull"><i class="fa-solid fa-robot"></i><span class="ai-icon-label" data-i18n="askAi">问 AI</span></button>
             <!-- 搜索历史下拉 -->
@@ -912,13 +933,13 @@
             <button type="button" class="chip" data-cat="检查" data-i18n="catInspect" aria-pressed="false">检查</button>
             <button type="button" class="chip" data-cat="办理" data-i18n="catHandle" aria-pressed="false">办理</button>
         </div>
-        <div class="filter-hint"><span data-i18n="filterHintPre">拖动卡片可自定义顺序 · </span><a id="resetOrder" data-i18n="resetOrder">重置顺序</a><button type="button" id="editOrderToggle" class="edit-toggle" style="display:none">排序</button><span data-i18n="filterHintMid"> · 当前显示 </span><b id="visCount">0</b><span data-i18n="filterHintPost"> 个</span></div>
+        <div class="filter-hint"><span class="filter-count"><b id="visCount">0</b><span data-i18n="filterCountPost"> 个工具</span></span><a id="resetOrder" data-i18n="resetOrder" hidden>重置排序</a><button type="button" id="editOrderToggle" class="edit-toggle" style="display:none">排序</button></div>
         <div class="filter-context" id="filterContext"></div>
     </div>
 
     <!-- 最近更新（数据来自 tool-meta.json 的 dataUpdated，由 NEW 角标同一请求顺带渲染） -->
     <section class="recent-updates" id="recentUpdates" aria-label="最近更新工具" hidden>
-        <h2 class="ru-title"><i class="fa-solid fa-clock-rotate-left"></i> <span data-i18n="recentUpdatesTitle">最近更新</span></h2>
+        <h2 class="ru-title"><i class="fa-solid fa-clock-rotate-left"></i> <span data-i18n="recentUpdatesTitle">更新</span></h2>
         <div class="ru-list" id="recentList"></div>
     </section>
 
@@ -1581,8 +1602,9 @@
                     .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
             }
             list.innerHTML = rows.map(function(r) {
-                return '<a class="ru-item" href="/sheen-toolbox/' + r.slug + '/">' +
-                    '<b>' + esc(r.name) + '</b><time datetime="' + r.date + '">' + r.date + '</time></a>';
+                var shortDate = String(r.date || '').slice(5);
+                return '<a class="ru-item" href="/sheen-toolbox/' + r.slug + '/" title="' + esc(r.date) + '">' +
+                    '<b>' + esc(r.name) + '</b><time datetime="' + r.date + '">' + shortDate + '</time></a>';
             }).join('');
             host.hidden = false;
         }
@@ -1814,6 +1836,8 @@
                 hrefs.push(c.getAttribute('href'));
             });
             localStorage.setItem(orderKey, JSON.stringify(hrefs));
+            var rl = document.getElementById('resetOrder');
+            if (rl) rl.hidden = false;
         }
 
         // ===== API 配置（全局共享） =====
@@ -1975,17 +1999,15 @@
 
         var UI = {
             heroTitle: {en:'Professional EHS Tools, All in One Place'},
-            heroSub: {en:'Professional calculation and inspection tools for EHS, based on national standards and industry codes.'},
-            searchPh: {en:'Search tools by name or keyword, e.g. extinguisher / chemical / risk'},
+            heroSub: {en:'Standards first · Safety by design'},
+            searchPh: {en:'Search tools, standards or keywords'},
             catAll: {en:'All'},
             catCalc: {en:'Calculator'},
             catQuery: {en:'Query'},
             catAnalysis: {en:'Analysis'},
             catInspect: {en:'Inspection'},
             catHandle: {en:'Handling'},
-            filterHintPre: {en:'Drag cards to reorder · '},
-            filterHintMid: {en:' · Showing '},
-            filterHintPost: {en:' tools'},
+            filterCountPost: {en:' tools'},
             toolCountUnit: {en:' tools'},
             qrLabelTop: {en:'Follow'},
             qrLabelBrand: {en:'SHEEN EHS'},
@@ -2002,7 +2024,7 @@
             donateQrCap: {en:'Scan with WeChat to support'},
             askAi: {en:'Ask AI'},
             resetOrder: {en:'Reset order'},
-            recentUpdatesTitle: {en:'Recently updated'},
+            recentUpdatesTitle: {en:'Recent'},
             moreTools: {en:'More tools coming soon'},
             skipToContent: {en:'Skip to main content'},
             coreBadge: {en:'Core'},
@@ -2328,9 +2350,11 @@
         }
         var resetLink = document.getElementById('resetOrder');
         if (resetLink) {
+            try { resetLink.hidden = !localStorage.getItem(orderKey); } catch (err) { resetLink.hidden = true; }
             resetLink.addEventListener('click', function(e) {
                 e.preventDefault();
                 localStorage.removeItem(orderKey);
+                resetLink.hidden = true;
                 var map = {};
                 grid.querySelectorAll('.tool-card:not(.placeholder)').forEach(function(c) {
                     map[c.getAttribute('href')] = c;
