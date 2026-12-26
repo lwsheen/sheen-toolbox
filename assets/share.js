@@ -283,3 +283,31 @@
     }
     initEnhancements();
 })();
+
+/* 回到顶部：长页面滚动超过一屏后出现 */
+(function () {
+    'use strict';
+    function initBackTop() {
+        if (document.getElementById('sheenBackTop')) return;
+        var btn = document.createElement('button');
+        btn.id = 'sheenBackTop';
+        btn.type = 'button';
+        btn.className = 'sheen-backtop';
+        btn.setAttribute('aria-label', '回到顶部');
+        btn.title = '回到顶部';
+        btn.innerHTML = '<i class="fa-solid fa-arrow-up"></i>';
+        btn.addEventListener('click', function () {
+            var reduce = false;
+            try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+            window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+        });
+        document.body.appendChild(btn);
+        function onScroll() {
+            btn.classList.toggle('show', window.scrollY > 600);
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initBackTop);
+    else initBackTop();
+})();
