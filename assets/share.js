@@ -311,3 +311,29 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initBackTop);
     else initBackTop();
 })();
+
+/* 副标题层级：把「用途」和「依据」拆成主/次两行，降低法规堆叠感 */
+(function () {
+    'use strict';
+    function splitSubtitles() {
+        document.querySelectorAll('.page-subtitle').forEach(function (el) {
+            if (el.querySelector('.sub-basis')) return;
+            var raw = (el.textContent || '').trim();
+            var m = raw.match(/^(.{6,}?)[，。；]\s*(依据[^。]+。?)$/);
+            if (!m) return;
+            var main = document.createElement('span');
+            main.className = 'sub-main';
+            main.textContent = m[1];
+            var basis = document.createElement('span');
+            basis.className = 'sub-basis';
+            basis.textContent = m[2];
+            el.textContent = '';
+            el.appendChild(main);
+            el.appendChild(basis);
+        });
+    }
+    function run() { splitSubtitles(); setTimeout(splitSubtitles, 300); }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+    else run();
+    window.addEventListener('sheen:langchange', function () { setTimeout(splitSubtitles, 40); });
+})();
