@@ -316,6 +316,9 @@
     }
   }
 
+  // 供自带语言切换按钮的页面复用同一套页面标题/面包屑/页脚翻译
+  window.__sheenI18nApply = apply;
+
   function injectToggle() {
     if (document.getElementById('langToggle')) return;
     var btn = document.createElement('button');
