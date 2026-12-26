@@ -164,7 +164,7 @@
         /* ===== 主区 ===== */
         .hero {
             text-align: center;
-            padding: 22px 24px 0;
+            padding: 14px 24px 0;
             max-width: 720px;
             margin: 0 auto;
         }
@@ -173,16 +173,16 @@
             font-weight: 700;
             color: var(--text-primary);
             letter-spacing: -0.2px;
-            margin-bottom: 6px;
+            margin-bottom: 0;
         }
         .hero h1::after {
             content: '';
             display: block;
-            width: 26px;
+            width: 22px;
             height: 3px;
             border-radius: 2px;
             background: var(--brand-red);
-            margin: 10px auto 0;
+            margin: 7px auto 0;
         }
         .hero p {
             font-size: 13px;
@@ -193,10 +193,10 @@
         /* ===== 工具卡片 ===== */
         .tool-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-            gap: 10px;
-            padding: 20px 24px 36px;
-            max-width: 1160px;
+            grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
+            gap: 8px;
+            padding: 10px 24px 28px;
+            max-width: 1240px;
             margin: 0 auto;
             width: 100%;
         }
@@ -204,13 +204,13 @@
         .tool-card {
             background: var(--bg-card);
             border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 10px 12px;
+            border-radius: 10px;
+            padding: 8px 10px;
             text-decoration: none;
             transition: all 0.2s ease;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             position: relative;
         }
         .tool-card:hover {
@@ -221,13 +221,13 @@
         .tool-card:active { transform: scale(0.98); }
 
         .tool-card .tool-icon {
-            width: 30px;
-            height: 30px;
-            border-radius: 8px;
+            width: 26px;
+            height: 26px;
+            border-radius: 7px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 14px;
+            font-size: 13px;
             /* 图标瓦片用 **logo 红本体**，不用 surface 档。
                这里装的是白色 FA 字形（图形），按 WCAG 1.4.11 非文本对比度门槛 3:1，
                白 on #F03752 = 3.91:1 已达标；surface 档（#F03752 / 5.01:1）
@@ -335,7 +335,7 @@
         }
 
         /* ===== 首页搜索 + 分类筛选 ===== */
-        .home-filter { max-width: 1160px; margin: 4px auto 0; padding: 0 24px; width: 100%; }
+        .home-filter { max-width: 1240px; margin: 8px auto 0; padding: 0 24px; width: 100%; }
         .search-box {
             display: flex;
             align-items: center;
@@ -343,8 +343,8 @@
             background: var(--bg-card);
             border: 1.5px solid var(--border);
             border-radius: 60px;
-            padding: 9px 16px;
-            max-width: 520px;
+            padding: 7px 14px;
+            max-width: 480px;
             margin: 0 auto;
             transition: all 0.2s;
         }
@@ -573,14 +573,14 @@
             font-size: 11px; padding: 2px 4px; border-radius: 4px; flex: 0 0 auto;
         }
         .search-history-item .sh-del:hover { color: var(--brand-red); background: var(--brand-red-light); }
-        .cat-chips { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+        .cat-chips { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-top: 0; }
         .chip {
             border: 1.5px solid var(--border);
             background: var(--bg-card);
             color: var(--text-secondary);
             font-size: 12px;
             font-weight: 600;
-            padding: 6px 16px;
+            padding: 5px 14px;
             border-radius: 60px;
             cursor: pointer;
             transition: all 0.2s;
@@ -592,32 +592,33 @@
         .filter-hint .filter-count b { color: var(--text-secondary); font-weight: 600; }
         .filter-hint a { color: var(--brand-red-deep); text-decoration: none; cursor: pointer; font-size: 11.5px; }
         .filter-hint a:hover { text-decoration: underline; }
+        /* 默认不显示计数/重置文字；筛选计数由 filterContext 承担，仅自定义排序时显示重置入口 */
+        .home-toolbar:not(.has-order) .filter-hint { display: none; }
         /* 吸顶分类栏：搜索滚动后仍可切换分类 */
         .home-toolbar {
             position: sticky;
             top: 0;
             z-index: 40;
-            padding: 8px 24px 6px;
+            padding: 6px 24px 2px;
             background: rgba(248,249,250,0.94);
             -webkit-backdrop-filter: blur(10px);
             backdrop-filter: blur(10px);
         }
         .home-toolbar .cat-chips { margin-top: 0; }
-        .home-toolbar .filter-hint { margin-top: 6px; }
-        /* 「全部」视图的分类分组标题 */
+        .home-toolbar .filter-hint { margin-top: 4px; }
+        /* 「全部」视图的分类分组标题（轻量、紧凑，不再画整行分隔线） */
         .group-label {
             grid-column: 1 / -1;
             display: flex;
             align-items: center;
-            gap: 8px;
-            margin: 12px 2px 0;
-            font-size: 12px;
+            gap: 6px;
+            margin: 6px 2px 0;
+            font-size: 11px;
             font-weight: 700;
-            color: var(--text-secondary);
-            letter-spacing: 0.5px;
+            color: var(--text-tertiary);
+            letter-spacing: 0.4px;
         }
-        .group-label::before { content: ''; width: 3px; height: 12px; border-radius: 2px; background: var(--brand-red); }
-        .group-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+        .group-label::before { content: ''; width: 3px; height: 10px; border-radius: 2px; background: var(--brand-red); }
         .group-label:first-child { margin-top: 0; }
         /* chips 键盘焦点可达性 */
         .chip:focus-visible { outline: 2px solid var(--tech-blue); outline-offset: 2px; }
@@ -856,31 +857,32 @@
         .site-counter b { color: var(--text-primary); font-weight: 700; }
 
         @media (max-width: 720px) {
-            .hero { padding: 18px 16px 0; }
+            .hero { padding: 12px 16px 0; }
             .hero h1 { font-size: 19px; }
-            .tool-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); padding: 14px 16px 28px; gap: 8px; }
-            .home-filter { padding: 0 16px; }
-            .search-box { max-width: 100%; }
+            .hero h1::after { margin-top: 6px; }
+            .tool-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); padding: 10px 16px 24px; gap: 8px; }
+            .home-filter { padding: 0 16px; margin-top: 4px; }
+            .search-box { max-width: 100%; padding: 7px 13px; }
             .sheen-header { padding: 8px 16px; }
             .sheen-header-brand { font-size: 14px; }
             .brand-wordmark strong { font-size: 15px; }
             .sheen-header-info { font-size: 12px; gap: 10px; }
             .cat-chips { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; gap: 6px; margin-top: 10px; padding: 0 2px 2px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
             .cat-chips::-webkit-scrollbar { display: none; }
-            .home-toolbar { padding: 8px 16px 6px; }
+            .home-toolbar { padding: 6px 16px 2px; }
             .home-toolbar .cat-chips { margin-top: 0; }
-            .chip { flex: 0 0 auto; padding: 5px 14px; }
-            .tool-card { padding: 8px 11px; }
-            .tool-card .tool-icon { width: 28px; height: 28px; font-size: 13px; border-radius: 7px; }
+            .chip { flex: 0 0 auto; padding: 5px 13px; }
+            .group-label { margin-top: 4px; }
+            .tool-card { padding: 7px 9px; }
+            .tool-card .tool-icon { width: 26px; height: 26px; font-size: 12px; border-radius: 7px; }
             .tool-card h3 { font-size: 12px; }
         }
 
         @media (max-width: 480px) {
-            .hero { padding: 16px 12px 0; }
-            .hero h1 { font-size: 16px; }
-            .hero p { font-size: 12px; }
-            .tool-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); padding: 12px 12px 22px; gap: 7px; }
-            .tool-card { padding: 8px 10px; border-radius: 8px; }
+            .hero { padding: 10px 12px 0; }
+            .hero h1 { font-size: 18px; }
+            .tool-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); padding: 10px 12px 20px; gap: 7px; }
+            .tool-card { padding: 7px 9px; border-radius: 8px; }
             .tool-card h3 { font-size: 11.5px; }
             .tool-card .tool-icon { width: 24px; height: 24px; font-size: 12px; border-radius: 6px; }
             .sheen-header { padding: 8px 12px; gap: 8px; flex-wrap: nowrap; }
@@ -889,9 +891,7 @@
             .brand-wordmark span { display: none; }
             .sheen-header-info { font-size: 12px; gap: 10px; flex: 0 0 auto; }
             .sheen-footer { padding: 12px 16px; font-size: 12px; }
-            .recent-bar { padding: 0 12px; }
-            .recent-bar-inner { padding: 6px 0; }
-            .home-toolbar { padding: 8px 12px 6px; }
+            .home-toolbar { padding: 6px 12px 2px; }
             .tool-card .move-btns button { width: 28px; height: 24px; font-size: 12px; }
             .edit-toggle { padding: 3px 10px; }
         }
@@ -913,8 +913,7 @@
     </header>
 
     <div class="hero">
-        <h1 data-i18n="heroTitle">EHS 专业工具，一站直达</h1>
-        <p data-i18n="heroSub">标准为据 · 安全有方</p>
+        <h1 data-i18n="heroTitle">EHS 专业工具</h1>
     </div>
 
     <div class="home-filter no-print">
@@ -970,60 +969,54 @@
         <div class="filter-context" id="filterContext"></div>
     </div>
 
-    <!-- 最近更新（数据来自 tool-meta.json 的 dataUpdated，由 NEW 角标同一请求顺带渲染） -->
-    <section class="recent-updates" id="recentUpdates" aria-label="最近更新工具" hidden>
-        <h2 class="ru-title"><i class="fa-solid fa-clock-rotate-left"></i> <span data-i18n="recentUpdatesTitle">更新</span></h2>
-        <div class="ru-list" id="recentList"></div>
-    </section>
-
     <div class="tool-grid" id="toolGrid">
         <a href="/sheen-toolbox/safety-terms/" class="tool-card" draggable="true" data-cat="查询" data-zh-desc="GB/T 15236 征求意见稿 · 163 条 · 新增/修改标注" data-slug="safety-terms">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-book-open"></i></div>
-            <div class="card-text"><h3 title="安全生产术语查询">安全生产术语查询</h3></div>
+            <div class="card-text"><h3 title="安全生产术语查询">安全生产术语</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/pssr-checklist/" class="tool-card" draggable="true" data-cat="检查" data-zh-desc="多行业增强版检查表" data-slug="pssr-checklist">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-clipboard-check"></i></div>
-            <div class="card-text"><h3 title="PSSR 开车前安全检查表">PSSR 检查表</h3></div>
+            <div class="card-text"><h3 title="PSSR 开车前安全检查表">PSSR 审查</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/change-management/" class="tool-card" draggable="true" data-cat="分析" data-zh-desc="MOC · 变更分级 · 审查要素清单" data-slug="change-management">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-arrows-rotate"></i></div>
-            <div class="card-text"><h3 title="变更管理评估工具">变更管理评估工具</h3></div>
+            <div class="card-text"><h3 title="变更管理评估工具">变更管理</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/pha-analysis/" class="tool-card" draggable="true" data-cat="分析" data-zh-title="PHA 过程危害分析工作台" data-zh-desc="PHA 过程危害分析工作台：HAZID/What-If/HAZOP/FMEA 检查表工作表 · 保护层分析（LOPA）内嵌与 SIL 定级 · 故障树分析 FTA 最小割集 · 事件树分析 ETA 屏障分支 · 蝴蝶结分析 Bow-Tie 屏障管理与风险矩阵 · 风险评估工具与九法速查" data-slug="pha-analysis">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-diagram-project"></i></div>
-            <div class="card-text"><h3 title="PHA 过程危害分析工作台">PHA 过程危害分析</h3></div>
+            <div class="card-text"><h3 title="PHA 过程危害分析工作台">PHA 危害分析</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/safety-signs/" class="tool-card" draggable="true" data-cat="查询" data-zh-desc="GB 2894-2025 · 139 个图形标志 1:1 切图" data-slug="safety-signs">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-signs-post"></i></div>
-            <div class="card-text"><h3 title="安全色和安全标志查询">安全色和安全标志查询</h3></div>
+            <div class="card-text"><h3 title="安全色和安全标志查询">安全色与标志</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
-        <a href="/sheen-toolbox/eyewash/" class="tool-card" draggable="true" data-cat="查询" data-zh-desc="GB 38144-2025 现场检查表" data-slug="eyewash">
+        <a href="/sheen-toolbox/eyewash/" class="tool-card" draggable="true" data-cat="检查" data-zh-desc="GB 38144-2025 现场检查表" data-slug="eyewash">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-eye"></i></div>
-            <div class="card-text"><h3 title="洗眼器安全技术检查表">洗眼器安全技术检查表</h3></div>
+            <div class="card-text"><h3 title="洗眼器安全技术检查表">洗眼器</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/three-in-one-checklist/" class="tool-card" draggable="true" data-cat="检查" data-zh-desc="住宿+生产/储存/经营混合场所 39 项排查" data-slug="three-in-one-checklist">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
-            <div class="card-text"><h3 title="三合一场所火灾隐患排查表">三合一场所火灾隐患排查表</h3></div>
+            <div class="card-text"><h3 title="三合一场所火灾隐患排查表">三合一场所</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/regulation-standards/" class="tool-card tool-core" draggable="true" data-cat="查询" data-zh-desc="法规标准速查 · 40 工具对照 · 合规评价" data-slug="regulation-standards">
@@ -1031,320 +1024,320 @@
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <span class="core-badge" data-i18n="coreBadge">核心</span>
             <div class="tool-icon"><i class="fa-solid fa-scale-balanced"></i></div>
-            <div class="card-text"><h3 title="EHS 法规标准清单">EHS 法规标准清单</h3></div>
+            <div class="card-text"><h3 title="EHS 法规标准清单">法规标准清单</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/fire-extinguisher/" class="tool-card" draggable="true" data-cat="计算" data-zh-title="灭火器配置工具" data-zh-desc="配置计算 · 车载要求 · GB 50140/7258/34655 GB 50140 配置计算 · GB 7258/34655 车载要求" data-slug="fire-extinguisher">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-fire-extinguisher"></i></div>
-            <div class="card-text"><h3 title="灭火器配置工具">灭火器配置工具</h3></div>
+            <div class="card-text"><h3 title="灭火器配置工具">灭火器配置</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/safety-production-cost-calculator/" class="tool-card" draggable="true" data-cat="计算" data-zh-desc="依据财企〔2022〕136号" data-slug="safety-production-cost-calculator">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-calculator"></i></div>
-            <div class="card-text"><h3 title="安全生产费用计算器">安全生产费用计算器</h3></div>
+            <div class="card-text"><h3 title="安全生产费用计算器">安全生产费用</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/safety-days-calculator/" class="tool-card" draggable="true" data-cat="计算" data-zh-desc="连续无事故天数与里程碑" data-slug="safety-days-calculator">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-calendar-check"></i></div>
-            <div class="card-text"><h3 title="安全生产天数计算器">安全生产天数计算器</h3></div>
+            <div class="card-text"><h3 title="安全生产天数计算器">安全生产天数</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/work-injury-medical-visit/" class="tool-card" draggable="true" data-cat="办理" data-zh-title="工伤异地就医备案清单" data-zh-desc="人社厅函〔2026〕102号 · 异地就医备案一页纸清单 2026-11-1起手工报销备案线上办 · 三类人员 · 四入口 · 八步流程" data-slug="work-injury-medical-visit">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-file-circle-check"></i></div>
-            <div class="card-text"><h3 title="工伤异地就医备案清单">工伤异地就医备案清单</h3></div>
+            <div class="card-text"><h3 title="工伤异地就医备案清单">工伤异地就医</h3></div>
         </a>
         <a href="/sheen-toolbox/work-injury-calculator/" class="tool-card" draggable="true" data-cat="计算" data-zh-desc="依据《工伤保险条例》估算赔偿" data-slug="work-injury-calculator">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-user-injured"></i></div>
-            <div class="card-text"><h3 title="工伤理赔计算器">工伤理赔计算器</h3></div>
+            <div class="card-text"><h3 title="工伤理赔计算器">工伤理赔</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/jsa-lec/" class="tool-card" draggable="true" data-cat="分析" data-zh-desc="工作安全分析 + 风险评价" data-slug="jsa-lec">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
-            <div class="card-text"><h3 title="JSA + LEC 风险分析">JSA/LEC 风险分析</h3></div>
+            <div class="card-text"><h3 title="JSA + LEC 风险分析">JSA/LEC 分析</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/industry-classification/" class="tool-card" draggable="true" data-cat="查询" data-zh-desc="国民经济行业分类" data-slug="industry-classification">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-sitemap"></i></div>
-            <div class="card-text"><h3 title="行业分类查询">行业分类查询</h3></div>
+            <div class="card-text"><h3 title="行业分类查询">行业分类</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/occupational-risk-classification/" class="tool-card" draggable="true" data-cat="查询" data-zh-desc="职业病危害风险分级" data-slug="occupational-risk-classification">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-industry"></i></div>
-            <div class="card-text"><h3 title="职业病风险分类查询">职业病风险分类查询</h3></div>
+            <div class="card-text"><h3 title="职业病风险分类查询">职业病风险分类</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/accident-classification/" class="tool-card" draggable="true" data-cat="查询" data-zh-desc="GB 6441-2025 事故类型与编码" data-slug="accident-classification">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
-            <div class="card-text"><h3 title="生产安全事故分类查询">生产安全事故分类查询</h3></div>
+            <div class="card-text"><h3 title="生产安全事故分类查询">事故分类</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/working-height-classification/" class="tool-card" draggable="true" data-cat="查询" data-zh-desc="GB 3608-2025 分级与判定" data-slug="working-height-classification">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-stairs"></i></div>
-            <div class="card-text"><h3 title="高处作业分级查询">高处作业分级查询</h3></div>
+            <div class="card-text"><h3 title="高处作业分级查询">高处作业分级</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/dangerous-goods-query/" class="tool-card" draggable="true" data-cat="查询" data-zh-desc="767 项危险货物查询" data-slug="dangerous-goods-query">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-skull-crossbones"></i></div>
-            <div class="card-text"><h3 title="危险货物查询">危险货物查询</h3></div>
+            <div class="card-text"><h3 title="危险货物查询">危险货物</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/hazardous-chemicals-query/" class="tool-card" draggable="true" data-cat="查询" data-zh-desc="2830 项危化品查询" data-slug="hazardous-chemicals-query">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-flask"></i></div>
-            <div class="card-text"><h3 title="危险化学品查询">危险化学品查询</h3></div>
+            <div class="card-text"><h3 title="危险化学品查询">危险化学品</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/special-work-query/" class="tool-card" draggable="true" data-cat="查询" data-zh-desc="三类特种作业目录 + 官方证书核验" data-slug="special-work-query">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-id-card-clip"></i></div>
-            <div class="card-text"><h3 title="特种作业目录查询与证书验证">特种作业查询与验证</h3></div>
+            <div class="card-text"><h3 title="特种作业目录查询与证书验证">特种作业</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/special-equipment-query/" class="tool-card" draggable="true" data-cat="查询" data-zh-desc="八大类详解 · 叉车属性判定 · 误区纠正" data-slug="special-equipment-query">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-shield"></i></div>
-            <div class="card-text"><h3 title="特种设备查询与判定">特种设备查询与判定</h3></div>
+            <div class="card-text"><h3 title="特种设备查询与判定">特种设备</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/hazardous-waste-query/" class="tool-card" draggable="true" data-cat="查询" data-zh-desc="470 项危废查询" data-slug="hazardous-waste-query">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-recycle"></i></div>
-            <div class="card-text"><h3 title="危险废物查询">危险废物查询</h3></div>
+            <div class="card-text"><h3 title="危险废物查询">危险废物</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/illuminance-standard/" class="tool-card" draggable="true" data-cat="查询" data-zh-desc="422 条 GB/T 50034-2024 照度标准值" data-slug="illuminance-standard">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-lightbulb"></i></div>
-            <div class="card-text"><h3 title="建筑照度标准查询">建筑照度标准查询</h3></div>
+            <div class="card-text"><h3 title="建筑照度标准查询">建筑照度标准</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/five-why-analysis/" class="tool-card" draggable="true" data-cat="分析" data-zh-desc="AI 引导事故调查与根因分析" data-slug="five-why-analysis">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-circle-question"></i></div>
-            <div class="card-text"><h3 title="5Why + 5M1E 根因分析">5Why 根因分析</h3></div>
+            <div class="card-text"><h3 title="5Why + 5M1E 根因分析">5Why 根因</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/loto-decision/" class="tool-card" draggable="true" data-cat="分析" data-zh-desc="GB/T 33579-2017 · 5 步决策 · 概念参考" data-slug="loto-decision">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-lock"></i></div>
-            <div class="card-text"><h3 title="挂牌上锁（LOTO）决策工具">LOTO 挂牌上锁</h3></div>
+            <div class="card-text"><h3 title="挂牌上锁（LOTO）决策工具">LOTO 上锁</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/iso14001-environmental-factors/" class="tool-card" draggable="true" data-cat="分析" data-zh-desc="ISO 14001 环境管理体系" data-slug="iso14001-environmental-factors">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-leaf"></i></div>
-            <div class="card-text"><h3 title="ISO 14001 环境因素识别">ISO 14001 环境因素</h3></div>
+            <div class="card-text"><h3 title="ISO 14001 环境因素识别">ISO 14001</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/heat-stress-classification/" class="tool-card" draggable="true" data-cat="计算" data-zh-desc="GBZ/T 229.3-2025" data-slug="heat-stress-classification">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-temperature-high"></i></div>
-            <div class="card-text"><h3 title="高温作业分级计算器">高温作业分级计算器</h3></div>
+            <div class="card-text"><h3 title="高温作业分级计算器">高温作业分级</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/niosh-lifting-calculator/" class="tool-card" draggable="true" data-cat="计算" data-zh-desc="RWL + LI 风险评估" data-slug="niosh-lifting-calculator">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-weight-hanging"></i></div>
-            <div class="card-text"><h3 title="NIOSH 举升方程计算器">NIOSH 举升计算</h3></div>
+            <div class="card-text"><h3 title="NIOSH 举升方程计算器">NIOSH 举升</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/explosion-venting-calculator/" class="tool-card" draggable="true" data-cat="计算" data-zh-desc="GB 50016 + EN 14491" data-slug="explosion-venting-calculator">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-burst"></i></div>
-            <div class="card-text"><h3 title="泄爆面积计算器">泄爆面积计算器</h3></div>
+            <div class="card-text"><h3 title="泄爆面积计算器">泄爆面积</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/environmental-tax-calculator/" class="tool-card" draggable="true" data-cat="计算" data-zh-desc="四大类污染物" data-slug="environmental-tax-calculator">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-coins"></i></div>
-            <div class="card-text"><h3>环保税计算器</h3></div>
+            <div class="card-text"><h3 title="环保税计算器">环保税</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/noise-calculator/" class="tool-card" draggable="true" data-cat="计算" data-zh-desc="GBZ/T 229.4" data-slug="noise-calculator">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-ear-listen"></i></div>
-            <div class="card-text"><h3>噪声计算器</h3></div>
+            <div class="card-text"><h3 title="噪声计算器">噪声计算</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/major-hazard-identification/" class="tool-card" draggable="true" data-cat="计算" data-zh-desc="GB 18218-2018" data-slug="major-hazard-identification">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
-            <div class="card-text"><h3 title="重大危险源辨识">重大危险源辨识</h3></div>
+            <div class="card-text"><h3 title="重大危险源辨识">重大危险源</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/major-hazard-query/" class="tool-card" draggable="true" data-cat="查询" data-zh-desc="应急管理部令第21号 · AQ 3067-2026" data-slug="major-hazard-query">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-circle-exclamation"></i></div>
-            <div class="card-text"><h3 title="重大事故隐患判定查询">重大事故隐患判定查询</h3></div>
+            <div class="card-text"><h3 title="重大事故隐患判定查询">重大隐患判定</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/fire-separation-distance/" class="tool-card" draggable="true" data-cat="查询" data-zh-desc="GB 50016-2014" data-slug="fire-separation-distance">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-ruler-combined"></i></div>
-            <div class="card-text"><h3 title="建筑防火间距查询">建筑防火间距查询</h3></div>
+            <div class="card-text"><h3 title="建筑防火间距查询">建筑防火间距</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/safety-light-curtain/" class="tool-card" draggable="true" data-cat="计算" data-zh-desc="ISO 13855 安全距离" data-slug="safety-light-curtain">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-wave-square"></i></div>
-            <div class="card-text"><h3 title="安全光幕选型计算器">安全光幕选型计算器</h3></div>
+            <div class="card-text"><h3 title="安全光幕选型计算器">安全光幕选型</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/lifting-calculator/" class="tool-card" draggable="true" data-cat="计算" data-zh-desc="载荷/索具/臂长" data-slug="lifting-calculator">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-weight-hanging"></i></div>
-            <div class="card-text"><h3 title="吊装作业计算器">吊装作业计算器</h3></div>
+            <div class="card-text"><h3 title="吊装作业计算器">吊装作业</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/rope-chain-selector/" class="tool-card" draggable="true" data-cat="计算" data-zh-desc="工况选型/直径推荐" data-slug="rope-chain-selector">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-rotate"></i></div>
-            <div class="card-text"><h3 title="钢丝绳 & 起重链条 选型计算器">钢丝绳/链条选型</h3></div>
+            <div class="card-text"><h3 title="钢丝绳 & 起重链条 选型计算器">钢丝绳/链条</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/carbon-footprint-calculator/" class="tool-card" draggable="true" data-cat="计算" data-zh-desc="个人生活碳足迹 · 产品全生命周期核算（GB/T 24067-2024）" data-slug="carbon-footprint-calculator">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-cloud"></i></div>
-            <div class="card-text"><h3 title="碳足迹计算器">碳足迹计算器</h3></div>
+            <div class="card-text"><h3 title="碳足迹计算器">碳足迹</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/electrical-safety/" class="tool-card" draggable="true" data-cat="检查" data-zh-desc="用电安全 · 临时用电 · 手持电动工具 三表合一" data-slug="electrical-safety">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-bolt"></i></div>
-            <div class="card-text"><h3 title="电气安全检查工具">电气安全检查工具</h3></div>
+            <div class="card-text"><h3 title="电气安全检查工具">电气安全</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/harness-inspection/" class="tool-card" draggable="true" data-cat="检查" data-zh-desc="六部件 GB 6095 检查" data-slug="harness-inspection">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-person-falling"></i></div>
-            <div class="card-text"><h3 title="安全带（坠落防护）检查表">安全带（坠落防护）检查表</h3></div>
+            <div class="card-text"><h3 title="安全带（坠落防护）检查表">安全带</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/grinder-inspection/" class="tool-card" draggable="true" data-cat="检查" data-zh-desc="八项 GB 4674 检查" data-slug="grinder-inspection">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-gear"></i></div>
-            <div class="card-text"><h3 title="砂轮机安全检查表">砂轮机安全检查表</h3></div>
+            <div class="card-text"><h3 title="砂轮机安全检查表">砂轮机</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/wire-rope-inspection/" class="tool-card" draggable="true" data-cat="检查" data-zh-desc="11 项 GB/T 5972 检查" data-slug="wire-rope-inspection">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-grip-lines"></i></div>
-            <div class="card-text"><h3 title="钢丝绳安全检查表">钢丝绳安全检查表</h3></div>
+            <div class="card-text"><h3 title="钢丝绳安全检查表">钢丝绳</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/chain-inspection/" class="tool-card" draggable="true" data-cat="检查" data-zh-desc="9 项 GB/T 20946 检查" data-slug="chain-inspection">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-link"></i></div>
-            <div class="card-text"><h3 title="起重链条安全检查表">起重链条安全检查表</h3></div>
+            <div class="card-text"><h3 title="起重链条安全检查表">起重链条</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/synthetic-fiber-sling-inspection/" class="tool-card" draggable="true" data-cat="检查" data-zh-desc="6 项 JB/T 8521 检查" data-slug="synthetic-fiber-sling-inspection">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-ribbon"></i></div>
-            <div class="card-text"><h3 title="合成纤维吊带安全检查表">合成纤维吊带安全检查表</h3></div>
+            <div class="card-text"><h3 title="合成纤维吊带安全检查表">合成纤维吊带</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/hook-shackle-inspection/" class="tool-card" draggable="true" data-cat="检查" data-zh-desc="6 项 GB/T 10051·JB/T 8112 检查" data-slug="hook-shackle-inspection">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-anchor"></i></div>
-            <div class="card-text"><h3 title="吊钩与卸扣安全检查表">吊钩与卸扣安全检查表</h3></div>
+            <div class="card-text"><h3 title="吊钩与卸扣安全检查表">吊钩与卸扣</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/portable-ladder-inspection/" class="tool-card" draggable="true" data-cat="检查" data-zh-desc="GB 12142-2025 全环节逐条检查" data-slug="portable-ladder-inspection">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-clipboard-check"></i></div>
-            <div class="card-text"><h3 title="便携式金属梯安全检查表">便携式金属梯安全检查表</h3></div>
+            <div class="card-text"><h3 title="便携式金属梯安全检查表">便携式金属梯</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/portable-ladder-params/" class="tool-card" draggable="true" data-cat="查询" data-zh-desc="GB 12142-2025 七类梯型参数" data-slug="portable-ladder-params">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-layer-group"></i></div>
-            <div class="card-text"><h3 title="便携式金属梯设计参数检索">便携式金属梯参数</h3></div>
+            <div class="card-text"><h3 title="便携式金属梯设计参数检索">便携梯参数</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/fixed-ladder-params/" class="tool-card" draggable="true" data-cat="查询" data-zh-desc="GB 4053.1/2/3-2025 直梯/斜梯/栏杆平台" data-slug="fixed-ladder-params">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-stairs"></i></div>
-            <div class="card-text"><h3 title="固定式金属梯及平台设计参数检索">固定式金属梯参数</h3></div>
+            <div class="card-text"><h3 title="固定式金属梯及平台设计参数检索">固定梯参数</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/oel-query/" class="tool-card" draggable="true" data-cat="查询" data-zh-desc="GBZ 2.1-2019+修改单 358化学·49粉尘·29生物监测" data-slug="oel-query">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-flask-vial"></i></div>
-            <div class="card-text"><h3 title="工作场所有害因素职业接触限值查询">职业接触限值查询</h3></div>
+            <div class="card-text"><h3 title="工作场所有害因素职业接触限值查询">职业接触限值</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/occupational-disease-query/" class="tool-card" draggable="true" data-cat="查询" data-zh-desc="12大类·135种 按名称/关键词检索" data-slug="occupational-disease-query">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-notes-medical"></i></div>
-            <div class="card-text"><h3 title="职业病分类和目录查询">职业病分类和目录查询</h3></div>
+            <div class="card-text"><h3 title="职业病分类和目录查询">职业病分类目录</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/three-simultaneous-classification/" class="tool-card" draggable="true" data-cat="查询" data-zh-desc="职业病风险+环评分类（2021现行/2027新版）+安全设施三同时" data-slug="three-simultaneous-classification">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-clipboard-check"></i></div>
-            <div class="card-text"><h3 title="建设项目三同时分类管理查询">“三同时”分类查询</h3></div>
+            <div class="card-text"><h3 title="建设项目三同时分类管理查询">“三同时”分类</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>        <a href="/sheen-toolbox/heat-index/" class="tool-card" draggable="true" data-cat="查询" data-zh-desc="气温+湿度→体感温度" data-slug="heat-index">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-temperature-high"></i></div>
-            <div class="card-text"><h3 title="NWS热指数（体感温度）查询">NWS 热指数查询</h3></div>
+            <div class="card-text"><h3 title="NWS热指数（体感温度）查询">NWS 热指数</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/heat-stroke-first-aid/" class="tool-card" draggable="true" data-cat="查询" data-zh-desc="症状分级 · 急救指引 · 120" data-slug="heat-stroke-first-aid">
@@ -1358,70 +1351,70 @@
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-vials"></i></div>
-            <div class="card-text"><h3 title="常见化学品灼伤急救查询">常见化学品灼伤急救查询</h3></div>
+            <div class="card-text"><h3 title="常见化学品灼伤急救查询">化学品灼伤急救</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/enterprise-size-classification/" class="tool-card" draggable="true" data-cat="查询" data-zh-title="企业规模划分查询" data-zh-desc="大中小微划分 · GB/T 4754 · 行业指标" data-slug="enterprise-size-classification">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-building-columns"></i></div>
-            <div class="card-text"><h3 title="企业规模划分查询">企业规模划分查询</h3></div>
+            <div class="card-text"><h3 title="企业规模划分查询">企业规模划分</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/sign-mount-calculator/" class="tool-card" draggable="true"  data-cat="计算" data-zh-title="安全指示灯牌固定件选型计算器" data-zh-desc="丝杆抗拉/抗弯 · 锚固螺栓校核 · GB 50009 丝杆抗拉抗弯 · 锚固螺栓校核 · GB 50009" data-slug="sign-mount-calculator">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
-            <div class="card-text"><h3 title="安全指示灯牌固定件选型计算器">安全标志灯牌选型</h3></div>
+            <div class="card-text"><h3 title="安全指示灯牌固定件选型计算器">安全标志灯牌</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/osha-recordable/" class="tool-card" draggable="true" data-cat="查询" data-zh-desc="29 CFR 1904 · NM/FA/MTI/LTA 口径 · 5 步判定" data-slug="osha-recordable">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-clipboard-question"></i></div>
-            <div class="card-text"><h3 title="OSHA 可记录事故判断助手">OSHA 可记录判断</h3></div>
+            <div class="card-text"><h3 title="OSHA 可记录事故判断助手">OSHA 可记录</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/seasonal-safety-checklist/" class="tool-card" draggable="true" data-cat="检查" data-zh-title="季节性安全检查表" data-zh-desc="四季重点风险 · 防雷防汛/防暑降温/防冻防凝 春夏秋冬四季重点 · 防雷防汛 / 防暑降温 / 防火防静电 / 防冻防凝防滑" data-slug="seasonal-safety-checklist">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-cloud-sun-rain"></i></div>
-            <div class="card-text"><h3 title="季节性安全检查表">季节性安全检查表</h3></div>
+            <div class="card-text"><h3 title="季节性安全检查表">季节性检查</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/holiday-safety-checklist/" class="tool-card" draggable="true" data-cat="检查" data-zh-title="节假日安全检查表" data-zh-desc="节前停工 · 节中值守 · 节后复工 37 项 节前停工 / 节中值守 / 节后复工 · 能量隔离 · 危化品 · 治安防盗 · 应急值守" data-slug="holiday-safety-checklist">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-calendar-check"></i></div>
-            <div class="card-text"><h3 title="节假日安全检查表">节假日安全检查表</h3></div>
+            <div class="card-text"><h3 title="节假日安全检查表">节假日检查</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/machine-guard-design/" class="tool-card" draggable="true" data-cat="查询" data-zh-title="机械防护罩设计安全数据查询" data-zh-desc="开口安全距离·防越过·挤压最小间距·设计要求" data-slug="machine-guard-design">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-shield-halved"></i></div>
-            <div class="card-text"><h3 title="机械防护罩设计安全数据查询">机械防护罩设计</h3></div>
+            <div class="card-text"><h3 title="机械防护罩设计安全数据查询">机械防护罩</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/bund-capacity-calculator/" class="tool-card" draggable="true" data-cat="计算" data-zh-title="围堰有效容积计算" data-zh-desc="有效容积扣减·防火堤堤高堤距·隔堤10%·应急事故池消防水与雨水量" data-slug="bund-capacity-calculator">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-water"></i></div>
-            <div class="card-text"><h3 title="围堰有效容积计算">围堰有效容积计算</h3></div>
+            <div class="card-text"><h3 title="围堰有效容积计算">围堰容积</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/relief-device-sizing/" class="tool-card" draggable="true" data-cat="计算" data-zh-title="泄放量计算与安全阀爆破片选型" data-zh-desc="泄放面积·通流口径·安全阀公称通径·爆破片口径·最小爆破压力·操作压力比·整定压力规则" data-slug="relief-device-sizing">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-burst"></i></div>
-            <div class="card-text"><h3 title="泄放量计算与安全阀爆破片选型">泄放量计算与选型</h3></div>
+            <div class="card-text"><h3 title="泄放量计算与安全阀爆破片选型">泄放量选型</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/forklift-safety-checklist/" class="tool-card" draggable="true" data-cat="检查" data-zh-title="叉车安全检查表" data-zh-desc="燃油 / 电动 / LPG 三类独立点检表 · 出车前检查 · 记录保存与结果汇总" data-slug="forklift-safety-checklist">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><svg viewBox="0 -960 960 960" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false" role="img" aria-label="叉车"><path d="M160-120q-50 0-85-35t-35-85q0-26 10-49.5T80-330v-150q0-17 11.5-28.5T120-520h40v-200q0-17 11.5-28.5T200-760h227q24 0 44 13t30 36l167 394q6 14 9 28t3 29q0 58-41 99t-99 41q-41 0-75.5-21.5T413-200H273q-13 36-44 58t-69 22Zm720-40H760q-17 0-28.5-11.5T720-200v-560q0-17 11.5-28.5T760-800q17 0 28.5 11.5T800-760v520h80q17 0 28.5 11.5T920-200q0 17-11.5 28.5T880-160Zm-691.5-51.5Q200-223 200-240t-11.5-28.5Q177-280 160-280t-28.5 11.5Q120-257 120-240t11.5 28.5Q143-200 160-200t28.5-11.5Zm394-6Q600-235 600-260t-17.5-42.5Q565-320 540-320t-42.5 17.5Q480-285 480-260t17.5 42.5Q515-200 540-200t42.5-17.5ZM357-400h189L427-680H240v160l117 120Z"/></svg></div>
-            <div class="card-text"><h3 title="叉车安全检查表">叉车安全检查表</h3></div>
+            <div class="card-text"><h3 title="叉车安全检查表">叉车</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/fire-safety-signs/" class="tool-card" draggable="true" data-cat="查询" data-zh-title="消防安全标志查询与疏散图制作" data-zh-desc="标志检索 · 安装要求 3D 示意 · 疏散图在线编辑导出（演示数据）" data-slug="fire-safety-signs">
@@ -1435,7 +1428,7 @@
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-helmet-safety"></i></div>
-            <div class="card-text"><h3 title="PPE 家谱图与选项查询">PPE 家谱图与选项查询</h3></div>
+            <div class="card-text"><h3 title="PPE 家谱图与选项查询">PPE 家谱图</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
 
@@ -1443,7 +1436,7 @@
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-gavel"></i></div>
-            <div class="card-text"><h3 title="应急管理行政处罚裁量权基准查询">应急处罚裁量基准</h3></div>
+            <div class="card-text"><h3 title="应急管理行政处罚裁量权基准查询">应急处罚基准</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <div class="tool-card placeholder">
@@ -1954,6 +1947,7 @@
         var searchInput = document.getElementById('toolSearch');
         var clearBtn = document.getElementById('searchClear');
         var chips = document.getElementById('catChips');
+        var homeToolbar = document.getElementById('homeToolbar');
         var visCount = document.getElementById('visCount');
         var placeholder = grid.querySelector('.tool-card.placeholder');
         var orderKey = 'sheen_card_order';
@@ -2032,8 +2026,7 @@
         var PINYIN = {"pssr-checklist":"pssrkchqaqab","safety-signs":"aqcahbzcx","eyewash":"xqqaqjcxb","three-in-one-checklist":"sythzhb","fire-extinguisher":"mhqpct","carbon-footprint-calculator":"szjjs","safety-production-cost-calculator":"aqscxstzjs","safety-days-calculator":"aqtsjs","work-injury-calculator":"gsbjjs","work-injury-medical-visit":"gsyydyba","jsa-lec":"jsalcfx","industry-classification":"hyflcx","occupational-risk-classification":"zybfxflcx","accident-classification":"sgdjflcx","working-height-classification":"gzgdhtcx","dangerous-goods-query":"wxhpdcx","hazardous-chemicals-query":"whxpcx","special-work-query":"tzzycx","special-equipment-query":"tssbcx","hazardous-waste-query":"wfwwcx","illuminance-standard":"zmgbzcx","five-why-analysis":"whgyyfx","iso14001-environmental-factors":"hjya","heat-stress-classification":"zrgzfl","niosh-lifting-calculator":"nlzjs","explosion-venting-calculator":"bapfcal","environmental-tax-calculator":"hbbjs","noise-calculator":"zsjs","major-hazard-identification":"zdwxy","fire-separation-distance":"jzhljjl","safety-light-curtain":"mbaqmb","lifting-calculator":"szczjs","rope-chain-selector":"gslssxz","electrical-safety":"dqaqjcgj","harness-inspection":"hbhqc","grinder-inspection":"mmjqc","wire-rope-inspection":"gssqc","chain-inspection":"tslsqc","synthetic-fiber-sling-inspection":"hfbdqc","hook-shackle-inspection":"ggsqc","portable-ladder-inspection":"bdtyqc","portable-ladder-params":"bdtycsh","fixed-ladder-params":"gdtlcsh","oel-query":"zyccx","occupational-disease-query":"zybdcx","heat-index":"grswzs","heat-stroke-first-aid":"rzjzjj","chemical-burn-lookup":"hxpfsz","enterprise-size-classification":"qygmflcx","regulation-standards":"ehsfgbz","seasonal-safety-checklist":"jjxaqjcb","holiday-safety-checklist":"jjraqjcb","pha-analysis":"phgchwsygzb","forklift-safety-checklist":"ccaqjcb","fire-safety-signs":"xfaqbzcx","ppe-selector":"ppejpyxxcx","emergency-penalty-benchmark":"yjjlzcqfxlljzcx"};
 
         var UI = {
-            heroTitle: {en:'Professional EHS Tools, All in One Place'},
-            heroSub: {en:'Standards first · Safety by design'},
+            heroTitle: {en:'Professional EHS Tools'},
             searchPh: {en:'Search tools, standards or keywords'},
             catAll: {en:'All'},
             catCalc: {en:'Calculator'},
@@ -2211,6 +2204,12 @@
             });
             if (placeholder) placeholder.style.display = filtering ? 'none' : '';
             grid.classList.toggle('filtering', filtering);
+            if (homeToolbar) {
+                homeToolbar.classList.toggle('filtering', filtering);
+                var hasOrder = false;
+                try { hasOrder = !!localStorage.getItem(orderKey); } catch (e) {}
+                homeToolbar.classList.toggle('has-order', hasOrder);
+            }
             if (visCount) visCount.textContent = visible;
             if (clearBtn) clearBtn.style.display = (term !== '') ? '' : 'none';
             // 筛选组合上下文提示（#332）
