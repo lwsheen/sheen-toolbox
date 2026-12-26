@@ -20,14 +20,21 @@
     if (!main) return;
 
     // 插入打印按钮（页面内容上方，右对齐，仅保留"打印此页"）
-    var btnWrap = document.createElement('div');
-    btnWrap.className = 'action-row no-print';
-    btnWrap.style.cssText = 'display:flex;justify-content:flex-end;margin-bottom:16px;flex-wrap:wrap;';
-    btnWrap.innerHTML =
-      '<button type="button" class="btn-print-flat" onclick="window.print()">' +
-        '<i class="fa-solid fa-print"></i> 打印此页' +
-      '</button>';
-    main.insertBefore(btnWrap, main.firstChild);
+    // 页面已有自己的「打印」按钮时不再重复注入，避免同一屏出现两个打印入口。
+    var hasOwnPrintBtn = Array.prototype.some.call(document.querySelectorAll('button, a'), function (el) {
+      var text = (el.textContent || '').trim();
+      return text.indexOf('打印') !== -1 && el.getBoundingClientRect().width > 0 && el.getBoundingClientRect().height > 0;
+    });
+    if (!hasOwnPrintBtn) {
+      var btnWrap = document.createElement('div');
+      btnWrap.className = 'action-row no-print';
+      btnWrap.style.cssText = 'display:flex;justify-content:flex-end;margin-bottom:16px;flex-wrap:wrap;';
+      btnWrap.innerHTML =
+        '<button type="button" class="btn-print-flat" onclick="window.print()">' +
+          '<i class="fa-solid fa-print"></i> 打印此页' +
+        '</button>';
+      main.insertBefore(btnWrap, main.firstChild);
+    }
 
     // 注入/补填 print-time
     //   ① 没有该元素 → 创建并插到 .sheen-footer 之后；
