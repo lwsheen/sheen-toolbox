@@ -344,7 +344,7 @@ window.__DATA__ = {"table1_chemicals":[{"no":"1","cn":"安妥","en":"ANTU","cas"
         {key:'g2a', label:'G2A 可疑致癌', match:function(r){return r.note&&r.note.indexOf('G2A')>=0;}},
         {key:'g2b', label:'G2B 疑似致癌', match:function(r){return r.note&&r.note.indexOf('G2B')>=0;}},
         {key:'sens', label:'敏(致敏)', match:function(r){return r.note&&r.note.indexOf('敏')>=0;}},
-        {key:'amend', label:'⚠ 修改单更新', match:function(r){return r.amend;}},
+        {key:'amend', label:'修改单更新', match:function(r){return r.amend;}},
       ]
     },
     dust: {
@@ -386,7 +386,7 @@ window.__DATA__ = {"table1_chemicals":[{"no":"1","cn":"安妥","en":"ANTU","cas"
         {key:'sample_time', label:'采样时间', w:160},
       ],
       filterDefs: [
-        {key:'amend', label:'⚠ 第1号修改单新增', match:function(r){return r.amend;}},
+        {key:'amend', label:'第1号修改单新增', match:function(r){return r.amend;}},
       ]
     },
     ctl: {
@@ -472,7 +472,7 @@ window.__DATA__ = {"table1_chemicals":[{"no":"1","cn":"安妥","en":"ANTU","cas"
     var thead = document.getElementById('theadRow');
     thead.innerHTML = sch.cols.map(function(c,i){
       var sorted = currentSort.col===i;
-      var ind = sorted ? (currentSort.asc?'▲':'▼') : '↕';
+      var ind = sorted ? (currentSort.asc?'▲':'▼') : '';
       return '<th data-i="'+i+'" data-col="'+c.key+'" class="'+c.key+(sorted?' sorted':'')+'" style="width:'+c.w+'px">'+c.label+'<span class="sort-ind">'+ind+'</span></th>';
     }).join('');
     thead.querySelectorAll('th').forEach(function(th){
