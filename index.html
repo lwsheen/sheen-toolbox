@@ -151,6 +151,15 @@
         .pwa-install-btn:hover { background: var(--bg-card); color: var(--brand-red); border-color: var(--brand-red); }
         .pwa-install-btn i { color: var(--brand-red); }
         .pwa-install-btn.dismissed { display: none !important; }
+        /* 桌面端不显示悬浮安装按钮；移动端仅保留圆形图标，避免遮挡工具卡 */
+        @media (min-width: 769px) {
+            .pwa-install-btn { display: none !important; }
+        }
+        @media (max-width: 768px) {
+            .pwa-install-btn { width: 40px; height: 40px; padding: 0; justify-content: center; border-radius: 50%; bottom: 16px; right: 16px; }
+            .pwa-install-btn span { display: none; }
+            .pwa-install-btn i { font-size: 16px; }
+        }
         .sheen-header-info {
             display: flex;
             align-items: center;
@@ -221,27 +230,18 @@
         .tool-card:active { transform: scale(0.98); }
 
         .tool-card .tool-icon {
-            width: 26px;
-            height: 26px;
-            border-radius: 7px;
+            width: 20px;
+            height: 20px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 13px;
-            /* 图标瓦片用 **logo 红本体**，不用 surface 档。
-               这里装的是白色 FA 字形（图形），按 WCAG 1.4.11 非文本对比度门槛 3:1，
-               白 on #F03752 = 3.91:1 已达标；surface 档（#F03752 / 5.01:1）
-               是给「白字压在红底上」的**文本**用的，套到图标上只会把品牌红压暗。
-               （2026-10-31 修正：这一处曾被 #470 的规则误伤） */
-            background: var(--brand-red-light);
-            color: var(--brand-red);
+            font-size: 14px;
+            background: transparent;
+            color: var(--text-tertiary);
             flex-shrink: 0;
-            transition: all 0.2s ease;
+            transition: color 0.2s ease;
         }
-        .tool-card:hover .tool-icon {
-            background: var(--brand-red);
-            color: var(--white);
-        }
+        .tool-card:hover .tool-icon { color: var(--brand-red); }
 
         .tool-card .card-text {
             display: flex;
@@ -278,10 +278,7 @@
             box-shadow: none;
         }
         .tool-card.placeholder:active { transform: none; }
-        .tool-card.placeholder .tool-icon {
-            background: var(--border-light);
-            color: var(--text-secondary);
-        }
+        .tool-card.placeholder .tool-icon { color: var(--text-tertiary); }
         .tool-card.placeholder h3 {
             color: var(--text-secondary);
             font-size: 12.5px;
@@ -311,7 +308,7 @@
         .tool-card:hover .drag-handle, .tool-card:focus-within .drag-handle { color: var(--brand-red); opacity: 0.85; }
         @media (hover: none) { .tool-card .drag-handle { display: none; } }
         .tool-grid.filtering .tool-card .drag-handle { display: none; }
-        .tool-card .core-badge{position:absolute;top:50%;right:12px;transform:translateY(-50%);color: var(--brand-red);font-size:12px;font-weight:600;letter-spacing:1px;z-index:2}
+        .tool-card .core-badge, .tool-card .new-badge { display: none !important; }
         .tool-card .coming-badge { display: none; }
         /* 新品角标（30 天内上线） */
         .tool-card .new-badge {
@@ -373,27 +370,23 @@
         .ai-icon-btn {
             display: inline-flex; align-items: center; justify-content: center;
             flex-shrink: 0;
-            gap: 5px;
-            height: 30px;
-            padding: 0 11px 0 9px;
+            width: 28px;
+            height: 28px;
+            padding: 0;
             border: 1px solid rgba(240,55,82,.25);
             background: rgba(240,55,82,.06);
             color: var(--brand-red);
             cursor: pointer;
-            border-radius: 60px;
-            font-size: 13px;
-            font-weight: 500;
-            line-height: 1;
-            letter-spacing: .2px;
+            border-radius: 50%;
             transition: all 0.15s;
         }
+        .ai-icon-btn .ai-icon-label { display: none; }
         .ai-icon-btn:hover, .ai-icon-btn:focus { background: rgba(240,55,82,.12); border-color: rgba(240,55,82,.45); outline: none; }
         .ai-icon-btn:active { transform: scale(.94); }
         .ai-icon-btn i { font-size: 14px; }
         /* 移动端窄屏：折叠回纯图标圆按钮，避免搜索框拥挤 */
         @media (max-width: 480px) {
-            .ai-icon-btn { width: 30px; height: 30px; padding: 0; border-radius: 50%; }
-            .ai-icon-btn .ai-icon-label { display: none; }
+            .ai-icon-btn { width: 28px; height: 28px; }
         }
 
         /* 弹窗 */
@@ -874,7 +867,7 @@
             .chip { flex: 0 0 auto; padding: 5px 13px; }
             .group-label { margin-top: 4px; }
             .tool-card { padding: 7px 9px; }
-            .tool-card .tool-icon { width: 26px; height: 26px; font-size: 12px; border-radius: 7px; }
+            .tool-card .tool-icon { width: 18px; height: 18px; font-size: 13px; }
             .tool-card h3 { font-size: 12px; }
         }
 
@@ -884,7 +877,7 @@
             .tool-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); padding: 10px 12px 20px; gap: 7px; }
             .tool-card { padding: 7px 9px; border-radius: 8px; }
             .tool-card h3 { font-size: 11.5px; }
-            .tool-card .tool-icon { width: 24px; height: 24px; font-size: 12px; border-radius: 6px; }
+            .tool-card .tool-icon { width: 17px; height: 17px; font-size: 12px; }
             .sheen-header { padding: 8px 12px; gap: 8px; flex-wrap: nowrap; }
             .sheen-header-brand { font-size: 13px; }
             .brand-wordmark strong { font-size: 14px; }
@@ -919,7 +912,7 @@
     <div class="home-filter no-print">
         <div class="search-box" style="position:relative">
             <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="text" id="toolSearch" data-i18n-ph="searchPh" placeholder="搜索工具、标准号或关键词" autocomplete="off" />
+            <input type="text" id="toolSearch" data-i18n-ph="searchPh" placeholder="搜索工具或标准号" autocomplete="off" />
             <button type="button" id="searchClear" class="search-clear" title="清除"><i class="fa-solid fa-xmark"></i></button>
             <button type="button" class="ai-icon-btn" id="aiIconBtn" onclick="sheenOpenAiModal()" aria-label="问 AI 助手" title="问 AI 助手" data-i18n-aria="askAiFull" data-i18n-title="askAiFull"><i class="fa-solid fa-robot"></i><span class="ai-icon-label" data-i18n="askAi">问 AI</span></button>
             <!-- 搜索历史下拉 -->
@@ -1022,7 +1015,7 @@
         <a href="/sheen-toolbox/regulation-standards/" class="tool-card tool-core" draggable="true" data-cat="查询" data-zh-desc="法规标准速查 · 40 工具对照 · 合规评价" data-slug="regulation-standards">
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
-            <span class="core-badge" data-i18n="coreBadge">核心</span>
+            
             <div class="tool-icon"><i class="fa-solid fa-scale-balanced"></i></div>
             <div class="card-text"><h3 title="EHS 法规标准清单">法规标准清单</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
@@ -1086,7 +1079,7 @@
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
-            <div class="card-text"><h3 title="生产安全事故分类查询">事故分类</h3></div>
+            <div class="card-text"><h3 title="生产安全事故分类查询">生产事故分类</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/working-height-classification/" class="tool-card" draggable="true" data-cat="查询" data-zh-desc="GB 3608-2025 分级与判定" data-slug="working-height-classification">
@@ -1156,7 +1149,7 @@
             <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             <span class="move-btns"><button type="button" class="mv-up" title="上移" aria-label="上移">▲</button><button type="button" class="mv-down" title="下移" aria-label="下移">▼</button></span>
             <div class="tool-icon"><i class="fa-solid fa-leaf"></i></div>
-            <div class="card-text"><h3 title="ISO 14001 环境因素识别">ISO 14001</h3></div>
+            <div class="card-text"><h3 title="ISO 14001 环境因素识别">ISO 14001 环境</h3></div>
             <span class="arrow">进入工具 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
         <a href="/sheen-toolbox/heat-stress-classification/" class="tool-card" draggable="true" data-cat="计算" data-zh-desc="GBZ/T 229.3-2025" data-slug="heat-stress-classification">
@@ -2027,7 +2020,7 @@
 
         var UI = {
             heroTitle: {en:'Professional EHS Tools'},
-            searchPh: {en:'Search tools, standards or keywords'},
+            searchPh: {en:'Search tools or standards'},
             catAll: {en:'All'},
             catCalc: {en:'Calculator'},
             catQuery: {en:'Query'},
