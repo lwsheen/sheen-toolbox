@@ -337,3 +337,23 @@
     else run();
     window.addEventListener('sheen:langchange', function () { setTimeout(splitSubtitles, 40); });
 })();
+
+/* 工具栏「更多」菜单：点击菜单项或外部自动收起 */
+(function () {
+    document.addEventListener('click', function (e) {
+        var item = e.target.closest ? e.target.closest('.more-menu-panel .btn') : null;
+        if (item) {
+            var opened = item.closest('details.more-menu');
+            if (opened) opened.removeAttribute('open');
+        }
+        document.querySelectorAll('details.more-menu[open]').forEach(function (d) {
+            if (!d.contains(e.target)) d.removeAttribute('open');
+        });
+    });
+    document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return;
+        document.querySelectorAll('details.more-menu[open]').forEach(function (d) {
+            d.removeAttribute('open');
+        });
+    });
+})();
