@@ -9,9 +9,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>危险货物查询 — SHEEN Toolbox</title>
-    <meta name="description" content="危险货物查询：767 项危险货物查询">
+    <meta name="description" content="危险货物查询：767 项危险货物查询：基于 GB 12268-2025《危险货物品名表》，支持 UN 编号、中文品名、危险类别多维检索，覆盖 9 大类 767 项常见危险货物。">
     <meta property="og:title" content="危险货物查询 | SHEEN Toolbox">
-    <meta property="og:description" content="危险货物查询：767 项危险货物查询">
+    <meta property="og:description" content="危险货物查询：767 项危险货物查询：基于 GB 12268-2025《危险货物品名表》，支持 UN 编号、中文品名、危险类别多维检索，覆盖 9 大类 767 项常见危险货物。">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://lwsheen.pages.dev/sheen-toolbox/dangerous-goods-query/">
     <meta property="og:image" content="https://lwsheen.pages.dev/sheen-toolbox/assets/share/dangerous-goods-query.png">
@@ -398,7 +398,8 @@
 
   </main>
 
-    <section class="tool-meta" data-toolmeta="sheen">
+    <div class="related-tools-placeholder" aria-hidden="true"></div>
+<section class="tool-meta" data-toolmeta="sheen">
   <div class="tm-head">
 <span class="tm-std-code">GB 12268-2025</span>
 <span class="tm-std-name">《危险货物品名表》</span>
@@ -942,6 +943,9 @@ window.exportResult = function(resultId, filename) {
   } catch (e) {}
 })();
 </script>
+
+<script src="/sheen-toolbox/assets/print-preview.js"></script>
+<script>initPrintPreview();</script>
 </body>
 
 </html>
