@@ -16,8 +16,18 @@
    * 3. 绑定 ESC 关闭预览弹窗
    */
   window.initPrintPreview = function () {
+    if (window.__sheenPrintPreviewInited) return;
     var main = document.querySelector('main');
+    if (!main) {
+      // 少数页面（如 electrical-safety 分栏外壳）没有 main，回退到首个可见 .app-container
+      var boxes = document.querySelectorAll('.app-container');
+      for (var i = 0; i < boxes.length; i++) {
+        var r = boxes[i].getBoundingClientRect();
+        if (r.width > 0 && r.height > 0) { main = boxes[i]; break; }
+      }
+    }
     if (!main) return;
+    window.__sheenPrintPreviewInited = true;
 
     // 插入打印按钮（页面内容上方，右对齐，仅保留"打印此页"）
     // 页面已有自己的「打印」按钮时不再重复注入，避免同一屏出现两个打印入口。
