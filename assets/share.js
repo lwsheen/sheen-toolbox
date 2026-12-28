@@ -253,6 +253,9 @@
                 }
               }
             }
+            // 相关工具已注入，移除首屏占位，避免多出空白
+            var ph = document.querySelector('.related-tools-placeholder');
+            if (ph && ph.parentNode) ph.parentNode.removeChild(ph);
         } catch (e) { /* 静默失败，不阻塞页面 */ }
     }
 
@@ -356,4 +359,76 @@
             d.removeAttribute('open');
         });
     });
+})();
+
+/* 无障碍：为未显式关联 label 的表单控件补 aria-label（字段标题 / 占位符 / 表头兜底）
+   检查表引擎和动态结果表会持续生成输入项，因此同时监听 DOM 变化。 */
+(function () {
+    function isLabeled(el) {
+        if (el.getAttribute('aria-label') || el.getAttribute('aria-labelledby')) return true;
+        if (el.closest('label')) return true;
+        if (el.id) {
+            try { if (document.querySelector('label[for="' + CSS.escape(el.id) + '"]')) return true; }
+            catch (e) { if (document.querySelector('label[for="' + el.id + '"]')) return true; }
+        }
+        return false;
+    }
+    function deriveLabel(el) {
+        var t = '';
+        var field = el.closest('.field,.field-group,.form-group,.form-row,.filter-field,.meta-field');
+        if (field) {
+            var lab = field.querySelector('label');
+            if (lab) t = (lab.textContent || '').trim();
+        }
+        if (!t) {
+            var p = el.parentElement;
+            for (var i = 0; i < 3 && p && !t; i++) {
+                if (/^(LABEL|BUTTON|A|SPAN|P)$/.test(p.tagName)) t = (p.textContent || '').trim();
+                p = p.parentElement;
+            }
+        }
+        if (!t) t = (el.getAttribute('placeholder') || el.getAttribute('title') || '').trim();
+        if (!t) {
+            var td = el.closest('td,th');
+            if (td && td.parentElement) {
+                var idx = Array.prototype.indexOf.call(td.parentElement.children, td) + 1;
+                var table = td.closest('table');
+                var th = table && table.querySelector('thead th:nth-child(' + idx + ')');
+                if (th) t = (th.textContent || '').trim();
+            }
+        }
+        if (!t && el.parentElement) {
+            var pt = (el.parentElement.textContent || '').replace(/\s+/g, ' ').trim();
+            if (pt && pt.length <= 40) t = pt;
+        }
+        return (t || '输入项').replace(/\s+/g, ' ').slice(0, 80);
+    }
+    function labelInputs() {
+        var list = document.querySelectorAll('input:not([type="hidden"]):not([type="submit"]):not([type="button"]),select,textarea');
+        for (var i = 0; i < list.length; i++) {
+            var el = list[i];
+            if (isLabeled(el)) continue;
+            el.setAttribute('aria-label', deriveLabel(el));
+        }
+    }
+    var timer = null;
+    function schedule() { clearTimeout(timer); timer = setTimeout(labelInputs, 120); }
+    function run() {
+        labelInputs();
+        setTimeout(labelInputs, 500);
+        setTimeout(labelInputs, 1500);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+    else run();
+    try {
+        new MutationObserver(function (muts) {
+            for (var i = 0; i < muts.length; i++) {
+                var added = muts[i].addedNodes;
+                for (var j = 0; j < added.length; j++) {
+                    var n = added[j];
+                    if (n.nodeType === 1 && (n.matches('input,select,textarea') || n.querySelector('input,select,textarea'))) { schedule(); return; }
+                }
+            }
+        }).observe(document.documentElement, { childList: true, subtree: true });
+    } catch (e) { /* 忽略 */ }
 })();
