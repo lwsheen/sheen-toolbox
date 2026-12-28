@@ -56,6 +56,7 @@ var _hmt = _hmt || [];
 .fss-glyph{flex:0 0 64px;width:64px;height:64px;border:1px solid var(--border);border-radius:var(--radius-sm);background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .fss-glyph svg{display:block}
 .fss-img{display:block;object-fit:cover;background:#fff}
+.fss-grid.fss-loading{min-height:900px}
 .fss-glyph .fss-img{width:100%;height:100%}
 .fss-card-hd{min-width:0;flex:1}
 .fss-card-hd h3{font-size:15px;line-height:1.4;margin:2px 0 3px;color:var(--text-primary);word-break:break-word}
@@ -231,7 +232,7 @@ var _hmt = _hmt || [];
       <button type="button" class="fss-btn" id="qClear">清空</button>
     </div>
     <div class="fss-count" id="qCount"></div>
-    <div class="fss-grid" id="signGrid"></div>
+    <div class="fss-grid fss-loading" id="signGrid"></div>
   </div>
 
   <!-- ============ 模块 2 ============ -->
@@ -392,6 +393,7 @@ var _hmt = _hmt || [];
   </div>
 </div>
 
+<div class="related-tools-placeholder" aria-hidden="true"></div>
 <section class="tool-meta" data-toolmeta="sheen">
   <div id="metaHeads"></div>
   <div class="tm-line">
@@ -589,6 +591,7 @@ var _hmt = _hmt || [];
     qs('#signGrid').innerHTML = list.length
       ? list.map(signCard).join('')
       : '<div class="fss-empty">没有匹配的标志。可清空关键词或切换类别。</div>';
+    qs('#signGrid').classList.remove('fss-loading');
   }
 
   /* ============ 模块 2：安装要求 3D 示意（按 GB 13495.3-2026 图2～图12） ============ */
@@ -2134,5 +2137,8 @@ var _hmt = _hmt || [];
 </script>
 <script src="/sheen-toolbox/assets/i18n.js"></script>
 <script src="/sheen-toolbox/assets/share.js"></script>
+
+<script src="/sheen-toolbox/assets/print-preview.js"></script>
+<script>initPrintPreview();</script>
 </body>
 </html>
