@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>事故案例 · SHEEN 环境健康安全</title>
+<meta name="description" content="应急管理部（MEM）、地方应急管理局（LOCAL）与美国 CSB 公开事故调查报告索引；均为调查案例，非合规依据。">
+<link rel="canonical" href="https://lwsheen.pages.dev/accidents/">
+<link rel="icon" href="/sheen-toolbox/favicon.ico" type="image/x-icon">
+<link rel="stylesheet" href="/sheen-toolbox/common.css">
+<link rel="stylesheet" href="/sheen-toolbox/assets/fa/all.min.css">
+<style>
+  .ac-summary{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+  .ac-stat{background:var(--bg-card,#fff);border:1px solid var(--border,#E3E6EA);border-radius:10px;padding:10px 16px;font-size:12.5px;color:var(--text-tertiary,#6B7280)}
+  .ac-stat b{font-size:19px;color:var(--brand-red,#F03752);margin-left:6px;font-variant-numeric:tabular-nums}
+  .ac-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0 6px}
+  .ac-search{position:relative;flex:1 1 260px;max-width:420px}
+  .ac-search i{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-tertiary,#6B7280);font-size:13px}
+  .ac-search input{width:100%;height:38px;padding:0 12px 0 34px;border:1px solid var(--border,#E3E6EA);border-radius:10px;background:var(--bg-card,#fff);font-size:13.5px;color:var(--text-primary,#1E2126);font-family:inherit}
+  .ac-search input:focus{outline:none;border-color:var(--brand-red,#F03752)}
+  .ac-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+  .ac-label{flex:0 0 72px;font-size:12.5px;color:var(--text-tertiary,#6B7280)}
+  .ac-chip{display:inline-block;padding:5px 12px;border:1px solid var(--border,#E3E6EA);border-radius:999px;background:var(--bg-card,#fff);font-size:12.5px;color:var(--text-secondary,#5C6470);cursor:pointer;user-select:none;transition:.15s;font-family:inherit}
+  .ac-chip:hover{border-color:var(--brand-red,#F03752);color:var(--brand-red-deep,#C81E3A)}
+  .ac-chip.active{background:var(--brand-red-surface,#D12E47);border-color:var(--brand-red-surface,#D12E47);color:#fff}
+  .ac-chip.is-zero{opacity:.42;cursor:not-allowed}
+  .ac-result{font-size:12.5px;color:var(--text-tertiary,#6B7280);margin:10px 0 0;scroll-margin-top:88px;font-variant-numeric:tabular-nums}
+  .ac-list{display:grid;gap:12px;margin-top:12px}
+  .ac-card{background:var(--bg-card,#fff);border:1px solid var(--border,#E3E6EA);border-radius:14px;padding:16px 18px}
+  .ac-card:hover{border-color:var(--brand-red,#F03752)}
+  .ac-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .ac-badge{font-size:11px;padding:2px 9px;border-radius:999px;background:var(--brand-red-light,#FDEEF1);color:var(--brand-red-deep,#C81E3A);font-weight:600}
+  .ac-badge-csb{background:#EAF2FD;color:#124E9B}
+  .ac-src{font-size:11px;padding:2px 9px;border-radius:999px;background:#F1F3F5;color:var(--text-secondary,#5C6470)}
+  .ac-title{margin-top:10px;font-size:15px;font-weight:650;line-height:1.5;color:var(--text-primary,#1E2126)}
+  .ac-title a{color:inherit;text-decoration:none}
+  .ac-title a:hover{color:var(--brand-red-deep,#C81E3A);text-decoration:underline}
+  .ac-meta{margin-top:8px;display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--text-tertiary,#6B7280)}
+  .ac-ext{display:inline-flex;align-items:center;gap:4px;color:var(--brand-red-deep,#C81E3A);font-size:12px}
+  .ac-review{display:inline-flex;align-items:center;gap:4px;color:var(--text-primary,#1E2126);font-size:12px;font-weight:650;border-bottom:1px solid var(--brand-red-deep,#C81E3A);padding-bottom:1px}
+  .ac-review:hover{color:var(--brand-red-deep,#C81E3A)}
+  .ac-empty{padding:40px;text-align:center;color:var(--text-tertiary,#6B7280);font-size:13.5px}
+  .ac-note{margin-top:20px;background:#FFF9F0;border:1px solid #F5E3C8;border-radius:10px;padding:12px 16px;font-size:12.5px;color:#7A5A2A;line-height:1.8}
+  .ac-pager{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0}
+  .ac-pg-info{font-size:12.5px;color:var(--text-tertiary,#6B7280);font-variant-numeric:tabular-nums}
+  .ac-pg-btns{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .ac-pg{min-width:34px;height:34px;padding:0 11px;border:1px solid var(--border,#E3E6EA);border-radius:8px;background:#fff;font-size:13px;color:var(--text-secondary,#5C6470);cursor:pointer;font-family:inherit;line-height:1}
+  .ac-pg:hover:not(:disabled){border-color:var(--brand-red,#F03752);color:var(--brand-red,#F03752)}
+  .ac-pg.is-current{background:var(--brand-red,#F03752);border-color:var(--brand-red,#F03752);color:#fff;font-weight:600}
+  .ac-pg:disabled{opacity:.42;cursor:not-allowed}
+  .ac-chip:focus-visible,.ac-pg:focus-visible,.ac-search input:focus-visible{outline:2px solid var(--brand-red,#F03752);outline-offset:2px}
+</style>
+<script>
+  var _hmt = _hmt || [];
+  (function(){var hm=document.createElement("script");hm.src="https://hm.baidu.com/hm.js?9b8c3df212619adec1f70f01695f4160";var s=document.getElementsByTagName("script")[0];s.parentNode.insertBefore(hm,s);})();
+</script>
+</head>
+<body>
+<div class="breadcrumb"><a href="/"><i class="fa-solid fa-arrow-left"></i> 返回首页</a><span> / 事故分享</span></div>
+
+<main class="app-container">
+  <h1 class="page-title">事故调查报告分享 <i class="fa-solid fa-file-lines"></i></h1>
+  <p class="page-subtitle">应急管理部（MEM）· 地方应急管理局（LOCAL）· 美国 CSB 公开调查报告索引</p>
+
+  <div class="ac-summary" id="acSummary"></div>
+
+  <div class="ac-bar">
+    <div class="ac-search"><i class="fa-solid fa-magnifying-glass"></i><input id="acQ" type="text" aria-label="搜索事故调查报告标题、机构或等级" placeholder="搜索标题 / 机构 / 等级…"></div>
+  </div>
+  <div class="ac-row"><span class="ac-label">来源</span><div id="acSources" style="display:flex;gap:8px;flex-wrap:wrap"></div></div>
+  <div class="ac-row"><span class="ac-label">报告类型</span><div id="acTypes" style="display:flex;gap:8px;flex-wrap:wrap"></div></div>
+
+  <div class="ac-result" id="acResult" role="status" aria-live="polite">正在读取清单…</div>
+  <div id="acPagerTop"></div>
+  <div id="acList" class="ac-list"></div>
+  <div id="acPager"></div>
+
+  <div class="ac-note">
+    <i class="fa-solid fa-circle-info"></i> 事故调查报告（MEM / LOCAL / CSB）均为<strong>调查案例与安全建议，不是法规，不可直接作为合规依据</strong>；CSB 报告含安全建议，仅作技术参考。地方报告依法应保密、隐藏个人信息或商业秘密的部分不抓、不存。数据与法规清单同源（同步日期 <span id="acSync">—</span>），以官方发布原文为准。
+  </div>
+</main>
+
+<footer class="sheen-footer">
+  <img src="/sheen-toolbox/assets/sheen-logo.png" alt="SHEEN" class="sheen-logo-sm"> &nbsp;<strong>SHEEN 环境健康安全</strong> · 事故案例
+</footer>
+
+<script>
+(function(){
+  var DATA=[], DATA_ALL=[], REVIEWS={}, state={src:'',type:'',q:'',page:1}, PAGE_SIZE=20, LOAD_ERR=false;
+  function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function parseCSV(txt){
+    txt=txt.replace(/^\uFEFF/,'');var rows=[],row=[],cur='',q=false;
+    for(var i=0;i<txt.length;i++){
+      var ch=txt.charAt(i);
+      if(q){if(ch==='"'){if(txt.charAt(i+1)==='"'){cur+='"';i++;}else q=false;}else cur+=ch;}
+      else{if(ch==='"')q=true;else if(ch===','){row.push(cur);cur='';}else if(ch==='\r'){}else if(ch==='\n'){row.push(cur);rows.push(row);row=[];cur='';}else cur+=ch;}
+    }
+    if(cur.length||row.length){row.push(cur);rows.push(row);}
+    return rows;
+  }
+  function toObjects(txt){
+    var lines=parseCSV(txt);if(!lines.length)return[];
+    var head=lines.shift().map(function(x){return x.trim();});
+    return lines.filter(function(r){return r.length>1&&r.some(function(x){return x.trim();});})
+      .map(function(r){var o={};head.forEach(function(h,i){o[h]=(r[i]||'').trim();});return o;});
+  }
+  function srcOf(r){
+    var p=r['ima路径']||'';
+    if(p.indexOf('CSB')>=0||(r['发布机构']||'').toUpperCase().indexOf('CSB')>=0)return 'CSB';
+    if(p.indexOf('LOCAL')>=0)return 'LOCAL';
+    if(p.indexOf('MEM')>=0||(r['发布机构']||'').indexOf('应急管理部')>=0)return 'MEM';
+    return '其他';
+  }
+  function chip(label,active,onclick,disabled){
+    var b=document.createElement('button');
+    b.type='button';b.className='ac-chip'+(active?' active':'')+(disabled?' is-zero':'');
+    b.textContent=label;b.setAttribute('aria-pressed',active?'true':'false');
+    if(disabled)b.disabled=true;else b.addEventListener('click',onclick);
+    return b;
+  }
+  function renderFilters(){
+    var srcBox=document.getElementById('acSources'); srcBox.innerHTML='';
+    var srcs=['全部','MEM','LOCAL','CSB'];
+    var m={}; DATA_ALL.forEach(function(r){var s=srcOf(r);m[s]=(m[s]||0)+1;});
+    srcs.forEach(function(v){
+      var n=v==='全部'?DATA_ALL.length:(m[v]||0);
+      var dis=(n===0&&state.src!==v&&v!=='全部');
+      if(n===0&&v!=='全部'&&state.src!==v)return;
+      srcBox.appendChild(chip(v+' '+n, (state.src||'全部')===v, function(){ state.src=(v==='全部'?'':v); state.page=1; renderFilters(); apply(true); }, dis));
+    });
+    var typeBox=document.getElementById('acTypes'); typeBox.innerHTML='';
+    var mt={}; DATA_ALL.forEach(function(r){var t=r['报告类型']||'未标注';mt[t]=(mt[t]||0)+1;});
+    var types=['全部'].concat(Object.keys(mt).sort());
+    types.forEach(function(v){
+      var n=v==='全部'?DATA_ALL.length:(mt[v]||0);
+      typeBox.appendChild(chip(v+' '+n, (state.type||'全部')===v, function(){ state.type=(v==='全部'?'':v); state.page=1; renderFilters(); apply(true); }));
+    });
+  }
+  function filtered(){
+    var q=state.q.toLowerCase();
+    return DATA_ALL.filter(function(r){
+      if(state.src&&srcOf(r)!==state.src)return false;
+      if(state.type&&(r['报告类型']||'未标注')!==state.type)return false;
+      if(q){var hay=[r['名称'],r['发布机构'],r['事故等级或来源'],r['报告类型'],r['发布日期']].join(' ').toLowerCase();if(hay.indexOf(q)<0)return false;}
+      return true;
+    }).sort(function(a,b){return (b['发布日期']||'').localeCompare(a['发布日期']||'');});
+  }
+  function pagerHtml(total,pages){
+    if(total<=PAGE_SIZE)return '';
+    var btns='';
+    for(var p=1;p<=pages;p++){ btns+='<button type="button" class="ac-pg'+(p===state.page?' is-current':'')+'" data-p="'+p+'"'+(p===state.page?' aria-current="page"':'')+' aria-label="第 '+p+' 页">'+p+'</button>'; }
+    return '<nav class="ac-pager" aria-label="事故调查报告分页">'
+      +'<div class="ac-pg-btns">'
+      +'<button type="button" class="ac-pg" data-p="'+(state.page-1)+'"'+(state.page===1?' disabled':'')+'>上一页</button>'+btns
+      +'<button type="button" class="ac-pg" data-p="'+(state.page+1)+'"'+(state.page===pages?' disabled':'')+'>下一页</button>'
+      +'</div></nav>';
+  }
+  function render(){
+    DATA=filtered();
+    var total=DATA.length, pages=Math.max(1,Math.ceil(total/PAGE_SIZE));
+    if(state.page>pages)state.page=pages; if(state.page<1)state.page=1;
+    var start=(state.page-1)*PAGE_SIZE, list=DATA.slice(start,start+PAGE_SIZE);
+    var box=document.getElementById('acList');
+    if(!total){
+      box.innerHTML='<div class="ac-empty">'+(LOAD_ERR?'清单数据暂不可用，请稍后重试。':'暂无符合条件的调查报告，试试调整来源、类型或关键词。')+'</div>';
+    }else{
+      box.innerHTML=list.map(function(r){
+        var s=srcOf(r),isCSB=s==='CSB';
+        var title=r['名称']||'未命名报告';
+        var link=r['官方链接']?'<a href="'+esc(r['官方链接'])+'" target="_blank" rel="noopener">'+esc(title)+'</a>':esc(title);
+        return '<article class="ac-card">'+
+          '<div class="ac-top"><span class="ac-badge">非法规 · 调查案例</span>'+
+          (isCSB?'<span class="ac-badge ac-badge-csb">含安全建议，非合规依据</span>':'')+
+          '<span class="ac-src">'+esc(s)+'</span>'+
+          (r['事故等级或来源']?'<span class="ac-src">'+esc(r['事故等级或来源'])+'</span>':'')+'</div>'+
+          '<div class="ac-title">'+link+'</div>'+
+          '<div class="ac-meta">'+
+            (r['发布日期']?'<span><i class="fa-regular fa-calendar"></i> '+esc(r['发布日期'])+'</span>':'')+
+            (r['发布机构']?'<span><i class="fa-solid fa-building"></i> '+esc(r['发布机构'])+'</span>':'')+
+            (r['报告类型']?'<span><i class="fa-solid fa-file-alt"></i> '+esc(r['报告类型'])+'</span>':'')+
+            (REVIEWS[title]?'<a class="ac-review" href="reviews/'+esc(REVIEWS[title])+'">事故复盘 →</a>':'')+
+            (r['官方链接']?'<a class="ac-ext" href="'+esc(r['官方链接'])+'" target="_blank" rel="noopener">在线查看 ↗</a>':'')+
+          '</div></article>';
+      }).join('');
+    }
+    var pHtml=pagerHtml(total,pages);
+    var pt=document.getElementById('acPagerTop'), pb=document.getElementById('acPager');
+    if(pt)pt.innerHTML=pHtml; if(pb)pb.innerHTML=pHtml;
+    var res=document.getElementById('acResult');
+    if(res)res.textContent = LOAD_ERR ? '清单数据加载失败' : (total?('共 '+total+' 条 · 第 '+state.page+' / '+pages+' 页'):'共 0 条');
+  }
+  function syncUrl(mode){
+    var p=new URLSearchParams();
+    if(state.src)p.set('src',state.src);
+    if(state.type)p.set('type',state.type);
+    if(state.q)p.set('q',state.q);
+    if(state.page>1)p.set('page',String(state.page));
+    var qs=p.toString(), url=location.pathname+(qs?'?'+qs:'');
+    try{history[mode==='push'?'pushState':'replaceState'](null,'',url);}catch(e){}
+  }
+  function apply(push){ render(); syncUrl(push?'push':'replace'); }
+  function readUrl(){
+    var p=new URLSearchParams(location.search);
+    state.src=p.get('src')||''; state.type=p.get('type')||''; state.q=p.get('q')||'';
+    var pg=parseInt(p.get('page'),10); state.page=(pg>0?pg:1);
+  }
+  function clearAll(){ state.src=''; state.type=''; state.q=''; state.page=1; document.getElementById('acQ').value=''; renderFilters(); apply(true); }
+
+  document.addEventListener('click',function(e){
+    var t=e.target&&e.target.closest?e.target.closest('.ac-pg[data-p]'):null;
+    if(!t||t.disabled)return;
+    var p=parseInt(t.getAttribute('data-p'),10);
+    if(!p||p===state.page)return;
+    state.page=p; apply(true);
+    var res=document.getElementById('acResult');
+    if(res&&res.scrollIntoView)res.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  var qTimer=null;
+  document.getElementById('acQ').addEventListener('input',function(){
+    var v=this.value; clearTimeout(qTimer);
+    qTimer=setTimeout(function(){ state.q=v; state.page=1; apply(false); },160);
+  });
+  window.addEventListener('popstate',function(){ readUrl(); document.getElementById('acQ').value=state.q; renderFilters(); render(); });
+
+  fetch('reviews/manifest.json',{cache:'no-cache'})
+    .then(function(r){return r.ok?r.json():{};})
+    .then(function(m){ REVIEWS=m||{}; if(DATA_ALL.length)render(); })
+    .catch(function(){});
+  fetch('../data/meta.json',{cache:'no-cache'})
+    .then(function(r){return r.ok?r.json():null;})
+    .then(function(m){ if(m&&m.updatedAt){ var e=document.getElementById('acSync'); if(e)e.textContent=m.updatedAt; } })
+    .catch(function(){});
+  fetch('../data/EHS法规清单.csv',{cache:'no-cache'})
+    .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text();})
+    .then(function(t){
+      DATA_ALL=toObjects(t).filter(function(r){return r['资料大类']==='事故调查报告';});
+      var sum={MEM:0,LOCAL:0,CSB:0};DATA_ALL.forEach(function(r){var s=srcOf(r);if(sum[s]!=null)sum[s]++;});
+      document.getElementById('acSummary').innerHTML=
+        '<span class="ac-stat">调查报告<b>'+DATA_ALL.length+'</b></span>'+
+        '<span class="ac-stat">MEM<b>'+sum.MEM+'</b></span>'+
+        '<span class="ac-stat">LOCAL<b>'+sum.LOCAL+'</b></span>'+
+        '<span class="ac-stat">CSB<b>'+sum.CSB+'</b></span>';
+      readUrl(); document.getElementById('acQ').value=state.q;
+      renderFilters(); render();
+    })
+    .catch(function(){
+      LOAD_ERR=true;
+      document.getElementById('acSummary').innerHTML='';
+      renderFilters(); render();
+    });
+})();
+</script>
+</body>
+</html>
