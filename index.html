@@ -2602,10 +2602,13 @@
     (function () {
       // 仅当服务端已配置微信公众号草稿凭证时才展示「生成公众号草稿」按钮
       var wechatDraftReady = false;
-      fetch('/sheen-toolbox/api/wechat-draft-v2', { method: 'GET', cache: 'no-store' })
-        .then(function (r) { return r.json(); })
-        .then(function (j) { wechatDraftReady = !!(j && j.configured); })
-        .catch(function () { wechatDraftReady = false; });
+      // GitHub Pages 镜像是纯静态站，没有 Functions：跳过探测，避免 404 console error
+      if (location.hostname === 'lwsheen.pages.dev') {
+        fetch('/sheen-toolbox/api/wechat-draft-v2', { method: 'GET', cache: 'no-store' })
+          .then(function (r) { return r.json(); })
+          .then(function (j) { wechatDraftReady = !!(j && j.configured); })
+          .catch(function () { wechatDraftReady = false; });
+      }
 
       function isEnLang() {
         try { return localStorage.getItem('sheen_lang') === 'en'; } catch (e) { return false; }
