@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>法律法规与标准 · SHEEN 环境健康安全</title>
+<meta name="description" content="EHS 法律法规、国家标准与行业规范现行清单：按资料大类、效力层级、标准属性、状态筛选与全文搜索，标注对应 67 款免费工具，并附合规性评价与法规问答。">
+<meta property="og:title" content="法律法规与标准 · SHEEN 环境健康安全">
+<meta property="og:description" content="EHS 法律法规、国家标准与行业规范现行清单，支持多维筛选、搜索与分页，标注对应免费工具">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lwsheen.pages.dev/laws/">
+<meta property="og:image" content="https://lwsheen.pages.dev/sheen-toolbox/assets/share/regulation-standards.png">
+<link rel="canonical" href="https://lwsheen.pages.dev/laws/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"EHS 法规标准清单","url":"https://lwsheen.pages.dev/laws/","description":"EHS 环境健康安全法律法规与标准清单","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"zh-CN","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"publisher":{"@type":"Organization","name":"SHEEN Toolbox"}}</script>
+<link rel="stylesheet" href="/sheen-toolbox/common.css">
+<script src="/sheen-toolbox/assets/ai-proxy.js"></script>
+<link rel="stylesheet" href="/sheen-toolbox/assets/fa/all.min.css">
+<style>
+  .rs-tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin:18px 0 0;flex-wrap:wrap}
+  .rs-tab{border:none;background:transparent;padding:10px 18px;font-size:14px;font-weight:500;color:var(--text-secondary,#5C6470);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .15s;font-family:inherit;
+            border-radius: 8px;
+        }
+  .rs-tab:hover{color: var(--brand-red)}
+  .rs-tab.active{color: var(--brand-red);border-bottom-color:var(--brand-red,#F03752);
+            border-radius: 8px;
+        }
+  .rs-tab i{margin-right:6px;
+            border-radius: 8px;
+        }
+  .rs-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0 14px}
+#rsList.rs-loading{min-height:840px}
+  .rs-search{flex:1;min-width:220px;display:flex;align-items:center;gap:8px;background:var(--white);border:1px solid var(--border);border-radius:8px;padding:9px 12px}
+  .rs-search i{color:var(--text-tertiary,#9AA3AF)}
+  .rs-search input{flex:1;border:0;outline:0;font-size:14px;background:transparent;color:var(--text-primary)}
+  .rs-chips{display:flex;gap:6px;flex-wrap:wrap;
+            border-radius: 8px;
+        }
+  .rs-chip{border:1px solid var(--border);background:var(--white);color:var(--text-secondary,#5C6470);border-radius: 8px;padding:4px 11px;font-size:12px;cursor:pointer;transition:all .15s;white-space:nowrap}
+  .rs-chip:hover{background:#F5F6F8}
+  .rs-chip.active{background:var(--brand-red);border-color:var(--brand-red);color:var(--white);
+            border-radius: 8px;
+        }
+  .rs-chip-law{border-color:#FAC9D3;
+            border-radius: 8px;
+        }
+  .rs-chip-std{border-color:#C7DDF5;
+            border-radius: 8px;
+        }
+  .rs-chip-ref{border-color:#D3D5DA;
+            border-radius: 8px;
+        }
+  .rs-cat{margin:20px 0 8px;font-size:14px;font-weight:500;color:var(--text-primary);display:flex;align-items:center;gap:8px}
+  .rs-cat::before{content:"";width:4px;height:14px;background:var(--brand-red,#F03752);border-radius:2px}
+  .rs-count{font-size:12px;color:var(--text-tertiary,#9AA3AF);font-weight:400}
+  /* 分类折叠（2026-10-27）：298 条 · 22 类全铺开时文档高 13,423px（14.9 屏）。
+     默认只列分类标题（一屏看完 22 类），点开才铺明细；用分类胶囊或搜索时结果本来就少，
+     直接平铺不再折叠，避免"点了筛选还要再点一次展开"的两步操作。 */
+  .rs-cat-group{margin:10px 0}
+  .rs-cat-group > summary.rs-cat{margin:0;padding:6px 0;cursor:pointer;list-style:none}
+  .rs-cat-group > summary.rs-cat::-webkit-details-marker{display:none}
+  .rs-cat-group > summary.rs-cat::after{content:"▸";font-size:11px;color:var(--text-tertiary,#9AA3AF);margin-left:2px;transition:transform .15s}
+  .rs-cat-group[open] > summary.rs-cat::after{content:"▾"}
+  .rs-cat-group > .rs-table{margin-top:8px}
+  .rs-expand{margin:0 0 4px;background:none;border:1px solid var(--border);border-radius:999px;padding:5px 14px;font-size:12px;color:var(--text-secondary,#5C6470);cursor:pointer;font-family:inherit;transition:var(--transition,none)}
+  .rs-expand:hover{border-color:var(--brand-red,#F03752);color: var(--brand-red)}
+  .rs-table{width:100%;border-collapse:collapse;background:var(--white);border-radius:10px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--border);font-size:13.5px}
+  .rs-table th{background:var(--bg-page);color:var(--text-secondary,#5C6470);font-weight:500;text-align:left;padding:9px 12px;font-size:12.5px;border-bottom:1px solid var(--border)}
+  .rs-table td{padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:middle}
+  .rs-table tr:last-child td{border-bottom:0}
+  .rs-stdno{font-family:var(--font-mono,monospace);color:var(--text-secondary,#5C6470);font-size:12.5px;white-space:nowrap}
+  .rs-tools{display:flex;gap:5px;flex-wrap:wrap}
+  .rs-tool{display:inline-block;background:#FDEEF1;color: var(--brand-red);border:1px solid #F7C9D0;border-radius:6px;padding:1px 8px;font-size:12px;text-decoration:none;transition:all .15s}
+  .rs-tool:hover{background:var(--brand-red);color:var(--white)}
+  .rs-empty{padding:40px;text-align:center;color:var(--text-tertiary,#9AA3AF)}
+  .rs-note{background:#FFF9F0;border:1px solid #F5E3C8;border-radius:10px;padding:12px 16px;font-size:12.5px;color:#7A5A2A;line-height:1.8;margin-top:18px}
+  /* 2026-12-31 CSV 驱动：顶部计数 + 级联筛选 + 事故角标 */
+  .rs-summary{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 10px}
+  .rs-stat{background:var(--bg-page);border:1px solid var(--border);border-radius:8px;padding:6px 12px;font-size:12.5px;color:var(--text-secondary,#5C6470)}
+  .rs-stat b{color:var(--brand-red);font-weight:500;margin-left:4px}
+  .rs-filters{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:14px;display:flex;flex-direction:column;gap:8px}
+  .rs-row{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}
+  .rs-row-label{flex:0 0 66px;font-size:12px;color:var(--text-tertiary,#9AA3AF);padding-top:5px}
+  .rs-row-body{display:flex;gap:6px;flex-wrap:wrap;flex:1;min-width:0}
+  .rs-badge{display:inline-block;font-size:11px;line-height:1.4;padding:1px 6px;border-radius:4px;margin-left:5px;vertical-align:middle;white-space:nowrap}
+  .rs-badge-case{background:#FFF2E0;color:#9A5B00;border:1px solid #F3D6A8}
+  .rs-badge-csb{background:#EEF2FF;color:#3B4FA0;border:1px solid #CFD8FA}
+  .rs-status{display:inline-block;font-size:11px;padding:1px 6px;border-radius:4px;white-space:nowrap;margin-left:5px}
+  .rs-status-on{background:#E9F7EF;color:#1B7F45}
+  .rs-status-soon{background:#FFF4E0;color:#9A5B00}
+  .rs-status-off{background:#F2F3F5;color:#8A9099;text-decoration:line-through}
+  .rs-sub{font-size:11.5px;color:var(--text-tertiary,#9AA3AF);margin-top:3px}
+  .rs-ext{font-size:11.5px;color:var(--brand-red);text-decoration:none;margin-left:8px;white-space:nowrap}
+  .rs-ext:hover{text-decoration:underline}
+  .rs-ext.is-view{font-weight:500}
+  .rs-name-link{color:inherit;text-decoration:none}
+  .rs-name-link:hover{color:var(--brand-red);text-decoration:underline}
+  .rs-table td.rs-name-cell{min-width:260px}
+  .ce-input{width:100%;min-height:84px;resize:vertical;font-size:14px;line-height:1.6;padding:10px 12px;border:1.5px solid var(--border);border-radius:var(--radius-md);font-family:inherit;color:var(--text-primary);background:var(--bg-card)}
+  .ce-input:focus{outline:none;border-color:var(--brand-red)}
+  .ce-hint{font-size:12px;color:var(--text-secondary);margin-top:6px}
+  .ce-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+  .ce-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px;align-items:center}
+  .ce-prog{height:8px;background:var(--border);border-radius:99px;overflow:hidden;flex:1;min-width:120px}
+  .ce-prog>i{display:block;height:100%;width:0;background:var(--brand-red);transition:width .3s}
+  #stats{font-size:13px;color:var(--text-secondary);margin:10px 0 4px}
+  #stats b{font-weight:700}
+  #list{margin-top:6px}
+  .ce-empty{text-align:center;color:var(--text-secondary);padding:40px 10px;font-size:14px;border:1.5px dashed var(--border);border-radius:var(--radius-md);background:var(--bg-card)}
+  #aiSpin{display:none;margin-left:6px;color: var(--brand-red)}
+  #btnAi i{font-size:13px;
+            border-radius: 8px;
+        }
+  .ce-table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--bg-card)}
+  .ce-table{width:100%;min-width:960px;border-collapse:separate;border-spacing:0;font-size:13px}
+  .ce-table th,.ce-table td{border-bottom:1px solid var(--border);padding:0;vertical-align:top}
+  .ce-table thead th{background:#F8F9FA;color:var(--text-secondary);font-weight:600;text-align:left;padding:8px 10px;border-bottom:1.5px solid var(--border);white-space:nowrap;position:sticky;top:0;z-index:1}
+  .ce-table tbody tr:hover{background:#FBFCFD}
+  .ce-table tbody tr.ce-ok{background:#F0FDF4}
+  .ce-table tbody tr.ce-ok:hover{background:var(--ok-soft)}
+  .ce-table tbody tr.ce-warn{background:#FFF8E6}
+  .ce-table tbody tr.ce-warn:hover{background:#FFEFC2}
+  .ce-table tbody tr.ce-bad{background:#FFF6F7}
+  .ce-table tbody tr.ce-bad:hover{background:#FDEEF1}
+  .ce-table .ce-cell{width:100%;font-size:13px;line-height:1.5;padding:6px 8px;border:1px solid transparent;border-radius:var(--radius-sm);background:transparent;color:var(--text-primary);font-family:inherit;display:block;box-sizing:border-box}
+  .ce-table .ce-cell:hover{border-color:var(--border);background:var(--bg-card)}
+  .ce-table .ce-cell:focus{outline:none;border-color:var(--brand-red);background:var(--bg-card)}
+  .ce-table textarea.ce-cell{min-height:42px;max-height:140px;resize:vertical}
+  .ce-table .ce-act{text-align:center;vertical-align:middle}
+  .ce-table .ce-act .ce-del{border:none;background:transparent;color:var(--text-secondary);cursor:pointer;font-size:14px;padding:6px 8px;border-radius:var(--radius-sm)}
+  .ce-table .ce-act .ce-del:hover{color:var(--brand-red);background:var(--brand-red-light)}
+  .ce-dropdown{position:relative;display:inline-block}
+  .ce-menu{display:none;position:absolute;top:calc(100% + 6px);left:0;z-index:50;min-width:300px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-md);box-shadow:0 6px 24px rgba(30,33,38,.12);padding:6px}
+  .ce-menu.open{display:block}
+  .ce-menu-title{font-size:11px;color:var(--text-secondary);padding:4px 8px 8px;border-bottom:1px solid var(--border);margin-bottom:6px;font-weight:600}
+  .ce-menu-item{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;border:none;background:transparent;padding:8px 10px;border-radius:var(--radius-sm);cursor:pointer;font-size:13px;color:var(--text-primary);font-family:inherit}
+  .ce-menu-item:hover{background:var(--brand-red-light)}
+  .ce-menu-law{flex:1}
+  .ce-menu-badge{font-size:11px;color:var(--brand-red);background:var(--brand-red-light);border-radius:99px;padding:2px 8px;font-weight:600;white-space:nowrap}
+  @media(max-width:640px){.ce-table{font-size:12px}.ce-table .ce-cell{font-size:12px;padding:5px 6px}}
+  .qa-card{background:var(--white);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-top:16px}
+  .qa-body{padding:16px 16px 8px;max-height:420px;overflow-y:auto}
+  .qa-msg{display:flex;gap:10px;margin-bottom:14px}
+  .qa-msg .qa-avatar{width:30px;height:30px;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:13px;background:#E1F5EE;color:#0F6E56}
+  .qa-msg.qa-user{flex-direction:row-reverse}
+  .qa-msg.qa-user .qa-avatar{background:#FDEEF1;color: var(--brand-red)}
+  .qa-msg .qa-bubble{max-width:82%;border-radius:12px;padding:9px 13px;font-size:13.5px;line-height:1.7;color:var(--text-primary)}
+  .qa-msg.qa-user .qa-bubble{background:#FDEEF1}
+  .qa-msg.qa-ai .qa-bubble{background:var(--bg-page);border:1px solid var(--border)}
+  .qa-bubble .qa-lead{font-weight:500;margin-bottom:6px}
+  .qa-bubble .qa-lead i{color:#0F6E56;margin-right:6px}
+  .qa-ref{border-left:3px solid var(--brand-green);background:var(--brand-green-light);border-radius:6px;padding:7px 10px;margin-top:8px;font-size:12.5px;color:var(--text-primary);line-height:1.6}
+  .qa-ref .qa-rlaw{font-weight:600;color:#085041;margin-bottom:2px}
+  .qa-ref .qa-rno{display:inline-block;background:#16A34A;color:var(--white);font-size:11px;border-radius:4px;padding:0 6px;margin-right:6px;font-weight:500}
+  .qa-input{border-top:1px solid var(--border);padding:12px 14px;display:flex;gap:8px;align-items:center}
+  .qa-input input{flex:1;border:1.5px solid var(--border);border-radius:10px;padding:10px 14px;font-size:13.5px;outline:none;font-family:inherit;color:var(--text-primary);background:var(--white)}
+  .qa-input input:focus{border-color:var(--brand-red,#F03752)}
+  .qa-input button{background:var(--brand-red);border:none;color:var(--white);border-radius: 8px;padding:10px 16px;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;transition:all .15s}
+  .qa-input button:hover{background:var(--brand-red)}
+  .qa-samples{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .qa-sample{font-size:12px;color: var(--tech-blue-deep);background:#E6F1FB;border:1px solid #C7DDF5;border-radius:99px;padding:6px 12px;cursor:pointer;transition:all .15s}
+  .qa-sample:hover{background:#B5D4F4}
+  .qa-note{font-size:11.5px;color:var(--text-tertiary,#9AA3AF);margin-top:10px;line-height:1.7}
+  .no-print{display:inherit}
+  .rs-mp{margin-top:20px;background:linear-gradient(120deg,#FDEEF1 0%,var(--white) 60%);border:1px solid #F7C9D0;border-radius:12px;padding:16px 20px;display:flex;justify-content:center}
+  .rs-mp-inner{display:flex;align-items:center;gap:16px;max-width:640px;width:100%}
+  .rs-mp-qr{width:86px;height:86px;flex-shrink:0;background:var(--white);border-radius:10px;padding:5px;box-shadow:0 2px 8px rgba(30,33,38,.08)}
+  .rs-mp-qr img{width:100%;height:100%;object-fit:contain;border-radius:6px}
+  .rs-mp-title{font-size:15px;font-weight:600;color: var(--brand-red);margin-bottom:6px}
+  .rs-mp-title i{margin-right:6px}
+  .rs-mp-desc{font-size:12.5px;color:#5C6470;line-height:1.7}
+  @media(max-width:480px){.rs-mp{padding:14px 16px}.rs-mp-qr{width:72px;height:72px}.rs-mp-title{font-size:13.5px}}
+</style>
+        <style>
+            @media print {
+                @page { size: A4; margin: 18mm 15mm 20mm 15mm; }
+                body { background: var(--white) !important; padding: 0 !important; font-size: 12pt; color: var(--black) !important; }
+                .app-wrapper { box-shadow: none !important; border-radius: 0 !important; max-width: 100% !important; border: none !important; }
+                .breadcrumb, .side-nav, .btn-primary, .btn-print, .form-card, .sheen-footer, .footnote, .disclaimer, .no-print { display: none !important; }
+                .main-body { flex-direction: column; }
+                .content-area { padding: 0 !important; }
+                @page { size: A4; margin: 18mm 15mm 20mm 15mm;
+                    @bottom-center { content: "SHEEN Toolbox · EHS 法规标准清单"; font-size: 8pt; color: var(--text-secondary); }
+                }
+            }
+        </style>
+<!-- Baidu Tongji -->
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?9b8c3df212619adec1f70f01695f4160";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+  // github.io 镜像站统计(公众号阅读原文通道)
+  if (location.hostname.indexOf("github.io") >= 0) {
+    var hm2 = document.createElement("script");
+    hm2.src = "https://hm.baidu.com/hm.js?5ceec8bd8bf10bd9d1f4ddceaebdae6f";
+    s.parentNode.insertBefore(hm2, s);
+  }
+})();
+</script>
+
+<link rel="icon" href="/sheen-toolbox/favicon.ico" type="image/x-icon">
+<link rel="icon" type="image/png" sizes="192x192" href="/sheen-toolbox/assets/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/sheen-toolbox/assets/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SHEEN 环境健康安全","item":"https://lwsheen.pages.dev/"},{"@type":"ListItem","position":2,"name":"法律法规与标准","item":"https://lwsheen.pages.dev/laws/"}]}</script>
+<style>
+  /* ===== 分页 / 结果统计 / 移动端卡片（2026-12-31） ===== */
+  .rs-size{flex:0 0 auto;height:40px;padding:0 10px;border:1px solid var(--border);border-radius:8px;background:#fff;color:var(--text-secondary,#5C6470);font-size:13px;font-family:inherit;cursor:pointer}
+  .rs-size:focus{outline:none;border-color:var(--brand-red)}
+  .rs-result{font-size:12.5px;color:var(--text-tertiary,#6A7280);margin:2px 0 8px;scroll-margin-top:88px;font-variant-numeric:tabular-nums}
+  .rs-pager-slot{min-height:0}
+  .rs-pager{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0}
+  .rs-pg-info{font-size:12.5px;color:var(--text-tertiary,#6A7280);font-variant-numeric:tabular-nums}
+  .rs-pg-btns{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .rs-pg{min-width:34px;height:34px;padding:0 11px;border:1px solid var(--border);border-radius:8px;background:#fff;font-size:13px;color:var(--text-secondary,#5C6470);cursor:pointer;font-family:inherit;transition:all .15s;line-height:1}
+  .rs-pg:hover:not(:disabled){border-color:var(--brand-red);color:var(--brand-red)}
+  .rs-pg.is-current{background:var(--brand-red);border-color:var(--brand-red);color:#fff;font-weight:600}
+  .rs-pg:disabled{opacity:.42;cursor:not-allowed}
+  .rs-pg-gap{padding:0 3px;color:var(--text-tertiary)}
+  .rs-chip.is-zero{opacity:.42;cursor:not-allowed}
+  .rs-chip{font-family:inherit}
+  .rs-chip:focus-visible,.rs-pg:focus-visible,.rs-size:focus-visible{outline:2px solid var(--brand-red);outline-offset:2px}
+  .rs-empty .rs-clear{margin-left:10px;border:1px solid var(--border);background:#fff;border-radius:8px;padding:5px 12px;font-size:12.5px;color:var(--brand-red);cursor:pointer;font-family:inherit}
+  .rs-table mark{background:#FFE9A8;color:inherit;padding:0 1px;border-radius:2px}
+  @media(max-width:640px){
+    .rs-search{min-width:0;flex:1 1 100%}
+    .rs-size{height:38px}
+    /* 移动端：表格转卡片，消除页面横向溢出 */
+    #rsList .rs-table{display:block;background:transparent;box-shadow:none;border-radius:0;font-size:13.5px}
+    #rsList .rs-table thead{display:none}
+    #rsList .rs-table tbody{display:block}
+    #rsList .rs-table tr{display:block;background:#fff;border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+    #rsList .rs-table td{display:block;padding:2px 0;border:0;font-size:12.5px;color:var(--text-secondary,#5C6470)}
+    #rsList .rs-table td.rs-name-cell{min-width:0;font-size:14px;font-weight:600;color:var(--text-primary,#1E2126);line-height:1.6;margin-bottom:4px}
+    #rsList .rs-table td[data-label]::before{content:attr(data-label) "：";color:var(--text-tertiary,#6A7280)}
+    #rsList .rs-table td.is-empty{display:none}
+    #rsList .rs-table td[data-label="工具/来源"] .rs-tools{display:flex;margin-top:2px}
+    .rs-pager{justify-content:center;gap:8px;margin:12px 0}
+    .rs-pg-info{flex:1 1 100%;text-align:center}
+    .rs-pg-btns{justify-content:center}
+  }
+</style>
+</head>
+<body>
+<div class="breadcrumb"><a href="/"><i class="fa-solid fa-arrow-left"></i> 返回首页</a><span> / 法律法规</span></div>
+
+<main class="app-container container-query">
+  <h1 class="page-title">法律法规与标准 <i class="fa-solid fa-scale-balanced"></i></h1>
+  <p class="page-subtitle">法律法规、国家标准、行业规范与辅助资料的现行清单：按大类 / 层级 / 属性 / 状态级联筛选，标注对应免费工具，并附合规性评价与法规问答。</p>
+
+  <div class="rs-tabs" role="tablist" aria-label="法律法规页面分区">
+    <button class="rs-tab active" id="tabBtnList" role="tab" aria-selected="true" onclick="switchTab('list')"><i class="fa-solid fa-list"></i>法规标准清单</button>
+    <button class="rs-tab" id="tabBtnEval" role="tab" aria-selected="false" onclick="switchTab('eval')"><i class="fa-solid fa-clipboard-check"></i>合规性评价</button>
+    <button class="rs-tab" id="tabBtnQA" role="tab" aria-selected="false" onclick="switchTab('qa')"><i class="fa-solid fa-robot"></i>法规问答</button>
+  </div>
+
+  <div id="tabList">
+    <div class="rs-summary" id="rsSummary"></div>
+    <div class="rs-toolbar">
+      <div class="rs-search"><i class="fa-solid fa-magnifying-glass"></i><input id="rsQ" type="text" aria-label="搜索标准号、名称或文号" placeholder="搜索标准号 / 名称 / 文号…"></div>
+      <select id="rsSize" class="rs-size" aria-label="每页显示条数">
+        <option value="20">20 条/页</option>
+        <option value="50">50 条/页</option>
+        <option value="100">100 条/页</option>
+      </select>
+    </div>
+    <div class="rs-filters" id="rsFilters">
+      <div class="rs-row"><span class="rs-row-label">资料大类</span><div class="rs-row-body" id="fBig"></div></div>
+      <div class="rs-row" id="fSubRow" style="display:none"><span class="rs-row-label" id="fSubLabel">细分</span><div class="rs-row-body" id="fSub"></div></div>
+      <div class="rs-row" id="fAttrRow"><span class="rs-row-label" id="fAttrLabel">标准属性</span><div class="rs-row-body" id="fAttr"></div></div>
+      <div class="rs-row" id="fStatusRow"><span class="rs-row-label">状态</span><div class="rs-row-body" id="fStatus"></div></div>
+    </div>
+
+    <div class="rs-result" id="rsResult" role="status" aria-live="polite">正在读取清单…</div>
+    <div id="rsPagerTop" class="rs-pager-slot"></div>
+
+    <div id="rsList" class="rs-loading"></div>
+
+    <div id="rsPager" class="rs-pager-slot"></div>
+
+    <div class="rs-note">
+      <i class="fa-solid fa-circle-info"></i> 数据由 EHS 法规清单 CSV 驱动（当前共 <span id="rsTotal"></span> 条 · 同步日期 <span id="rsSync">—</span>）；点名称或「在线查看 ↗」直达官方全文/题录页，「官方检索 ↗」需到官网检索。法律法规以官方现行版本为准，标准原文版权归发布单位，本站仅作检索索引。事故调查报告为调查案例，非合规依据；部分条目未收录标准号或日期，请以官方发布为准。
+    </div>
+  </div>
+
+  <div id="tabEval" style="display:none">
+    <div class="form-card">
+      <h3>① 输入法规</h3>
+      <textarea id="lawInput" class="ce-input" placeholder="输入法规名称，例如：&#10;《中华人民共和国安全生产法》&#10;《中华人民共和国职业病防治法》&#10;（可一次多部，每行一部）"></textarea>
+      <p class="ce-hint">提示：可一次输入多部法规（每行一部），AI 会逐部筛选关键条文并合并到下方列表。</p>
+      <div class="ce-actions">
+        <button id="btnAi" class="btn btn-primary" onclick="aiExtract()"><i class="fa-solid fa-wand-magic-sparkles"></i> AI 筛选关键条文</button>
+        <span id="aiSpin"><i class="fa-solid fa-spinner fa-spin"></i> AI 生成中…</span>
+        <button class="btn btn-outline" onclick="addManual()"><i class="fa-solid fa-plus"></i> 手动添加条文</button>
+        <div class="ce-dropdown">
+          <button class="btn btn-outline" onclick="toggleSampleMenu(event)"><i class="fa-solid fa-file-import"></i> 导入示例 <i class="fa-solid fa-caret-down"></i></button>
+          <div id="sampleMenu" class="ce-menu">
+            <div class="ce-menu-title">选择示例法规（将清空当前数据）</div>
+            <button class="ce-menu-item" onclick="importSample('aqf')"><span class="ce-menu-law">中华人民共和国安全生产法</span><span class="ce-menu-badge">21 条</span></button>
+            <button class="ce-menu-item" onclick="importSample('xff')"><span class="ce-menu-law">中华人民共和国消防法</span><span class="ce-menu-badge">20 条</span></button>
+            <button class="ce-menu-item" onclick="importSample('zybf')"><span class="ce-menu-law">中华人民共和国职业病防治法</span><span class="ce-menu-badge">29 条</span></button>
+          </div>
+        </div>
+        <button class="btn btn-outline" onclick="toggleApi()"><i class="fa-solid fa-key"></i> API 设置</button>
+      </div>
+    </div>
+
+    <div id="stats">还没有条文。</div>
+    <div class="ce-toolbar no-print">
+      <div class="ce-prog"><i id="progBar"></i></div>
+      
+      <button class="btn btn-outline btn-sm" onclick="exportCSV()"><i class="fa-solid fa-file-csv"></i> 导出 CSV</button>
+      <button class="btn btn-outline btn-sm" onclick="exportExcel()"><i class="fa-solid fa-file-excel"></i> 导出 Excel</button>
+      <button class="btn btn-outline btn-sm" onclick="exportJSON()"><i class="fa-solid fa-file-code"></i> 导出 JSON</button>
+      <button class="btn btn-danger btn-sm" onclick="clearAll()"><i class="fa-solid fa-trash"></i> 清空</button>
+    </div>
+
+    <div id="list"></div>
+  </div>
+
+  <div id="tabQA" style="display:none">
+    <div class="qa-card">
+      <div class="qa-body" id="qaBody">
+        <div class="qa-msg qa-ai">
+          <div class="qa-avatar"><i class="fa-solid fa-robot"></i></div>
+          <div class="qa-bubble">
+            <div class="qa-lead"><i class="fa-solid fa-circle-info"></i>你好,我是 EHS 法规问答助手</div>
+            可以问我关于安全生产、消防、职业健康、危化品、环境保护等方面的法规问题,例如:<br>
+            · 危化品仓库与办公楼的安全距离要求?<br>
+            · 企业应急预案多久演练一次?<br>
+            · 接触噪声岗位的职业健康检查周期?<br>
+            回答会标注法规出处,请以官方最新文本为准。
+          </div>
+        </div>
+      </div>
+      <div class="qa-input">
+        <input id="qaQ" type="text" placeholder="输入你的 EHS 法规问题…" onkeydown="if(event.key==='Enter')qaAsk()">
+        <button onclick="qaAsk()"><i class="fa-solid fa-paper-plane"></i> 提问</button>
+      </div>
+    </div>
+    <div class="qa-samples">
+      <span class="qa-sample" onclick="qaAskSample(this.textContent)">危化品仓库与办公楼的安全距离要求?</span>
+      <span class="qa-sample" onclick="qaAskSample(this.textContent)">企业应急预案多久演练一次?</span>
+      <span class="qa-sample" onclick="qaAskSample(this.textContent)">接触噪声岗位的职业健康检查周期?</span>
+    </div>
+    <div class="qa-note"><i class="fa-solid fa-circle-info"></i> 回答由 AI 基于知识库法规生成,仅供检索参考,具体合规判定请以官方最新文本为准。</div>
+  </div>
+</main>
+
+<!-- 公众号引流 -->
+<section class="rs-mp">
+  <div class="rs-mp-inner">
+    <div class="rs-mp-qr">
+      <img src="/sheen-toolbox/assets/qrcode-ima.jpg" alt="IMA 知识库订阅号" width="86" height="86" loading="lazy" decoding="async" onerror="this.style.display='none'">
+    </div>
+    <div class="rs-mp-txt">
+      <div class="rs-mp-title"><i class="fa-solid fa-database"></i> 法规标准实时同步 · 订阅「IMA 知识库」</div>
+      <div class="rs-mp-desc">扫一扫订阅 IMA 知识库,本站所有法规条文、问答与合规评价均来自此库,订阅后法规更新第一时间触达。</div>
+    </div>
+  </div>
+</section>
+
+<section class="tool-meta no-standard" data-toolmeta="sheen">
+  <p class="tm-disc"><i class="fa-solid fa-circle-info"></i> 免责声明：本清单依据公开国家标准、行业规范及官方文件整理，仅供参考与内部初步筛查之用，不构成任何专业法律、安全或工程意见。实际合规判定请以最新官方发布文本及具备资质的专业机构评估为准。使用者应自行核实相关标准的现行有效性。</p>
+</section>
+
+<footer class="sheen-footer">
+  <img src="/sheen-toolbox/assets/sheen-logo.png" alt="SHEEN" class="sheen-logo-sm"> &nbsp;<strong>SHEEN 环境健康安全</strong> · 法律法规
+</footer>
+
+<!-- === API 弹窗 === -->
+<div id="apiModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:999;align-items:center;justify-content:center">
+  <div class="card-sm" style="max-width:380px;width:90%">
+    <h3 style="margin-bottom:10px">API 配置</h3>
+    <div style="display:flex;gap:6px;margin-bottom:10px">
+      <label style="flex:1;padding:8px;text-align:center;border-radius:60px;font-size:12px;font-weight:600;cursor:pointer;border:1.5px solid var(--border)">
+        <input type="radio" name="apiMode" value="own" onchange="switchMode('own')" style="accent-color:var(--brand-red)"> 自有 Key
+      </label>
+      <label style="flex:1;padding:8px;text-align:center;border-radius:60px;font-size:12px;font-weight:600;cursor:pointer;border:1.5px solid var(--border)">
+        <input type="radio" name="apiMode" value="proxy" onchange="switchMode('proxy')" style="accent-color:var(--brand-red)"> 共享代理
+      </label>
+    </div>
+    <div id="secOwn"><input type="text" id="apiKey" placeholder="API Key (xxxxxx.xxxx)" style="width:100%;font-family:monospace;font-size:12px;padding:8px;border:1.5px solid var(--border);border-radius:6px;margin-bottom:6px"><p style="font-size:10px;color:var(--text-secondary);margin-bottom:8px"><a href="https://open.bigmodel.cn/" target="_blank" style="color: var(--brand-red)">获取智谱免费 Key →</a></p></div>
+    <div id="secProxy" style="display:none"><input type="text" id="proxyUrl" placeholder="留空即使用站点代理（推荐）" style="width:100%;font-family:monospace;font-size:12px;padding:8px;border:1.5px solid var(--border);border-radius:6px;margin-bottom:8px"></div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-primary btn-sm" onclick="saveApi()">保存</button>
+      <button class="btn btn-outline btn-sm" onclick="document.getElementById('apiModal').style.display='none'">关闭</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var HEADER = ["资料大类","原分类编号","原分类名称","标准号或文号","名称","标准属性","发布机构","发布日期","实施日期","状态","替代关系","官方链接","报告类型","事故等级或来源","资料属性","ima路径"];
+  var BIGS = ["法律法规","标准","事故调查报告","辅助资料"];
+  var BIG_ORDER = {"法律法规":0,"标准":1,"事故调查报告":2,"辅助资料":3};
+  var STATUSES = ["现行","即将实施","废止"];
+  var STATUS_CLS = {"现行":"rs-status-on","即将实施":"rs-status-soon","废止":"rs-status-off"};
+  var PAGE_SIZES = [20,50,100];
+  var TOOL_MAP = { map:{}, names:{} };
+  var DATA = [];
+  var LOAD_ERR = false;
+  var state = { big:'', sub:'', attr:'', status:'', q:'', page:1, size:20 };
+
+  /* ---------- 基础工具 ---------- */
+  function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function norm(s){ return String(s == null ? '' : s).replace(/\s+/g,''); }
+  function parseCSV(txt){
+    txt = txt.replace(/^\uFEFF/, '');
+    var rows = [], row = [], cur = '', q = false;
+    for(var i = 0; i < txt.length; i++){
+      var ch = txt.charAt(i);
+      if(q){
+        if(ch === '"'){ if(txt.charAt(i+1) === '"'){ cur += '"'; i++; } else q = false; }
+        else cur += ch;
+      } else {
+        if(ch === '"') q = true;
+        else if(ch === ','){ row.push(cur); cur = ''; }
+        else if(ch === '\r'){}
+        else if(ch === '\n'){ row.push(cur); rows.push(row); row = []; cur = ''; }
+        else cur += ch;
+      }
+    }
+    if(cur.length || row.length){ row.push(cur); rows.push(row); }
+    return rows;
+  }
+  function toObjects(txt){
+    var lines = parseCSV(txt);
+    if(!lines.length) return [];
+    var head = lines.shift().map(function(x){ return x.trim(); });
+    return lines.filter(function(r){ return r.length > 1 && r.some(function(x){ return x.trim(); }); })
+      .map(function(r){
+        var o = {}; head.forEach(function(h, i){ o[h] = (r[i] || '').trim(); }); return o;
+      });
+  }
+  function hl(s){
+    var q = state.q.trim();
+    if(!q) return esc(s);
+    var e = esc(s);
+    var qe = esc(q).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    try{ return e.replace(new RegExp(qe, 'gi'), function(m){ return '<mark>' + m + '</mark>'; }); }
+    catch(err){ return e; }
+  }
+
+  /* ---------- 数据口径 ---------- */
+  function srcKey(r){
+    var p = r['ima路径'] || '';
+    if(p.indexOf('CSB') >= 0 || (r['发布机构'] || '').toUpperCase().indexOf('CSB') >= 0) return '3_CSB';
+    if(p.indexOf('LOCAL') >= 0) return '2_LOCAL';
+    if(p.indexOf('MEM') >= 0 || (r['发布机构'] || '').indexOf('应急管理部') >= 0) return '1_MEM';
+    return '9_OTHER';
+  }
+  function srcLabel(r){
+    var k = srcKey(r);
+    return k === '1_MEM' ? 'MEM 中国' : k === '2_LOCAL' ? 'LOCAL 中国' : k === '3_CSB' ? 'CSB 美国' : '其他来源';
+  }
+  function kindLabel(r){
+    var k = srcKey(r);
+    return k === '1_MEM' ? 'MEM 中国' : k === '2_LOCAL' ? 'LOCAL 中国' : k === '3_CSB' ? 'CSB 美国' : '其他来源';
+  }
+  function attrOf(r){
+    var b = r['资料大类'];
+    if(b === '标准') return r['标准属性'] || '';
+    if(b === '事故调查报告') return r['报告类型'] || '';
+    if(b === '法律法规') return r['原分类名称'] || '';
+    return r['资料属性'] || '';
+  }
+  function sortKey(r){
+    var b = r['资料大类'];
+    var code = r['原分类编号'] || '';
+    if(b === '事故调查报告') code = srcKey(r);
+    return (BIG_ORDER[b] == null ? 9 : BIG_ORDER[b]) + '|' + code;
+  }
+  function groupKey(r){
+    if(r['资料大类'] === '事故调查报告') return '事故调查报告 · ' + srcLabel(r);
+    return (r['原分类编号'] ? r['原分类编号'] + ' ' : '') + (r['原分类名称'] || r['资料大类']);
+  }
+  function statusTag(s){
+    if(!s || !STATUS_CLS[s]) return '';
+    return '<span class="rs-status ' + STATUS_CLS[s] + '">' + esc(s) + '</span>';
+  }
+  function isDeepLink(u){
+    try{ var x = new URL(u); return x.pathname !== '/' && x.pathname !== ''; }catch(err){ return false; }
+  }
+  function extLinkHtml(r){
+    var u = r['官方链接'] || '';
+    if(!u) return '';
+    var deep = isDeepLink(u);
+    return '<a class="rs-ext' + (deep ? ' is-view' : '') + '" href="' + esc(u) + '" target="_blank" rel="noopener"'
+      + (deep ? '' : ' title="该条目未提供官方详情页，将在官网检索"')
+      + '>' + (deep ? '在线查看 ↗' : '官方检索 ↗') + '</a>';
+  }
+
+  /* ---------- 过滤 / 计数 ---------- */
+  function baseFilter(st){
+    var q = norm(st.q).toLowerCase();
+    return DATA.filter(function(r){
+      if(st.big && r['资料大类'] !== st.big) return false;
+      if(st.sub){
+        if(st.big === '法律法规' && r['原分类名称'] !== st.sub) return false;
+        else if(st.big === '标准' && r['原分类编号'] !== st.sub) return false;
+        else if(st.big === '事故调查报告' && srcKey(r) !== st.sub) return false;
+        else if(st.big === '辅助资料' && r['原分类编号'] !== st.sub) return false;
+      }
+      if(st.attr){
+        if(st.big === '标准' && r['标准属性'] !== st.attr) return false;
+        else if(st.big === '事故调查报告' && r['报告类型'] !== st.attr) return false;
+      }
+      if(st.status && r['状态'] !== st.status) return false;
+      if(q){
+        var hay = norm([r['名称'], r['标准号或文号'], r['发布机构'], r['原分类名称'], attrOf(r)].join(' ')).toLowerCase();
+        if(hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+  }
+  function countBy(rows, fn){
+    var m = {};
+    rows.forEach(function(r){ var k = fn(r) || ''; m[k] = (m[k] || 0) + 1; });
+    return m;
+  }
+
+  /* ---------- 汇总 ---------- */
+  function renderSummary(){
+    var c = countBy(DATA, function(r){ return r['资料大类']; });
+    document.getElementById('rsSummary').innerHTML =
+      '<span class="rs-stat">法律法规 <b>' + (c['法律法规'] || 0) + '</b></span>' +
+      '<span class="rs-stat">标准 <b>' + (c['标准'] || 0) + '</b></span>' +
+      '<span class="rs-stat">事故调查报告 <b>' + (c['事故调查报告'] || 0) + '</b></span>' +
+      '<span class="rs-stat">辅助资料 <b>' + (c['辅助资料'] || 0) + '</b></span>';
+  }
+
+  /* ---------- 筛选器 ---------- */
+  function chip(label, active, onClick, cls, disabled){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'rs-chip' + (active ? ' active' : '') + (cls ? ' ' + cls : '') + (disabled ? ' is-zero' : '');
+    b.textContent = label;
+    b.setAttribute('aria-pressed', active ? 'true' : 'false');
+    if(disabled){ b.disabled = true; }
+    else b.addEventListener('click', onClick);
+    return b;
+  }
+  function fill(el, items, active, onPick){
+    el.innerHTML = '';
+    items.forEach(function(it){
+      if(it.n === 0 && it.val !== active && it.hideZero) return;
+      var disabled = (it.n === 0 && it.val !== active);
+      el.appendChild(chip(it.label + (it.n != null ? ' ' + it.n : ''), active === it.val, function(){ onPick(it.val); }, it.cls, disabled));
+    });
+  }
+  function subOptions(){
+    if(state.big === '法律法规'){
+      var m1 = countBy(baseFilter({big:'法律法规', q:state.q}), function(r){ return r['原分类名称']; });
+      var out1 = [{val:'', label:'全部层级', n: baseFilter({big:'法律法规', q:state.q}).length, cls:'rs-chip-law'}];
+      ['法律','行政法规','部门规章','地方法规'].forEach(function(x){
+        if(m1[x] != null) out1.push({val:x, label:x, n:m1[x], cls:'rs-chip-law'});
+      });
+      return out1;
+    }
+    if(state.big === '标准'){
+      var codes = [], seen = {};
+      DATA.forEach(function(r){ if(r['资料大类'] === '标准' && r['原分类编号'] && !seen[r['原分类编号']]){ seen[r['原分类编号']] = 1; codes.push(r['原分类编号']); } });
+      codes.sort();
+      var m2 = countBy(baseFilter({big:'标准', q:state.q}), function(r){ return r['原分类编号']; });
+      var out2 = [{val:'', label:'全部分类', n: baseFilter({big:'标准', q:state.q}).length, cls:'rs-chip-std'}];
+      codes.forEach(function(c){
+        var ex = DATA.filter(function(r){ return r['原分类编号'] === c && r['资料大类'] === '标准'; })[0];
+        out2.push({val:c, label:c + ' ' + (ex ? ex['原分类名称'] : ''), n: m2[c] || 0, cls:'rs-chip-std'});
+      });
+      return out2;
+    }
+    if(state.big === '事故调查报告'){
+      var mm = countBy(baseFilter({big:'事故调查报告', q:state.q}), function(r){ return srcKey(r); });
+      return [{val:'', label:'全部来源', n: baseFilter({big:'事故调查报告', q:state.q}).length},
+        {val:'1_MEM', label:'MEM 中国', n: mm['1_MEM'] || 0},
+        {val:'2_LOCAL', label:'LOCAL 中国', n: mm['2_LOCAL'] || 0},
+        {val:'3_CSB', label:'CSB 美国', n: mm['3_CSB'] || 0},
+        {val:'9_OTHER', label:'其他来源', n: mm['9_OTHER'] || 0}];
+    }
+    if(state.big === '辅助资料'){
+      var ma = countBy(baseFilter({big:'辅助资料', q:state.q}), function(r){ return r['原分类编号']; });
+      var out4 = [{val:'', label:'全部', n: baseFilter({big:'辅助资料', q:state.q}).length}];
+      ['D00','T00'].forEach(function(c){ if(ma[c] != null) out4.push({val:c, label:c === 'D00' ? 'D00 分类与目录' : 'T00 工具箱', n: ma[c]}); });
+      return out4;
+    }
+    return [];
+  }
+  function attrOptions(){
+    if(state.big !== '标准' && state.big !== '事故调查报告') return [];
+    var m = countBy(baseFilter({big:state.big, sub:state.sub, q:state.q}), function(r){ return attrOf(r); });
+    var order = state.big === '标准'
+      ? ['强制性国标','推荐性国标','行标 AQ·HJ·WS·TSG','地标 DB']
+      : ['调查报告','整改评估','Final Report','Investigation Update'];
+    var base = baseFilter({big:state.big, sub:state.sub, q:state.q});
+    var out = [{val:'', label:'全部属性', n: base.length}];
+    Object.keys(m).forEach(function(k){
+      if(!k || order.indexOf(k) >= 0) return;
+      order.push(k);
+      out.push({val:k, label:k, n:m[k]});
+    });
+    order.forEach(function(k){ if(m[k] != null && !out.some(function(o){ return o.val === k; })) out.push({val:k, label:k, n:m[k]}); });
+    return out;
+  }
+  function renderFilters(){
+    var bigItems = [{val:'', label:'全部', n:DATA.length}].concat(BIGS.map(function(b){
+      return {val:b, label:b, n: DATA.filter(function(r){ return r['资料大类'] === b; }).length};
+    }));
+    fill(document.getElementById('fBig'), bigItems, state.big, function(v){
+      state.big = v; state.sub = ''; state.attr = ''; state.page = 1;
+      renderFilters(); apply(true);
+    });
+
+    var subRow = document.getElementById('fSubRow'), subEl = document.getElementById('fSub');
+    var opts = subOptions();
+    if(opts.length > 1){
+      subRow.style.display = '';
+      var label = state.big === '法律法规' ? '效力层级' : state.big === '标准' ? '标准分类'
+                : state.big === '事故调查报告' ? '报告来源' : '细分';
+      document.getElementById('fSubLabel').textContent = label;
+      fill(subEl, opts, state.sub, function(v){ state.sub = v; state.attr = ''; state.page = 1; renderFilters(); apply(true); });
+    } else {
+      subRow.style.display = 'none';
+    }
+
+    var attrRow = document.getElementById('fAttrRow');
+    var aopts = attrOptions();
+    if(aopts.length > 1){
+      attrRow.style.display = '';
+      document.getElementById('fAttrLabel').textContent = state.big === '事故调查报告' ? '报告类型' : '标准属性';
+      fill(document.getElementById('fAttr'), aopts, state.attr, function(v){ state.attr = v; state.page = 1; renderFilters(); apply(true); });
+    } else {
+      attrRow.style.display = 'none';
+    }
+
+    var baseForStatus = baseFilter({big:state.big, sub:state.sub, attr:state.attr, q:state.q});
+    var ms = countBy(baseForStatus, function(r){ return r['状态']; });
+    var statusItems = [{val:'', label:'全部', n: baseForStatus.length}].concat(STATUSES.map(function(s){
+      return {val:s, label:s, n: ms[s] || 0, hideZero:true};
+    }));
+    fill(document.getElementById('fStatus'), statusItems, state.status, function(v){ state.status = v; state.page = 1; renderFilters(); apply(true); });
+  }
+
+  /* ---------- 列表渲染（只渲染当前页） ---------- */
+  function tableFor(rows){
+    var h = '<table class="rs-table"><thead><tr><th style="width:44%">法规/标准</th><th style="width:18%">标准号/文号</th><th style="width:16%">属性/类型</th><th>对应工具 · 来源</th></tr></thead><tbody>';
+    rows.forEach(function(r){
+      var isCase = r['资料大类'] === '事故调查报告';
+      var badges = statusTag(r['状态']);
+      if(isCase) badges += '<span class="rs-badge rs-badge-case">非法规 · 调查案例</span>';
+      if(isCase && (r['ima路径'] || '').indexOf('CSB') >= 0) badges += '<span class="rs-badge rs-badge-csb">含安全建议，非合规依据</span>';
+      var sub = [r['发布机构'], r['发布日期'], r['实施日期'] ? '实施 ' + r['实施日期'] : '', r['事故等级或来源']].filter(Boolean).join(' · ');
+      var attr = attrOf(r);
+      var tools = (TOOL_MAP.map[r['名称']] || []).map(function(t){
+        var tn = TOOL_MAP.names[t] || t;
+        return '<a class="rs-tool" href="/sheen-toolbox/' + encodeURI(t) + '/" title="' + esc(tn) + '">' + esc(tn) + '</a>';
+      }).join('');
+      var ext = extLinkHtml(r);
+      var toolsHtml = (tools || ext) ? '<div class="rs-tools">' + tools + ext + '</div>' : '';
+      var u = r['官方链接'] || '';
+      var nameHtml = hl(r['名称']);
+      if(isDeepLink(u)) nameHtml = '<a class="rs-name-link" href="' + esc(u) + '" target="_blank" rel="noopener" title="打开官方在线阅读页">' + nameHtml + '</a>';
+      h += '<tr>'
+        + '<td class="rs-name-cell">' + nameHtml + badges + (sub ? '<div class="rs-sub">' + esc(sub) + '</div>' : '') + '</td>'
+        + '<td class="rs-stdno' + (r['标准号或文号'] ? '' : ' is-empty') + '" data-label="标准号">' + (r['标准号或文号'] ? hl(r['标准号或文号']) : '—') + '</td>'
+        + '<td' + (attr ? ' data-label="属性/类型"' : ' class="is-empty" data-label="属性/类型"') + '>' + (attr ? esc(attr) : '—') + '</td>'
+        + '<td' + (toolsHtml ? ' data-label="工具/来源"' : ' class="is-empty" data-label="工具/来源"') + '>' + (toolsHtml || '—') + '</td>'
+        + '</tr>';
+    });
+    return h + '</tbody></table>';
+  }
+  function pageList(cur, pages){
+    var out = [], i;
+    if(pages <= 7){ for(i = 1; i <= pages; i++) out.push(i); return out; }
+    out.push(1);
+    var from = Math.max(2, cur - 1), to = Math.min(pages - 1, cur + 1);
+    if(from > 2) out.push('…');
+    for(i = from; i <= to; i++) out.push(i);
+    if(to < pages - 1) out.push('…');
+    out.push(pages);
+    return out;
+  }
+  function pagerHtml(total, pages){
+    if(total <= state.size) return '';
+    var items = pageList(state.page, pages), btns = '';
+    items.forEach(function(p){
+      if(p === '…'){ btns += '<span class="rs-pg-gap" aria-hidden="true">…</span>'; return; }
+      btns += '<button type="button" class="rs-pg' + (p === state.page ? ' is-current' : '') + '" data-p="' + p + '"' + (p === state.page ? ' aria-current="page"' : '') + ' aria-label="第 ' + p + ' 页">' + p + '</button>';
+    });
+    return '<nav class="rs-pager" aria-label="法规标准分页">'
+      + '<div class="rs-pg-btns">'
+      + '<button type="button" class="rs-pg rs-pg-prev" data-p="' + (state.page - 1) + '"' + (state.page === 1 ? ' disabled' : '') + '>上一页</button>'
+      + btns
+      + '<button type="button" class="rs-pg rs-pg-next" data-p="' + (state.page + 1) + '"' + (state.page === pages ? ' disabled' : '') + '>下一页</button>'
+      + '</div></nav>';
+  }
+  function drawPagers(total, pages){
+    var html = pagerHtml(total, pages);
+    var a = document.getElementById('rsPagerTop'), b = document.getElementById('rsPager');
+    if(a) a.innerHTML = html;
+    if(b) b.innerHTML = html;
+  }
+  function render(){
+    var rows = baseFilter(state);
+    rows.sort(function(a, b){ var ka = sortKey(a), kb = sortKey(b); return ka < kb ? -1 : ka > kb ? 1 : 0; });
+    var total = rows.length, size = state.size;
+    var pages = Math.max(1, Math.ceil(total / size));
+    if(state.page > pages) state.page = pages;
+    if(state.page < 1) state.page = 1;
+    var start = (state.page - 1) * size;
+    var pageRows = rows.slice(start, start + size);
+
+    var firstIdx = {};
+    rows.forEach(function(r, i){ var k = groupKey(r); if(!(k in firstIdx)) firstIdx[k] = i; });
+    var groups = [], gmap = {};
+    pageRows.forEach(function(r){
+      var k = groupKey(r);
+      if(!gmap[k]){ gmap[k] = {k:k, rows:[]}; groups.push(gmap[k]); }
+      gmap[k].rows.push(r);
+    });
+
+    var html = '';
+    if(!total){
+      html = '<div class="rs-empty"><i class="fa-solid fa-magnifying-glass"></i> '
+        + (LOAD_ERR ? '清单数据暂不可用，请稍后重试。' : '没有找到匹配的法规或标准')
+        + (LOAD_ERR ? '' : ' <button type="button" class="rs-clear" id="rsClear">清除筛选</button>')
+        + '</div>';
+    } else {
+      groups.forEach(function(g){
+        var cont = firstIdx[g.k] < start;
+        html += '<div class="rs-cat">' + esc(g.k) + (cont ? '（续）' : '') + ' <span class="rs-count">' + (cont ? '本页 ' : '') + g.rows.length + ' 条</span></div>' + tableFor(g.rows);
+      });
+    }
+    var listEl = document.getElementById('rsList');
+    listEl.innerHTML = html;
+    listEl.classList.remove('rs-loading');
+    var clearBtn = document.getElementById('rsClear');
+    if(clearBtn) clearBtn.addEventListener('click', clearFilters);
+
+    drawPagers(total, pages);
+    var resEl = document.getElementById('rsResult');
+    if(resEl){
+      if(LOAD_ERR) resEl.textContent = '清单数据加载失败';
+      else if(!total) resEl.textContent = '共 0 条 · 请调整筛选或搜索关键词';
+      else resEl.textContent = '共 ' + total + ' 条 · 第 ' + state.page + ' / ' + pages + ' 页' + (total > size ? ' · 每页 ' + size + ' 条' : '');
+    }
+  }
+
+  /* ---------- URL / 交互 ---------- */
+  function syncUrl(mode){
+    var p = new URLSearchParams();
+    if(state.big) p.set('big', state.big);
+    if(state.sub) p.set('sub', state.sub);
+    if(state.attr) p.set('attr', state.attr);
+    if(state.status) p.set('st', state.status);
+    if(state.q) p.set('q', state.q);
+    if(state.page > 1) p.set('page', String(state.page));
+    if(state.size !== 20) p.set('size', String(state.size));
+    var qs = p.toString();
+    var url = location.pathname + (qs ? '?' + qs : '');
+    try{ history[mode === 'push' ? 'pushState' : 'replaceState'](null, '', url); }catch(err){}
+  }
+  function apply(push){ render(); syncUrl(push ? 'push' : 'replace'); }
+  function readUrl(){
+    var p = new URLSearchParams(location.search);
+    state.big = p.get('big') || ''; if(state.big && BIG_ORDER[state.big] == null) state.big = '';
+    state.sub = p.get('sub') || '';
+    state.attr = p.get('attr') || '';
+    state.status = p.get('st') || ''; if(state.status && STATUSES.indexOf(state.status) < 0) state.status = '';
+    state.q = p.get('q') || '';
+    var pg = parseInt(p.get('page'), 10); state.page = (pg > 0 ? pg : 1);
+    var sz = parseInt(p.get('size'), 10);
+    if(PAGE_SIZES.indexOf(sz) < 0){
+      sz = 20;
+      try{ var ls = parseInt(localStorage.getItem('rs_size'), 10); if(PAGE_SIZES.indexOf(ls) >= 0) sz = ls; }catch(err){}
+    }
+    state.size = sz;
+  }
+  function syncControls(){
+    var q = document.getElementById('rsQ'), s = document.getElementById('rsSize');
+    if(q && q.value !== state.q) q.value = state.q;
+    if(s) s.value = String(state.size);
+  }
+  function clearFilters(){
+    state.big = ''; state.sub = ''; state.attr = ''; state.status = ''; state.q = ''; state.page = 1;
+    syncControls(); renderFilters(); apply(true);
+  }
+
+  document.addEventListener('click', function(e){
+    var t = e.target && e.target.closest ? e.target.closest('.rs-pg[data-p]') : null;
+    if(!t || t.disabled) return;
+    var p = parseInt(t.getAttribute('data-p'), 10);
+    if(!p || p === state.page) return;
+    state.page = p;
+    apply(true);
+    var res = document.getElementById('rsResult');
+    if(res && res.scrollIntoView) res.scrollIntoView({behavior:'smooth', block:'start'});
+    var cur = document.querySelector('#rsPagerTop .rs-pg.is-current') || document.querySelector('#rsPager .rs-pg.is-current');
+    if(cur && cur.focus) try{ cur.focus({preventScroll:true}); }catch(err){ cur.focus(); }
+  });
+
+  var qTimer = null;
+  document.getElementById('rsQ').addEventListener('input', function(){
+    var v = this.value;
+    clearTimeout(qTimer);
+    qTimer = setTimeout(function(){ state.q = v; state.page = 1; apply(false); }, 160);
+  });
+  document.getElementById('rsSize').addEventListener('change', function(){
+    var v = parseInt(this.value, 10);
+    if(PAGE_SIZES.indexOf(v) < 0) v = 20;
+    state.size = v; state.page = 1;
+    try{ localStorage.setItem('rs_size', String(v)); }catch(err){}
+    renderFilters(); apply(true);
+  });
+  window.addEventListener('popstate', function(){
+    readUrl(); syncControls(); renderFilters(); render();
+  });
+
+  /* ---------- 启动 ---------- */
+  function init(rows){
+    DATA = rows || [];
+    var t = document.getElementById('rsTotal');
+    if(t) t.textContent = DATA.length;
+    readUrl(); syncControls();
+    renderSummary(); renderFilters(); render();
+  }
+  fetch('../data/meta.json', {cache:'no-cache'})
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(m){ if(m && m.updatedAt){ var e = document.getElementById('rsSync'); if(e) e.textContent = m.updatedAt; } })
+    .catch(function(){});
+  var pCsv = fetch('../data/EHS法规清单.csv', {cache:'no-cache'})
+    .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+    .then(function(t){ var rows = toObjects(t); if(!rows.length) throw new Error('empty'); return rows; })
+    .catch(function(){ LOAD_ERR = true; return []; });
+  var pMap = fetch('../data/tool-map.json', {cache:'no-cache'})
+    .then(function(r){ return r.ok ? r.json() : {}; })
+    .catch(function(){ return {}; });
+  Promise.all([pCsv, pMap]).then(function(res){
+    var tm = res[1] || {};
+    TOOL_MAP = { map: (tm && tm.map) || {}, names: (tm && tm.names) || {} };
+    init(res[0]);
+  });
+})();
+</script>
+<script>
+// ===== 合规性评价(原 compliance-evaluation, 并入本页)=====
+// 法规问答数据 483KB，仅在首次进入「法规问答」或提问时加载，避免拖慢首屏。
+var _qaDataPromise = null;
+function ensureQAData(){
+  if (window.LAWS_QA && window.LAWS_QA.length) return Promise.resolve(window.LAWS_QA);
+  if (!_qaDataPromise) {
+    _qaDataPromise = new Promise(function(resolve, reject){
+      var s = document.createElement('script');
+      s.src = '/sheen-toolbox/regulation-standards/laws-qa-data.js';
+      s.onload = function(){ resolve(window.LAWS_QA || []); };
+      s.onerror = function(){ _qaDataPromise = null; reject(new Error('法规问答数据加载失败')); };
+      document.head.appendChild(s);
+    });
+  }
+  return _qaDataPromise;
+}
+function switchTab(t){
+  document.getElementById('tabList').style.display = t === 'list' ? 'block' : 'none';
+  document.getElementById('tabEval').style.display = t === 'eval' ? 'block' : 'none';
+  document.getElementById('tabQA').style.display = t === 'qa' ? 'block' : 'none';
+  document.getElementById('tabBtnList').classList.toggle('active', t === 'list');
+  document.getElementById('tabBtnEval').classList.toggle('active', t === 'eval');
+  document.getElementById('tabBtnQA').classList.toggle('active', t === 'qa');
+  document.getElementById('tabBtnList').setAttribute('aria-selected', t === 'list' ? 'true' : 'false');
+  document.getElementById('tabBtnEval').setAttribute('aria-selected', t === 'eval' ? 'true' : 'false');
+  document.getElementById('tabBtnQA').setAttribute('aria-selected', t === 'qa' ? 'true' : 'false');
+  if (t === 'qa') ensureQAData().catch(function(){});
+}
+
+// ===== 法规问答(RAG 版:检索法律条文 → GLM 生成带出处回答)=====
+var QA_STOP = {};
+('的是吗呢什么多少如何怎么怎样要求规定距离周期多久一次企业需要应该要和与及或不得应当必须可以下列违反根据按照相关有关哪些').split('').forEach(function(c){ QA_STOP[c]=true; });
+function qaWords(q){
+  q = q.replace(/[^\u4e00-\u9fff]/g, '');
+  var out = [];
+  for(var i=0;i<q.length-1;i++){ var w=q.slice(i,i+2); if(!QA_STOP[w[0]] && !QA_STOP[w[1]] && w!=='企业' && w!=='如何' && w!=='什么') out.push(w); }
+  return out;
+}
+function qaRetrieve(q, top_k){
+  var arts = window.LAWS_QA || [];
+  var words = qaWords(q);
+  if(words.length < 2 || !arts.length) return [];
+  var scored = [];
+  arts.forEach(function(a){
+    var s = 0, hitWords = 0;
+    words.forEach(function(w){
+      var c = a.text.split(w).length - 1;
+      if(c > 0){ s += 1 + 2 * c; hitWords++; }
+    });
+    if(hitWords >= 2 && hitWords / words.length >= 0.4){
+      // 长度惩罚: 条文越长, 词命中越容易, 除以 sqrt(长度) 拉平
+      s = s / Math.sqrt(a.text.length);
+      scored.push({s:s, a:a});
+    }
+  });
+  scored.sort(function(x,y){ return y.s - x.s; });
+  return scored.slice(0, top_k).map(function(x){ return x.a; });
+}
+function qaEsc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function qaAppend(role, html){
+  var b = document.getElementById('qaBody');
+  var d = document.createElement('div');
+  d.className = 'qa-msg qa-' + role;
+  d.innerHTML = '<div class="qa-avatar"><i class="fa-solid fa-' + (role==='user' ? 'user' : 'robot') + '"></i></div><div class="qa-bubble">' + html + '</div>';
+  b.appendChild(d); b.scrollTop = b.scrollHeight;
+  return d;
+}
+function qaAsk(){
+  var q = document.getElementById('qaQ').value.trim();
+  if(!q) return;
+  qaAppend('user', qaEsc(q));
+  document.getElementById('qaQ').value = '';
+  var thinking = qaAppend('ai', '<i class="fa-solid fa-spinner fa-spin"></i> 正在检索法条并生成回答,请稍候…');
+
+  ensureQAData().then(function(){
+    // ① 检索命中法律条文
+    var hits = qaRetrieve(q, 3);
+    var context = '';
+    if(hits.length){
+      context = '以下是从中国法律库中检索到的相关法条原文(严格依据这些法条回答,不得编造其他条款):\n\n' +
+        hits.map(function(a,i){ return '【依据'+(i+1)+'】' + a.law.replace(/\s*\(.*?\)\s*$/, '') + ' ' + a.no + ': ' + a.text; }).join('\n\n');
+    }
+    var prompt = '你是资深 EHS(环境、健康、安全)合规顾问,熟悉中国安全生产、消防、职业健康、危险化学品、环境保护等领域的法律法规。\n'
+      + '用户会提出一个 EHS 法规合规问题,请专业回答。\n'
+      + (context
+        ? '注意:下方提供了检索到的相关法条,请优先依据这些法条回答,并明确引用「依据:法规名 条款号」;回答内容不得超出这些法条范围。\n\n' + context
+        : '注意:本次未检索到直接相关的法律条文,请依据你的专业知识谨慎回答,如实说明"现行法律中未检索到直接对应条款,此回答仅供参考"。\n')
+      + '\n回答要求:\n'
+      + '1. 先给结论,再分点说明。\n'
+      + '2. 引用法条时格式:「依据:《XX法》第X条」,只引用上面提供的法条,绝不编造条款号。\n'
+      + '3. 语言简洁专业,面向企业 EHS 管理人员。\n\n'
+      + '用户问题:' + q;
+    callApi(prompt).then(function(txt){
+      thinking.remove();
+      var clean = txt.replace(/\n{3,}/g, '\n\n').trim();
+      var html = clean.split('\n').map(function(line){ return qaEsc(line); }).join('<br>');
+      html += '<div class="disclaimer">以上内容由 AI 基于法律条文生成,仅供参考;具体合规判定请以官方最新文本为准。</div>';
+      qaAppend('ai', html);
+    }).catch(function(err){
+      thinking.remove();
+      qaAppend('ai', '<i class="fa-solid fa-triangle-exclamation"></i> 回答失败:' + qaEsc(err.message || String(err)) + '<br><span style="font-size:12px;color:var(--text-tertiary,#9AA3AF)">请检查右上角「API 设置」是否正确配置(与合规性评价共用同一配置)。</span>');
+    });
+  }).catch(function(err){
+    thinking.remove();
+    qaAppend('ai', '<i class="fa-solid fa-triangle-exclamation"></i> 法规问答暂时不可用:' + qaEsc(err.message || String(err)) + '，请检查网络后重试。');
+  });
+}
+function qaAskSample(t){ document.getElementById('qaQ').value = t; qaAsk(); }
+
+var LAWS = [];
+function todayStr(){ return new Date(Date.now() + 8 * 3600000).toISOString().slice(0,10); }
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+function esc(s){ return (s==null?'':String(s)).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function loadState(){
+  try{ var d=JSON.parse(localStorage.getItem('compliance-eval-v1')||'{}'); if(d && d.laws) LAWS=d.laws; }catch(e){}
+}
+function saveState(){
+  try{ localStorage.setItem('compliance-eval-v1', JSON.stringify({laws:LAWS})); }catch(e){}
+}
+
+var apiMode='own';
+function loadApi(){
+  try{
+    var d=JSON.parse(localStorage.getItem('compliance-api')||'{}');
+    apiMode=d.mode||'own';
+    document.getElementById('apiKey').value=d.key||'';
+    document.getElementById('proxyUrl').value=d.proxy||'';
+    var r=document.querySelector('[name=apiMode][value="'+apiMode+'"]');
+    if(r) r.checked=true;
+    switchModeUI();
+  }catch(e){}
+}
+function switchMode(m){ apiMode=m; switchModeUI(); }
+function switchModeUI(){
+  document.getElementById('secOwn').style.display = apiMode==='own'?'block':'none';
+  document.getElementById('secProxy').style.display = apiMode==='proxy'?'block':'none';
+}
+function saveApi(){
+  var d={mode:apiMode,key:document.getElementById('apiKey').value,proxy:document.getElementById('proxyUrl').value};
+  localStorage.setItem('compliance-api', JSON.stringify(d));
+  document.getElementById('apiModal').style.display='none';
+}
+function toggleApi(){ loadApi(); document.getElementById('apiModal').style.display='flex'; }
+
+async function callApi(prompt){
+  var d=JSON.parse(localStorage.getItem('compliance-api')||'{}');
+  var key=d.key, proxy=d.proxy, mode=d.mode||'own';
+  if(mode==='own' && !key){ alert('请先设置 API Key（点击「API 设置」）'); toggleApi(); throw new Error('no key'); }
+  /* 共享代理留空即用本站 Function，无需再填地址 */
+  var _rt=window.SHEEN_AI.resolve({mode:mode,key:key,proxyUrl:proxy});
+  var url=_rt.url, headers=_rt.headers;
+  var _m=localStorage.getItem('sheen_5why_apimodel')||'';if(!/^glm-/.test(_m)||_m==='glm-4-flash')_m='glm-4.7-flash';
+  var _b={model:_m,messages:[{role:'user',content:prompt}],temperature:0.3,max_tokens:3000};if(/^glm-(4\.[6-9]|5)/.test(_m))_b.thinking={type:'disabled'};
+  var resp = await fetch(url, {method:'POST', headers:headers, body:JSON.stringify(_b)});
+  if(!resp.ok){ throw new Error('API 返回 '+resp.status); }
+  var data = await resp.json();
+  return data.choices[0].message.content;
+}
+
+// ===== RAG 检索:按法规名从索引取真实条文 =====
+function ragFindLaw(name){
+  var arts = window.LAWS_QA || [];
+  var key = name.replace(/《|》|中华人民共和国/g, '').replace(/\s+/g, '');
+  var match = arts.filter(function(a){
+    var lk = a.law.replace(/中华人民共和国|_20\d+/g, '').replace(/\s+/g, '');
+    return lk.indexOf(key) >= 0 || key.indexOf(lk) >= 0;
+  });
+  return match;
+}
+
+// ===== 预筛选:EHS 高频关键词打分,排除法律责任/罚则条款 =====
+var RAG_KEYWORDS = ['责任制','培训','隐患','应急','特种作业','劳动防护','职业健康','消防','三同时','资质','保险','检查','危险作业','告知','档案','演练','报告','监测','许可证','整改','管理机构','安全管理人员','发包','承包','有限空间','动火','吊装','警示','操作规程','从业人员','公告','公示'];
+var RAG_PENALTY = /责令|罚款|处[一二三四五六七八九十百千\d]+万元|处[一二三四五六七八九十百千\d]+元以上|予以取缔|构成犯罪的/;
+function ragPreFilter(arts, top){
+  var scored = [];
+  arts.forEach(function(a){
+    if(RAG_PENALTY.test(a.text)) return;         // 跳过罚则条款
+    var s = 0;
+    RAG_KEYWORDS.forEach(function(k){ if(a.text.indexOf(k) >= 0) s++; });
+    if(s > 0) scored.push({s:s, a:a});
+  });
+  scored.sort(function(x,y){ return y.s - x.s; });
+  return scored.slice(0, top || 20).map(function(x){ return x.a; });
+}
+
+async function aiExtract(){
+  var raw = document.getElementById('lawInput').value.trim();
+  if(!raw){ alert('请先输入法规名称（每行一部）'); return; }
+  document.getElementById('btnAi').disabled = true;
+  document.getElementById('aiSpin').style.display = 'inline';
+  try{
+    await ensureQAData();
+    var lawNames = raw.split('\n').map(function(s){ return s.trim(); }).filter(Boolean);
+    var found = [], missing = [];
+    lawNames.forEach(function(nm){
+      var hit = ragFindLaw(nm);
+      if(hit.length){ found.push({ name: nm, arts: hit }); }
+      else { missing.push(nm); }
+    });
+
+    // 组装真实条文上下文(预筛:只取 EHS 相关的高频条款,排除罚则,每部最多 20 条)
+    var context = '';
+    found.forEach(function(f){
+      var picked = ragPreFilter(f.arts, 20);
+      context += '\n【' + f.name + '】检索到 ' + f.arts.length + ' 条,预筛出 ' + picked.length + ' 条与企业日常合规最相关的条文:\n';
+      picked.forEach(function(a){ context += '[' + a.no + '] ' + a.text + '\n'; });
+    });
+
+    var prompt = '你是资深 EHS（环境、健康、安全）合规顾问，为企业合规性评价提供专业支持。\n'
+      + '下面是检索到的法规真实条文原文（条款号与内容均真实，不要改动）。\n'
+      + '请从这些条文中，选择与企业日常合规管理最相关、最能落地执行的关键条文，生成合规性评价条目。\n'
+      + '要求：\n'
+      + '1. 只使用下方提供的真实条文，条款号(no)必须与原文一致，禁止编造任何不存在的条款。\n'
+      + '2. 每部法规选择 5-9 条最关键条文（聚焦：安全生产、环境保护、职业健康、劳动用工、消防、特种设备、危险化学品、应急管理）。\n'
+      + '3. 每条给出：law(法规名)、no(条款号，用原文编号)、summary(条文关键摘要，40字内，提炼核心义务)、requirement(企业应满足的合规要求，必须落到具体可执行动作：建立什么制度、配备什么人员/设施、履行什么手续、保留什么记录，60-100字)。\n\n'
+      + '检索到的真实条文：\n' + (context || '(未检索到任何条文)')
+      + '\n\n严格只输出一个 JSON 数组，不要任何解释或 markdown 代码块：\n'
+      + '[{"law":"法规名","no":"第X条","summary":"条文关键摘要","requirement":"企业合规要求"}]\n'
+      + (missing.length ? '\n注意：以下法规未在知识库中检索到，不要输出它们的任何条文：' + missing.join('、') + '\n' : '');
+    var txt = await callApi(prompt);
+    var m = txt.match(/\[[\s\S]*\]/);
+    if(!m){ throw new Error('AI 未返回有效 JSON'); }
+    var arr = JSON.parse(m[0]);
+    if(!Array.isArray(arr) || !arr.length){ throw new Error('AI 返回为空'); }
+    arr.forEach(function(a){
+      LAWS.push({id:uid(), law:a.law||raw.split('\n')[0]||'', no:a.no||'', summary:a.summary||'', requirement:a.requirement||'', status:'', evidence:'', dept:'', evaluator:'', date:todayStr()});
+    });
+    if(missing.length){
+      alert('已在知识库中找到 ' + found.length + ' 部法规并生成评价；以下法规未在知识库中检索到，已跳过：\n' + missing.join('\n'));
+    }
+    render(); saveState();
+  }catch(err){
+    alert('AI 提取失败：' + err.message + '\n可检查 API 设置，或改用「手动添加条文」。');
+  }finally{
+    document.getElementById('btnAi').disabled = false;
+    document.getElementById('aiSpin').style.display = 'none';
+  }
+}
+
+function addManual(){
+  LAWS.push({id:uid(), law:'', no:'', summary:'', requirement:'', status:'', evidence:'', dept:'', evaluator:'', date:todayStr()});
+  render(); saveState();
+}
+function delArticle(id){
+  LAWS = LAWS.filter(function(x){ return x.id!==id; });
+  render(); saveState();
+}
+
+function toggleSampleMenu(e){
+  e.stopPropagation();
+  document.getElementById('sampleMenu').classList.toggle('open');
+}
+document.addEventListener('click', function(e){
+  var m = document.getElementById('sampleMenu');
+  if(m && !e.target.closest('.ce-dropdown')) m.classList.remove('open');
+});
+
+var SAMPLES = {
+  aqf: [
+    {law:'中华人民共和国安全生产法', no:'第4条', summary:'建立健全全员安全生产责任制和规章制度，构建安全风险分级管控和隐患排查治理双重预防机制', requirement:'企业必须建立全员安全生产责任制，明确各岗位责任人员、责任范围和考核标准；建立安全风险分级管控和隐患排查治理双重预防机制', dept:'全公司'},
+    {law:'中华人民共和国安全生产法', no:'第21条', summary:'主要负责人须履行七项法定职责', requirement:'主要负责人需履行七项法定职责：建立并落实责任制、组织制定培训计划、督促检查安全工作、消除事故隐患、制定并实施应急预案等', dept:'全公司'},
+    {law:'中华人民共和国安全生产法', no:'第22条', summary:'全员安全生产责任制应明确各岗位责任人员、责任范围和考核标准，并落实监督考核', requirement:'全员安全生产责任制必须明确各岗位责任人员、责任范围和考核标准，并落实监督考核机制', dept:'全公司'},
+    {law:'中华人民共和国安全生产法', no:'第24条', summary:'按规定设置安全生产管理机构或配备专职/兼职安全管理人员', requirement:'矿山、金属冶炼、建筑施工、运输及危化品单位必须设置安全生产管理机构或配备专职安全管理人员', dept:'安全管理部'},
+    {law:'中华人民共和国安全生产法', no:'第27条', summary:'主要负责人和安管人员具备相应的知识和管理能力', requirement:'主要负责人和安管人员必须具备相应的安全生产知识和管理能力；高危行业单位须考核合格；高危行业须配备注册安全工程师', dept:'人力资源部'},
+    {law:'中华人民共和国安全生产法', no:'第28条', summary:'对从业人员进行三级安全教育培训，建立培训档案', requirement:'对从业人员（含被派遣劳动者、实习学生）进行三级安全教育培训，建立培训档案，如实记录时间、内容、考核结果等；未经培训合格不得上岗', dept:'人力资源部'},
+    {law:'中华人民共和国安全生产法', no:'第30条', summary:'特种作业人员经专门培训取得相应资格后上岗', requirement:'特种作业人员必须经专门培训取得相应资格后上岗，证书必须在有效期内', dept:'安全管理部'},
+    {law:'中华人民共和国安全生产法', no:'第31条', summary:'建设项目安全设施必须与主体工程同时设计、同时施工、同时投入生产和使用', requirement:'建设项目安全设施必须与主体工程同时设计、同时施工、同时投入生产和使用（"三同时"）', dept:'工程部'},
+    {law:'中华人民共和国安全生产法', no:'第35条', summary:'在有较大危险因素的场所和设施、设备上设置明显的安全警示标志', requirement:'在有较大危险因素的场所和设施、设备上必须设置明显的安全警示标志', dept:'生产车间'},
+    {law:'中华人民共和国安全生产法', no:'第36条', summary:'安全设备须符合标准，进行经常性维护保养并定期检测', requirement:'安全设备必须符合标准，进行经常性维护保养并定期检测，做好记录；不得关闭、破坏监控报警等安全设备', dept:'设备部'},
+    {law:'中华人民共和国安全生产法', no:'第41条', summary:'建立安全风险分级管控制度并按分级采取措施', requirement:'建立安全风险分级管控制度并按分级采取措施；建立隐患排查治理制度，如实记录并通报，重大隐患按规定报告', dept:'安全管理部'},
+    {law:'中华人民共和国安全生产法', no:'第42条', summary:'危险品车间/仓库不得与宿舍同楼', requirement:'危险品车间/仓库不得与宿舍同楼；场所和宿舍应设有符合疏散要求、标志明显、保持畅通的出口，禁止锁闭、封堵', dept:'生产车间'},
+    {law:'中华人民共和国安全生产法', no:'第43条', summary:'爆破、吊装、动火、临时用电等危险作业须安排专人进行现场安全管理', requirement:'爆破、吊装、动火、临时用电等危险作业必须安排专人进行现场安全管理，确保措施落实', dept:'生产车间'},
+    {law:'中华人民共和国安全生产法', no:'第44条', summary:'向从业人员如实告知作业场所和岗位的危险因素、防范措施及应急措施', requirement:'向从业人员如实告知作业场所和岗位的危险因素、防范措施及应急措施', dept:'安全管理部'},
+    {law:'中华人民共和国安全生产法', no:'第45条', summary:'为从业人员提供符合标准的劳动防护用品，并监督正确佩戴使用', requirement:'为从业人员提供符合标准（国标/行标）的劳动防护用品，并监督正确佩戴使用', dept:'安全管理部'},
+    {law:'中华人民共和国安全生产法', no:'第46条', summary:'安全管理人员须经常性检查，发现问题立即处理或报告', requirement:'安全管理人员必须经常性检查，发现问题立即处理或报告；检查及处理情况如实记录', dept:'安全管理部'},
+    {law:'中华人民共和国安全生产法', no:'第49条', summary:'发包/出租须具备安全生产条件或资质，签订安全协议', requirement:'发包/出租必须具备安全生产条件或资质，签订安全协议，约定各自职责；发包/出租方对承包承租方统一协调管理，定期检查', dept:'采购部'},
+    {law:'中华人民共和国安全生产法', no:'第51条', summary:'依法参加工伤保险；属于国家规定的高危行业领域须投保安全生产责任保险', requirement:'依法参加工伤保险；属于国家规定的高危行业领域必须投保安全生产责任保险', dept:'人力资源部'},
+    {law:'中华人民共和国安全生产法', no:'第52条', summary:'劳动合同中须载明保障劳动安全、防职业危害以及工伤保险等事项', requirement:'劳动合同中必须载明保障劳动安全、防职业危害以及工伤保险等事项；不得签订协议免除安全事故责任', dept:'人力资源部'},
+    {law:'中华人民共和国安全生产法', no:'第81条', summary:'制定本单位生产安全事故应急救援预案，与政府预案衔接，并定期组织演练', requirement:'制定本单位生产安全事故应急救援预案，与政府预案衔接，并定期组织演练', dept:'安全管理部'},
+    {law:'中华人民共和国安全生产法', no:'第83条', summary:'事故发生后，现场人员立即报告负责人；负责人须立即组织抢救', requirement:'事故发生后，现场人员立即报告负责人；负责人必须立即组织抢救，并如实、及时报告安监部门，不得隐瞒、谎报或迟报', dept:'全公司'}
+  ],
+  xff: [
+    {law:'中华人民共和国消防法', no:'第16条', summary:'落实消防安全责任制，制定消防安全制度、操作规程、灭火和应急疏散预案', requirement:'单位必须落实消防安全责任制，制定本单位的消防安全制度、消防安全操作规程、灭火和应急疏散预案', dept:'全公司'},
+    {law:'中华人民共和国消防法', no:'第16条', summary:'按国标/行标配置消防设施、器材，设置消防安全标志，定期检验维修，确保完好有效', requirement:'按国家标准、行业标准配置消防设施、器材，设置消防安全标志，并定期组织检验、维修，确保完好有效', dept:'安全管理部'},
+    {law:'中华人民共和国消防法', no:'第16条', summary:'建筑消防设施每年至少一次全面检测，检测记录完整准确，存档备查', requirement:'对建筑消防设施每年至少进行一次全面检测，检测记录完整准确，存档备查', dept:'设备部'},
+    {law:'中华人民共和国消防法', no:'第16条', summary:'保障疏散通道、安全出口、消防车通道畅通，保证防火防烟分区、防火间距符合标准', requirement:'保障疏散通道、安全出口、消防车通道畅通，保证防火防烟分区、防火间距符合消防技术标准', dept:'生产车间'},
+    {law:'中华人民共和国消防法', no:'第16条', summary:'组织防火检查，及时消除火灾隐患', requirement:'组织防火检查，及时消除火灾隐患', dept:'安全管理部'},
+    {law:'中华人民共和国消防法', no:'第16条', summary:'组织有针对性的消防演练', requirement:'组织针对性的消防演练', dept:'安全管理部'},
+    {law:'中华人民共和国消防法', no:'第16条', summary:'单位的主要负责人是本单位的消防安全责任人', requirement:'单位的主要负责人是本单位的消防安全责任人，对本单位的消防安全工作全面负责', dept:'全公司'},
+    {law:'中华人民共和国消防法', no:'第17条', summary:'（消防安全重点单位）确定消防安全管理人，建立消防档案，确定重点部位并设置防火标志，实行严格管理', requirement:'消防安全重点单位须确定消防安全管理人，建立消防档案，确定消防安全重点部位并设置防火标志，实行严格管理', dept:'安全管理部'},
+    {law:'中华人民共和国消防法', no:'第17条', summary:'（消防安全重点单位）实行每日防火巡查并建立记录', requirement:'消防安全重点单位须实行每日防火巡查，并建立巡查记录', dept:'安全管理部'},
+    {law:'中华人民共和国消防法', no:'第17条', summary:'（消防安全重点单位）对职工进行岗前消防安全培训，定期组织消防安全培训和消防演练', requirement:'消防安全重点单位须对职工进行岗前消防安全培训，定期组织消防安全培训和消防演练', dept:'人力资源部'},
+    {law:'中华人民共和国消防法', no:'第18条', summary:'同一建筑多单位时明确各方消防安全责任，确定责任人对共用设施、通道统一管理（适用时）', requirement:'同一建筑物由两个以上单位管理或使用的，应当明确各方的消防安全责任，并确定责任人对共用的疏散通道、安全出口、建筑消防设施和消防车通道进行统一管理', dept:'全公司'},
+    {law:'中华人民共和国消防法', no:'第19条', summary:'生产、储存、经营易燃易爆危险品的场所不得与居住场所设在同一建筑内，并保持安全距离', requirement:'生产、储存、经营易燃易爆危险品的场所不得与居住场所设置在同一建筑物内，并应与居住场所保持安全距离', dept:'生产车间'},
+    {law:'中华人民共和国消防法', no:'第21条', summary:'禁止在具有火灾、爆炸危险的场所吸烟、使用明火；特殊明火作业需办理审批并采取安全措施', requirement:'禁止在具有火灾、爆炸危险的场所吸烟、使用明火。因施工等特殊情况需要进行电焊、气焊等明火作业的，应办理审批手续并采取相应的消防安全措施', dept:'生产车间'},
+    {law:'中华人民共和国消防法', no:'第21条', summary:'电焊、气焊等具有火灾危险作业的人员和自动消防系统操作人员，必须持证上岗', requirement:'电焊、气焊等具有火灾危险的作业人员以及自动消防系统的操作人员，必须持证上岗，并遵守消防安全操作规程', dept:'人力资源部'},
+    {law:'中华人民共和国消防法', no:'第24条', summary:'消防产品须符合国标/行标，禁止使用不合格或国家明令淘汰的消防产品', requirement:'消防产品必须符合国家标准、行业标准。禁止使用不合格的消防产品以及国家明令淘汰的消防产品', dept:'采购部'},
+    {law:'中华人民共和国消防法', no:'第26条', summary:'人员密集场所室内装修、装饰须按消防技术标准使用不燃、难燃材料', requirement:'人员密集场所室内装修、装饰，应当按照消防技术标准的要求，使用不燃、难燃材料', dept:'工程部'},
+    {law:'中华人民共和国消防法', no:'第27条', summary:'电器产品、燃气用具的安装、使用及其线路管路设计、敷设、维护保养、检测须符合消防技术标准和管理规定', requirement:'电器产品、燃气用具的安装、使用及其线路、管路的设计、敷设、维护保养、检测必须符合消防技术标准和管理规定', dept:'设备部'},
+    {law:'中华人民共和国消防法', no:'第28条', summary:'不得损坏、挪用、擅自拆除、停用消防设施器材；不得埋压、圈占、遮挡消火栓或占用防火间距；不得占用、堵塞、封闭疏散通道、安全出口、消防车通道', requirement:'任何单位、个人不得损坏、挪用或者擅自拆除、停用消防设施、器材，不得埋压、圈占、遮挡消火栓或者占用防火间距，不得占用、堵塞、封闭疏散通道、安全出口、消防车通道', dept:'全公司'},
+    {law:'中华人民共和国消防法', no:'第44条', summary:'发生火灾须立即组织扑救；人员密集场所现场工作人员须立即组织、引导人员疏散', requirement:'任何人发现火灾都应当立即报警。人员密集场所发生火灾，该场所的现场工作人员应当立即组织、引导在场人员疏散', dept:'全公司'},
+    {law:'中华人民共和国消防法', no:'第51条', summary:'火灾扑灭后，须按消防救援机构要求保护现场，接受事故调查，如实提供与火灾有关的情况', requirement:'火灾扑灭后，起火单位应当按照消防救援机构的要求保护现场，接受事故调查，如实提供与火灾有关的情况', dept:'全公司'}
+  ],
+  zybf: [
+    {law:'中华人民共和国职业病防治法', no:'第5条', summary:'建立健全职业病防治责任制，对本单位产生的职业病危害承担责任', requirement:'用人单位必须建立健全职业病防治责任制，对本单位产生的职业病危害承担责任', dept:'全公司'},
+    {law:'中华人民共和国职业病防治法', no:'第6条', summary:'主要负责人对本单位职业病防治工作全面负责', requirement:'用人单位的主要负责人对本单位的职业病防治工作全面负责', dept:'全公司'},
+    {law:'中华人民共和国职业病防治法', no:'第7条', summary:'必须依法参加工伤保险', requirement:'用人单位必须依法参加工伤保险', dept:'人力资源部'},
+    {law:'中华人民共和国职业病防治法', no:'第16条', summary:'工作场所存在职业病目录所列危害因素的，及时、如实向安监部门申报危害项目', requirement:'工作场所存在职业病目录所列职业病的危害因素的，应当及时、如实向所在地卫生行政部门申报危害项目，接受监督', dept:'安全管理部'},
+    {law:'中华人民共和国职业病防治法', no:'第17条', summary:'新建/改建/扩建项目可能产生职业病危害的，可行性论证阶段进行职业病危害预评价', requirement:'新建、扩建、改建建设项目和技术改造、技术引进项目可能产生职业病危害的，建设单位在可行性论证阶段应当进行职业病危害预评价', dept:'工程部'},
+    {law:'中华人民共和国职业病防治法', no:'第18条', summary:'职业病防护设施须与主体工程同时设计、同时施工、同时投入生产和使用（"三同时"）', requirement:'建设项目的职业病防护设施所需费用应当纳入建设项目工程预算，并与主体工程同时设计、同时施工、同时投入生产和使用', dept:'工程部'},
+    {law:'中华人民共和国职业病防治法', no:'第18条', summary:'竣工验收前进行职业病危害控制效果评价；防护设施验收合格后方可投入使用', requirement:'建设项目竣工验收前，建设单位应当进行职业病危害控制效果评价；职业病防护设施验收合格后，方可投入正式生产和使用', dept:'工程部'},
+    {law:'中华人民共和国职业病防治法', no:'第20条', summary:'设置或指定职业卫生管理机构/组织，配备专职或兼职职业卫生管理人员', requirement:'用人单位应当设置或者指定职业卫生管理机构或者组织，配备专职或者兼职的职业卫生管理人员，负责本单位的职业病防治工作', dept:'安全管理部'},
+    {law:'中华人民共和国职业病防治法', no:'第20条', summary:'建立职业卫生管理制度和操作规程、职业卫生档案和劳动者健康监护档案、职业病危害事故应急救援预案', requirement:'用人单位应当建立职业卫生管理制度和操作规程、职业卫生档案和劳动者健康监护档案、职业病危害事故应急救援预案等制度', dept:'安全管理部'},
+    {law:'中华人民共和国职业病防治法', no:'第22条', summary:'采用有效的职业病防护设施，为劳动者提供符合要求的个人职业病防护用品', requirement:'用人单位必须采用有效的职业病防护设施，并为劳动者提供个人使用的、符合防治职业病要求的职业病防护用品', dept:'安全管理部'},
+    {law:'中华人民共和国职业病防治法', no:'第24条', summary:'醒目位置设置公告栏，公布规章制度、操作规程、应急救援措施和危害因素检测结果', requirement:'产生职业病危害的用人单位应当在醒目位置设置公告栏，公布有关职业病防治的规章制度、操作规程、职业病危害事故应急救援措施和工作场所职业病危害因素检测结果', dept:'生产车间'},
+    {law:'中华人民共和国职业病防治法', no:'第24条', summary:'产生严重职业病危害的作业岗位，设置警示标识和中文警示说明', requirement:'对产生严重职业病危害的作业岗位，应当在其醒目位置设置警示标识和中文警示说明，载明产生职业病危害的种类、后果、预防以及应急救治措施等内容', dept:'生产车间'},
+    {law:'中华人民共和国职业病防治法', no:'第25条', summary:'可能发生急性职业损伤的有毒有害场所，设置报警装置、现场急救用品、冲洗设备、应急撤离通道和泄险区', requirement:'对可能发生急性职业损伤的有毒、有害工作场所，用人单位应当设置报警装置，配置现场急救用品、冲洗设备、应急撤离通道和必要的泄险区', dept:'生产车间'},
+    {law:'中华人民共和国职业病防治法', no:'第25条', summary:'对职业病防护设备、应急救援设施和防护用品进行经常性维护、检修，定期检测其性能和效果', requirement:'对职业病防护设备、应急救援设施和个人使用的职业病防护用品，用人单位应当进行经常性的维护、检修，定期检测其性能和效果，确保其处于正常状态', dept:'设备部'},
+    {law:'中华人民共和国职业病防治法', no:'第26条', summary:'实施由专人负责的职业病危害因素日常监测，并确保监测系统正常运行', requirement:'用人单位应当实施由专人负责的职业病危害因素日常监测，并确保监测系统处于正常运行状态', dept:'安全管理部'},
+    {law:'中华人民共和国职业病防治法', no:'第26条', summary:'定期对工作场所进行职业病危害因素检测、评价；结果存入档案并公布', requirement:'用人单位应当按照国务院卫生行政部门的规定，定期对工作场所进行职业病危害因素检测、评价；检测、评价结果存入用人单位职业卫生档案，定期向所在地卫生行政部门报告并向劳动者公布', dept:'安全管理部'},
+    {law:'中华人民共和国职业病防治法', no:'第33条', summary:'订立劳动合同时，如实告知可能产生的职业病危害及其后果、防护措施和待遇，并在合同中写明', requirement:'用人单位与劳动者订立劳动合同（含聘用合同）时，应当将工作过程中可能产生的职业病危害及其后果、职业病防护措施和待遇等如实告知劳动者，并在劳动合同中写明，不得隐瞒或者欺骗', dept:'人力资源部'},
+    {law:'中华人民共和国职业病防治法', no:'第34条', summary:'主要负责人和职业卫生管理人员接受职业卫生培训；对劳动者进行上岗前和定期职业卫生培训', requirement:'用人单位的主要负责人和职业卫生管理人员应当接受职业卫生培训；应当对劳动者进行上岗前的职业卫生培训和在岗期间的定期职业卫生培训，普及职业卫生知识', dept:'人力资源部'},
+    {law:'中华人民共和国职业病防治法', no:'第35条', summary:'组织从事接触职业病危害作业的劳动者进行上岗前、在岗期间、离岗时职业健康检查，结果书面告知，费用由单位承担', requirement:'对从事接触职业病危害的作业的劳动者，用人单位应当按照规定组织上岗前、在岗期间和离岗时的职业健康检查，并将检查结果书面告知劳动者；职业健康检查费用由用人单位承担', dept:'人力资源部'},
+    {law:'中华人民共和国职业病防治法', no:'第35条', summary:'不得安排未经上岗前体检的人员从事接触危害作业；有职业禁忌者调离；未离岗体检不得解除劳动合同', requirement:'用人单位不得安排未经上岗前职业健康检查的劳动者从事接触职业病危害的作业；对职业健康检查发现与所从事的职业相关的健康损害的劳动者，应当调离原工作岗位并妥善安置；对未进行离岗前职业健康检查的劳动者不得解除或者终止与其订立的劳动合同', dept:'人力资源部'},
+    {law:'中华人民共和国职业病防治法', no:'第36条', summary:'为劳动者建立职业健康监护档案并妥善保存；劳动者离岗时可无偿索取复印件', requirement:'用人单位应当为劳动者建立职业健康监护档案，并按照规定的期限妥善保存；劳动者离开用人单位时，有权索取本人职业健康监护档案复印件，用人单位应当如实、无偿提供', dept:'人力资源部'},
+    {law:'中华人民共和国职业病防治法', no:'第37条', summary:'发生/可能发生急性职业病危害事故时，立即采取应急救援和控制措施，及时报告；组织救治、健康检查', requirement:'发生或者可能发生急性职业病危害事故时，用人单位应当立即采取应急救援和控制措施，并及时报告所在地卫生行政部门和有关部门；对遭受或者可能遭受急性职业病危害的劳动者，应当及时组织救治、进行健康检查和医学观察', dept:'安全管理部'},
+    {law:'中华人民共和国职业病防治法', no:'第38条', summary:'不得安排未成年工、孕期哺乳期女职工从事接触职业病危害的作业或禁忌作业', requirement:'用人单位不得安排未成年工从事接触职业病危害的作业；不得安排孕期、哺乳期的女职工从事对本人和胎儿、婴儿有危害的作业', dept:'人力资源部'},
+    {law:'中华人民共和国职业病防治法', no:'第39条', summary:'保障劳动者职业卫生保护权利，不得因此降薪或解除合同', requirement:'劳动者享有职业卫生保护权利（知情权、培训权、拒绝危险作业权等），用人单位应当保障劳动者行使职业卫生保护权利，不得因劳动者依法行使正当权利而降低其工资、福利等待遇或者解除、终止与其订立的劳动合同', dept:'全公司'},
+    {law:'中华人民共和国职业病防治法', no:'第47条', summary:'如实提供职业病诊断、鉴定所需的职业史、危害接触史、工作场所检测结果等资料', requirement:'用人单位应当如实提供职业病诊断、鉴定所需的劳动者职业史和职业病危害接触史、工作场所职业病危害因素检测结果等资料', dept:'人力资源部'},
+    {law:'中华人民共和国职业病防治法', no:'第50条', summary:'发现职业病病人或疑似病人时，及时向卫生和安监部门报告', requirement:'用人单位发现职业病病人或者疑似职业病病人时，应当及时向所在地卫生行政部门报告', dept:'安全管理部'},
+    {law:'中华人民共和国职业病防治法', no:'第55条', summary:'及时安排疑似职业病病人进行诊断；诊断或医学观察期间不得解除劳动合同，费用由单位承担', requirement:'用人单位应当及时安排对疑似职业病病人进行诊断；疑似职业病病人在诊断、医学观察期间的费用，由用人单位承担；在此期间，不得解除或者终止与其订立的劳动合同', dept:'人力资源部'},
+    {law:'中华人民共和国职业病防治法', no:'第56条', summary:'保障职业病病人依法享受国家规定的职业病待遇，安排治疗、康复和定期检查，调离原岗位并妥善安置', requirement:'用人单位应当保障职业病病人依法享受国家规定的职业病待遇，按照国家有关规定安排职业病病人进行治疗、康复和定期检查；对不适宜继续从事原工作的职业病病人，应当调离原岗位，并妥善安置', dept:'人力资源部'},
+    {law:'中华人民共和国职业病防治法', no:'第60条', summary:'发生分立、合并、解散、破产等情形时，对从事接触职业病危害作业的劳动者进行健康检查并妥善安置病人', requirement:'用人单位发生分立、合并、解散、破产等情形的，应当对从事接触职业病危害的作业的劳动者进行健康检查，并按照国家有关规定妥善安置职业病病人', dept:'人力资源部'}
+  ]
+};
+
+function importSample(key){
+  var list = SAMPLES[key]; if(!list) return;
+  var names = {aqf:'《中华人民共和国安全生产法》', xff:'《中华人民共和国消防法》', zybf:'《中华人民共和国职业病防治法》'};
+  if(!confirm('确定要导入'+names[key]+'合规性评价示例（'+list.length+' 条）吗？\n\n此操作会清空当前已有的数据。')){ return; }
+  document.getElementById('sampleMenu').classList.remove('open');
+  LAWS = list.map(function(s){
+    return {id:uid(), law:s.law, no:s.no, summary:s.summary, requirement:s.requirement, status:'', evidence:'', dept:s.dept||'', evaluator:'', date:todayStr()};
+  });
+  render(); saveState();
+}
+
+function render(){
+  var box = document.getElementById('list');
+  if(!LAWS.length){
+    box.innerHTML = '<div class="ce-empty">还没有条文。输入法规名称后点「AI 筛选关键条文」，或点「手动添加条文」。</div>';
+    updateStats(); return;
+  }
+  var html = '<div class="ce-table-wrap"><table class="ce-table"><thead><tr>'
+    + '<th style="min-width:100px">法规</th>'
+    + '<th style="width:88px">条款号</th>'
+    + '<th style="min-width:170px">条文摘要</th>'
+    + '<th style="min-width:190px">合规要求</th>'
+    + '<th style="min-width:190px">合规现状 / 证据</th>'
+    + '<th style="width:108px">评价结论</th>'
+    + '<th style="width:100px">责任部门</th>'
+    + '<th style="width:80px">评价人</th>'
+    + '<th style="width:116px">评价日期</th>'
+    + '<th style="width:36px" class="ce-act">操作</th>'
+    + '</tr></thead><tbody>';
+  LAWS.forEach(function(a){
+    var cls = a.status==='符合' ? 'ce-ok' : a.status==='基本符合' ? 'ce-warn' : a.status==='不符合' ? 'ce-bad' : '';
+    html += '<tr class="'+cls+'" data-id="'+a.id+'">'
+      + '<td><input class="ce-cell" data-id="'+a.id+'" data-f="law" value="'+esc(a.law)+'" placeholder="法规名"></td>'
+      + '<td><input class="ce-cell" data-id="'+a.id+'" data-f="no" value="'+esc(a.no)+'" placeholder="条款号"></td>'
+      + '<td><textarea class="ce-cell" data-id="'+a.id+'" data-f="summary" placeholder="条文摘要">'+esc(a.summary)+'</textarea></td>'
+      + '<td><textarea class="ce-cell" data-id="'+a.id+'" data-f="requirement" placeholder="合规要求">'+esc(a.requirement)+'</textarea></td>'
+      + '<td><textarea class="ce-cell" data-id="'+a.id+'" data-f="evidence" placeholder="证据 / 文件 / 记录">'+esc(a.evidence)+'</textarea></td>'
+      + '<td><select class="ce-cell" data-id="'+a.id+'" data-f="status">'
+        + '<option value="">— 选择 —</option>'
+        + '<option value="符合"'+(a.status==='符合'?' selected':'')+'>符合</option>'
+        + '<option value="基本符合"'+(a.status==='基本符合'?' selected':'')+'>基本符合</option>'
+        + '<option value="不符合"'+(a.status==='不符合'?' selected':'')+'>不符合</option>'
+      + '</select></td>'
+      + '<td><input class="ce-cell" data-id="'+a.id+'" data-f="dept" value="'+esc(a.dept)+'" placeholder=""></td>'
+      + '<td><input class="ce-cell" data-id="'+a.id+'" data-f="evaluator" value="'+esc(a.evaluator)+'" placeholder=""></td>'
+      + '<td><input type="date" class="ce-cell" data-id="'+a.id+'" data-f="date" value="'+esc(a.date||todayStr())+'"></td>'
+      + '<td class="ce-act"><button class="ce-del" title="删除该条" onclick="delArticle(\''+a.id+'\')"><i class="fa-solid fa-xmark"></i></button></td>'
+      + '</tr>';
+  });
+  html += '</tbody></table></div>';
+  box.innerHTML = html;
+  updateStats();
+}
+
+document.addEventListener('change', function(e){
+  var el = e.target.closest('[data-f]'); if(!el) return;
+  var item = LAWS.find(function(x){ return x.id===el.dataset.id; }); if(!item) return;
+  item[el.dataset.f] = el.value;
+  if(el.dataset.f==='status'){
+    var row = el.closest('tr');
+    if(row){ row.classList.remove('ce-ok','ce-warn','ce-bad');
+      if(el.value==='符合') row.classList.add('ce-ok');
+      else if(el.value==='基本符合') row.classList.add('ce-warn');
+      else if(el.value==='不符合') row.classList.add('ce-bad');
+    }
+  }
+  saveState(); updateStats();
+});
+document.addEventListener('input', function(e){
+  var el = e.target.closest('[data-f]'); if(!el) return;
+  var item = LAWS.find(function(x){ return x.id===el.dataset.id; }); if(!item) return;
+  item[el.dataset.f] = el.value; saveState();
+});
+
+function updateStats(){
+  var total = LAWS.length;
+  var done = LAWS.filter(function(x){ return x.status; }).length;
+  var cOk = LAWS.filter(function(x){ return x.status==='符合'; }).length;
+  var cWarn = LAWS.filter(function(x){ return x.status==='基本符合'; }).length;
+  var cBad = LAWS.filter(function(x){ return x.status==='不符合'; }).length;
+  var bar = document.getElementById('progBar');
+  if(bar) bar.style.width = (total ? Math.round(done/total*100) : 0) + '%';
+  var s = document.getElementById('stats');
+  if(s) s.innerHTML = total
+    ? ('已评价 <b>'+done+'</b> / '+total+' · 符合 <b style="color:var(--ok-deep)">'+cOk+'</b> · 基本符合 <b style="color:var(--brand-red)">'+cWarn+'</b> · 不符合 <b style="color: var(--brand-red)">'+cBad+'</b>')
+    : '还没有条文。';
+}
+
+function exportJSON(){
+  if(!LAWS.length){ alert('暂无数据可导出'); return; }
+  var blob = new Blob([JSON.stringify(LAWS,null,2)], {type:'application/json'});
+  var a = document.createElement('a'); a.href=URL.createObjectURL(blob);
+  a.download = '合规性评价_'+todayStr()+'.json'; a.click();
+}
+function exportCSV(){
+  if(!LAWS.length){ alert('暂无数据可导出'); return; }
+  var head = ['法规','条款号','条文摘要','合规要求','合规现状/证据','评价结论','责任部门','评价人','评价日期'];
+  var rows = LAWS.map(function(a){ return [a.law,a.no,a.summary,a.requirement,a.evidence,a.status,a.dept,a.evaluator,a.date]; });
+  var csv = '\ufeff' + head.join(',') + '\n' + rows.map(function(r){
+    return r.map(function(c){ return '"' + String(c==null?'':c).replace(/"/g,'""') + '"'; }).join(',');
+  }).join('\n');
+  var blob = new Blob([csv], {type:'text/csv;charset=utf-8'});
+  var a = document.createElement('a'); a.href=URL.createObjectURL(blob);
+  a.download = '合规性评价_'+todayStr()+'.csv'; a.click();
+}
+function exportExcel(){
+  if(!LAWS.length){ alert('暂无数据可导出'); return; }
+  var head = ['法规','条款号','条文摘要','合规要求','合规现状/证据','评价结论','责任部门','评价人','评价日期'];
+  var rows = LAWS.map(function(a){ return [a.law,a.no,a.summary,a.requirement,a.evidence,a.status,a.dept,a.evaluator,a.date]; });
+  function escV(v){
+    if(v==null) return '';
+    return String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+  var html = ''
+    + '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">'
+    + '<head><meta charset="utf-8"></head><body>'
+    + '<table border="1" cellspacing="0" cellpadding="4">'
+    + '<tr>' + head.map(function(h){ return '<th style="font-weight:700;background:#FDEEF1">'+escV(h)+'</th>'; }).join('') + '</tr>'
+    + rows.map(function(r){
+      return '<tr>' + r.map(function(c){ return '<td>'+escV(c==null?'':c)+'</td>'; }).join('') + '</tr>';
+    }).join('')
+    + '</table><script src="/sheen-toolbox/assets/share.js"><\/script>' +
+    '<!-- SHEEN Toolbox 统一打印预览 -->' +
+    '<script src="/sheen-toolbox/assets/print-preview.js"><\/script>' +
+    '<script>initPrintPreview();<\/script>' +
+'</body></html>';
+  var blob = new Blob(['\ufeff' + html], {type:'application/vnd.ms-excel;charset=utf-8'});
+  var a = document.createElement('a'); a.href=URL.createObjectURL(blob);
+  a.download = '合规性评价_' + todayStr() + '.xls';
+  a.click();
+}
+function clearAll(){
+  if(!LAWS.length) return;
+  if(!confirm('清空全部条文与评价？此操作不可撤销。')) return;
+  LAWS = []; render(); saveState();
+}
+function doPrint(){ window.print(); }
+
+loadState();
+render();
+</script>
+</body>
+</html>
