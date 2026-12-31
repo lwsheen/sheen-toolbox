@@ -888,11 +888,16 @@
             .tool-card .move-btns button { width: 28px; height: 24px; font-size: 12px; }
             .edit-toggle { padding: 3px 10px; }
         }
+        /* 门户返回条：根域名做门户首页，本页降为工具箱分页，仅加一行返回链接 */
+        .portal-back{background:var(--bg-card);border-bottom:1px solid var(--border);padding:7px 20px;font-size:12.5px;color:var(--text-tertiary,#6B7280)}
+        .portal-back a{color:var(--brand-red-deep,#C81E3A);font-weight:600}
+        .portal-back a:hover{text-decoration:underline}
     </style>
 
 </head>
 <a href="#main-content" class="sr-only" data-i18n="skipToContent">跳转到主要内容</a>
 <body id="main-content">
+    <div class="portal-back"><a href="/"><i class="fa-solid fa-arrow-left"></i> 返回首页</a> / SHEEN 工具箱</div>
 
     <header class="sheen-header">
         <div class="sheen-header-brand">
