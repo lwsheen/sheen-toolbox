@@ -91,6 +91,9 @@
   .rs-sub{font-size:11.5px;color:var(--text-tertiary,#9AA3AF);margin-top:3px}
   .rs-ext{font-size:11.5px;color:var(--brand-red);text-decoration:none;margin-left:8px;white-space:nowrap}
   .rs-ext:hover{text-decoration:underline}
+  .rs-ext.is-view{font-weight:500}
+  .rs-name-link{color:inherit;text-decoration:none}
+  .rs-name-link:hover{color:var(--brand-red);text-decoration:underline}
   .rs-table td.rs-name-cell{min-width:260px}
   .ce-input{width:100%;min-height:84px;resize:vertical;font-size:14px;line-height:1.6;padding:10px 12px;border:1.5px solid var(--border);border-radius:var(--radius-md);font-family:inherit;color:var(--text-primary);background:var(--bg-card)}
   .ce-input:focus{outline:none;border-color:var(--brand-red)}
@@ -542,8 +545,14 @@ document.getElementById('printTime').textContent = new Date(Date.now() + 8 * 360
         var tools = (TOOL_MAP[r['名称']] || []).map(function(t){
           return '<a class="rs-tool" href="/sheen-toolbox/' + encodeURI(t) + '/">' + esc(t) + '</a>';
         }).join('');
-        var link = r['官方链接'] ? '<a class="rs-ext" href="' + esc(r['官方链接']) + '" target="_blank" rel="noopener">官方来源 ↗</a>' : '';
-        table += '<tr><td class="rs-name-cell">' + esc(r['名称']) + badges + subHtml + '</td>'
+        var u = r['官方链接'] || '';
+        var deep = (function(){ try{ var x = new URL(u); return x.pathname !== '/' && x.pathname !== ''; }catch(e){ return false; } })();
+        var link = u ? '<a class="rs-ext' + (deep ? ' is-view' : '') + '" href="' + esc(u) + '" target="_blank" rel="noopener"'
+          + (deep ? '' : ' title="该条目未提供官方详情页，将在官网检索"')
+          + '>' + (deep ? '在线查看 ↗' : '官方检索 ↗') + '</a>' : '';
+        var nameHtml = esc(r['名称']);
+        if(deep) nameHtml = '<a class="rs-name-link" href="' + esc(u) + '" target="_blank" rel="noopener" title="打开官方在线阅读页">' + nameHtml + '</a>';
+        table += '<tr><td class="rs-name-cell">' + nameHtml + badges + subHtml + '</td>'
               + '<td class="rs-stdno">' + (r['标准号或文号'] ? esc(r['标准号或文号']) : '—') + '</td>'
               + '<td>' + (attr ? esc(attr) : '—') + '</td>'
               + '<td><div class="rs-tools">' + tools + link + '</div></td></tr>';
