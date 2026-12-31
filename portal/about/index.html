@@ -54,7 +54,7 @@
 
 <script>
 (function(){
-  fetch('/data/meta.json',{cache:'no-cache'})
+  fetch('../data/meta.json',{cache:'no-cache'})
     .then(function(r){return r.ok?r.json():null;})
     .then(function(m){ if(m&&m.updatedAt){ var e=document.getElementById('aboutSync'); if(e)e.textContent=m.updatedAt; } })
     .catch(function(){});
