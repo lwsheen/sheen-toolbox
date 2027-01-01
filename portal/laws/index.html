@@ -247,7 +247,7 @@ var _hmt = _hmt || [];
 
 <main class="app-container container-query">
   <h1 class="page-title">法律法规与标准 <i class="fa-solid fa-scale-balanced"></i></h1>
-  <p class="page-subtitle">法律法规、国家标准、行业规范与辅助资料的现行清单：按大类 / 层级 / 属性 / 状态级联筛选，标注对应免费工具，并附合规性评价与法规问答。</p>
+  <p class="page-subtitle">法律法规、国家标准与行业规范的现行清单：按大类 / 层级 / 属性 / 状态级联筛选，标注对应免费工具，并附合规性评价与法规问答。</p>
 
   <div class="rs-tabs" role="tablist" aria-label="法律法规页面分区">
     <button class="rs-tab active" id="tabBtnList" role="tab" aria-selected="true" onclick="switchTab('list')"><i class="fa-solid fa-list"></i>法规标准清单</button>
@@ -280,7 +280,7 @@ var _hmt = _hmt || [];
     <div id="rsPager" class="rs-pager-slot"></div>
 
     <div class="rs-note">
-      <i class="fa-solid fa-circle-info"></i> 数据由 EHS 法规清单 CSV 驱动（当前共 <span id="rsTotal"></span> 条 · 同步日期 <span id="rsSync">—</span>）；点名称或「在线查看 ↗」直达官方全文/题录页，「官方检索 ↗」需到官网检索。法律法规以官方现行版本为准，标准原文版权归发布单位，本站仅作检索索引。事故调查报告为调查案例，非合规依据；部分条目未收录标准号或日期，请以官方发布为准。
+      <i class="fa-solid fa-circle-info"></i> 数据由 EHS 法规清单 CSV 驱动（当前共 <span id="rsTotal"></span> 条 · 同步日期 <span id="rsSync">—</span>）；点名称或「在线查看 ↗」直达官方全文/题录页，「官方检索 ↗」需到官网检索。法律法规以官方现行版本为准，标准原文版权归发布单位，本站仅作检索索引；部分条目未收录标准号或日期，请以官方发布为准。
     </div>
   </div>
 
@@ -393,7 +393,7 @@ var _hmt = _hmt || [];
 <script>
 (function(){
   var HEADER = ["资料大类","原分类编号","原分类名称","标准号或文号","名称","标准属性","发布机构","发布日期","实施日期","状态","替代关系","官方链接","报告类型","事故等级或来源","资料属性","ima路径"];
-  var BIGS = ["法律法规","标准","事故调查报告","辅助资料"];
+  var BIGS = ["法律法规","标准"];
   var BIG_ORDER = {"法律法规":0,"标准":1,"事故调查报告":2,"辅助资料":3};
   var STATUSES = ["现行","即将实施","废止"];
   var STATUS_CLS = {"现行":"rs-status-on","即将实施":"rs-status-soon","废止":"rs-status-off"};
@@ -476,6 +476,17 @@ var _hmt = _hmt || [];
     if(r['资料大类'] === '事故调查报告') return '事故调查报告 · ' + srcLabel(r);
     return (r['原分类编号'] ? r['原分类编号'] + ' ' : '') + (r['原分类名称'] || r['资料大类']);
   }
+  // CSV 状态列由知识库同步时统一写「现行」，实际生效状态按实施日期推导（与首页 summary.json 同口径）
+  function effStatus(r){
+    var s = r['状态'] || '';
+    if(s === '废止') return '废止';
+    var d = (r['实施日期'] || '').trim();
+    if(/^\d{4}-\d{2}-\d{2}$/.test(d)){
+      var cn = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
+      if(d > cn) return '即将实施';
+    }
+    return s || '现行';
+  }
   function statusTag(s){
     if(!s || !STATUS_CLS[s]) return '';
     return '<span class="rs-status ' + STATUS_CLS[s] + '">' + esc(s) + '</span>';
@@ -507,7 +518,7 @@ var _hmt = _hmt || [];
         if(st.big === '标准' && r['标准属性'] !== st.attr) return false;
         else if(st.big === '事故调查报告' && r['报告类型'] !== st.attr) return false;
       }
-      if(st.status && r['状态'] !== st.status) return false;
+      if(st.status && effStatus(r) !== st.status) return false;
       if(q){
         var hay = norm([r['名称'], r['标准号或文号'], r['发布机构'], r['原分类名称'], attrOf(r)].join(' ')).toLowerCase();
         if(hay.indexOf(q) < 0) return false;
@@ -526,9 +537,7 @@ var _hmt = _hmt || [];
     var c = countBy(DATA, function(r){ return r['资料大类']; });
     document.getElementById('rsSummary').innerHTML =
       '<span class="rs-stat">法律法规 <b>' + (c['法律法规'] || 0) + '</b></span>' +
-      '<span class="rs-stat">标准 <b>' + (c['标准'] || 0) + '</b></span>' +
-      '<span class="rs-stat">事故调查报告 <b>' + (c['事故调查报告'] || 0) + '</b></span>' +
-      '<span class="rs-stat">辅助资料 <b>' + (c['辅助资料'] || 0) + '</b></span>';
+      '<span class="rs-stat">标准 <b>' + (c['标准'] || 0) + '</b></span>';
   }
 
   /* ---------- 筛选器 ---------- */
@@ -635,7 +644,7 @@ var _hmt = _hmt || [];
     }
 
     var baseForStatus = baseFilter({big:state.big, sub:state.sub, attr:state.attr, q:state.q});
-    var ms = countBy(baseForStatus, function(r){ return r['状态']; });
+    var ms = countBy(baseForStatus, effStatus);
     var statusItems = [{val:'', label:'全部', n: baseForStatus.length}].concat(STATUSES.map(function(s){
       return {val:s, label:s, n: ms[s] || 0, hideZero:true};
     }));
@@ -647,7 +656,7 @@ var _hmt = _hmt || [];
     var h = '<table class="rs-table"><thead><tr><th style="width:44%">法规/标准</th><th style="width:18%">标准号/文号</th><th style="width:16%">属性/类型</th><th>对应工具 · 来源</th></tr></thead><tbody>';
     rows.forEach(function(r){
       var isCase = r['资料大类'] === '事故调查报告';
-      var badges = statusTag(r['状态']);
+      var badges = statusTag(effStatus(r));
       if(isCase) badges += '<span class="rs-badge rs-badge-case">非法规 · 调查案例</span>';
       if(isCase && (r['ima路径'] || '').indexOf('CSB') >= 0) badges += '<span class="rs-badge rs-badge-csb">含安全建议，非合规依据</span>';
       var sub = [r['发布机构'], r['发布日期'], r['实施日期'] ? '实施 ' + r['实施日期'] : '', r['事故等级或来源']].filter(Boolean).join(' · ');
@@ -819,7 +828,10 @@ var _hmt = _hmt || [];
 
   /* ---------- 启动 ---------- */
   function init(rows){
-    DATA = rows || [];
+    // 本页仅呈现法规与标准；事故调查报告见 /accidents/，辅助资料不在此展示
+    DATA = (rows || []).filter(function(r){
+      return r['资料大类'] === '法律法规' || r['资料大类'] === '标准';
+    });
     var t = document.getElementById('rsTotal');
     if(t) t.textContent = DATA.length;
     readUrl(); syncControls();
