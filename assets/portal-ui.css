@@ -1,0 +1,164 @@
+/* SHEEN 环境健康安全 · 全站统一视觉层
+ * 基准：SHEEN Toolbox 工具箱页（/sheen-toolbox/）
+ * 黑色品牌顶栏 + 2px 海棠红底边 + 浅灰底 + 10px 白卡片 + 红药丸强调 + 短红线标题 + 克制页脚。
+ * 引入位置：各门户页、工具箱页 </head> 前（晚于页面内联样式，用于收口差异）。
+ */
+:root{
+  --brand-red:#F03752;
+  --brand-red-deep:#C81E3A;
+  --brand-red-light:#FDEEF1;
+  --ink:#1F2937;
+  --text-secondary:#4B5563;
+  --text-tertiary:#6B7280;
+  --bg-page:#F7F8FA;
+  --bg-card:#FFFFFF;
+  --border:#E5E7EB;
+  --border-light:#F3F4F6;
+  --radius:10px;
+  --pill:60px;
+  --shadow:0 1px 2px rgba(31,41,55,.03);
+}
+html,body{background:var(--bg-page)!important}
+
+/* ========== 1. 顶栏：黑色 + 2px 红底边 + 红盾牌 SHEEN 标识 ========== */
+.topbar,
+.sheen-header{
+  background:#0B0B0D!important;border:0!important;border-bottom:2px solid var(--brand-red)!important;
+  position:sticky;top:0;z-index:40;color:#fff;box-shadow:none!important
+}
+.topbar-in,.sheen-header{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:0 24px}
+.topbar .brand,.sheen-header-brand{
+  font-weight:800;font-size:16px;color:#fff!important;white-space:nowrap;letter-spacing:.5px;
+  display:flex;align-items:center;gap:9px
+}
+/* 门户页 .brand 统一加工具箱同款红盾牌标识 */
+.topbar .brand{background:url('/sheen-toolbox/assets/sheen-logo.png') no-repeat left center/26px 26px;padding-left:35px}
+.sheen-header-brand .sheen-logo{display:block!important;width:28px;height:28px;border-radius:6px}
+.brand-wordmark{display:flex;align-items:baseline;gap:7px;line-height:1}
+.brand-wordmark strong{font-size:16px;font-weight:800;letter-spacing:1px;color:#fff}
+.brand-wordmark span{font-size:10px;font-weight:500;letter-spacing:2.2px;color:rgba(255,255,255,.48)}
+.topbar .nav{display:flex;align-items:center;white-space:nowrap}
+.topbar .nav a{font-size:14px;font-weight:600;color:rgba(255,255,255,.86)!important;transition:color .18s}
+.topbar .nav a:hover,.topbar .nav a.active{color:#fff!important;box-shadow:inset 0 -2px 0 var(--brand-red)}
+.topbar .nav .sep{color:rgba(255,255,255,.26);padding:0 11px;font-weight:400;user-select:none}
+.sheen-header-info{display:flex;align-items:center;gap:14px;flex:0 0 auto}
+.sheen-header-info button{
+  background:transparent!important;border:0!important;color:rgba(255,255,255,.88)!important;
+  border-radius:6px!important;padding:4px 6px!important;font-size:12.5px!important;font-weight:600!important;
+  height:auto!important;line-height:1.4!important
+}
+.sheen-header-info button:hover{color:#fff!important;background:rgba(255,255,255,.08)!important}
+.sheen-header-info button i.fa-heart{color:var(--brand-red)!important}
+.portal-back{display:block!important;background:var(--bg-card);border-bottom:1px solid var(--border);padding:7px 24px;font-size:12.5px;color:var(--text-tertiary)}
+.portal-back a{color:var(--brand-red-deep);font-weight:600}
+.portal-back a:hover{text-decoration:underline}
+
+/* ========== 2. 页面抬头：居中主标题 + 22×3px 短红线 ========== */
+.page-title,.hero-in h1{
+  display:block!important;text-align:center!important;font-size:22px!important;font-weight:700!important;
+  color:var(--ink)!important;letter-spacing:-.2px!important;line-height:1.4!important;
+  margin:18px 0 14px!important
+}
+.page-title::before{display:none!important}
+.page-title::after,.hero-in h1::after{
+  content:"";display:block;width:22px;height:3px;border-radius:2px;background:var(--brand-red);margin:7px auto 0
+}
+.page-title i{color:var(--brand-red);font-size:17px;margin-left:4px}
+.page-subtitle{text-align:center;font-size:13px;color:var(--text-tertiary)!important;margin:0 0 18px;line-height:1.6}
+.hero{background:transparent!important;border:0!important}
+.hero-in{padding:18px 0 10px}
+.hero-in .lead{text-align:center;font-size:13px;color:var(--text-tertiary);margin-top:6px;line-height:1.6}
+.hero-in .lead b{color:var(--ink);font-weight:650}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.app-container{max-width:1240px;margin:0 auto;padding:22px 24px 36px}
+
+/* 首页指标条：保留 32px 大数字，去掉浅红渐变，改干净白底细分隔 */
+body .hero{background:var(--bg-card)!important;border:0!important;border-bottom:1px solid var(--border)!important}
+body .hero-in{padding:20px 0!important}
+.metrics{justify-content:center;gap:8px 22px!important}
+.metrics b{font-size:30px!important}
+
+/* ========== 3. 卡片：10px 白卡 + 1px 浅边 + 极轻阴影 ========== */
+.panel,.form-card,.ac-card,.rs-filters,.rs-table,.ac-summary,.ac-note,.rs-note,.about-qr,.card,.kv .item{
+  border-radius:var(--radius)!important;border:1px solid var(--border)!important;box-shadow:var(--shadow)!important
+}
+.panel{background:var(--bg-card);padding:16px 20px}
+.panel + .panel{margin-top:12px}
+.ac-card{padding:16px 18px;transition:border-color .18s,box-shadow .18s}
+.ac-card:hover{border-color:#F3B6C0!important;box-shadow:0 3px 10px rgba(31,41,55,.05)!important}
+.ac-list{display:flex;flex-direction:column;gap:8px}
+.ac-summary{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.rs-filters{padding:12px 16px!important}
+.rs-table{border-radius:var(--radius)!important;background:var(--bg-card)}
+.about-qr{border-radius:var(--radius)!important}
+
+/* ========== 4. 控件：60px 药丸 + 海棠红选中 ========== */
+.rs-chip,.ac-chip,.ac-pg,.rs-pg button,.filters button,.pager button,.about-nav a,.home-filter .chip,.cat-chips .chip,.edit-toggle{
+  border-radius:var(--pill)!important;transition:background .18s,border-color .18s,color .18s
+}
+.rs-chip,.ac-chip,.filters button,.about-nav a,.home-filter .chip,.cat-chips .chip{
+  background:var(--bg-card)!important;border:1px solid var(--border)!important;color:var(--text-secondary)!important;
+  padding:5px 14px!important;font-size:12.5px!important;font-weight:600!important;line-height:1.5!important
+}
+.rs-chip:hover,.ac-chip:hover,.filters button:hover,.about-nav a:hover,.home-filter .chip:hover,.cat-chips .chip:hover{
+  border-color:#F3B6C0!important;color:var(--brand-red-deep)!important
+}
+.rs-chip.active,.ac-chip.active,.filters button.on,.home-filter .chip.active,.cat-chips .chip.active{
+  background:var(--brand-red)!important;border-color:var(--brand-red)!important;color:#fff!important
+}
+.ac-pg,.rs-pg button,.pager button{border-radius:var(--pill)!important;min-width:34px;height:34px;background:var(--bg-card);border:1px solid var(--border);color:var(--text-secondary);font-size:12.5px;font-weight:600}
+.ac-pg:hover:not(:disabled),.rs-pg button:hover:not(:disabled),.pager button:hover:not(:disabled){border-color:#F3B6C0!important;color:var(--brand-red-deep)!important}
+.ac-pg.is-current,.rs-pg button.on,.pager button.on{background:var(--brand-red)!important;border-color:var(--brand-red)!important;color:#fff!important}
+.rs-tab{border-radius:var(--pill)!important;border-bottom:0!important;padding:6px 15px!important;font-size:13px!important;font-weight:650!important;margin-bottom:0!important}
+.rs-tab:hover{color:var(--brand-red-deep)!important}
+.rs-tab.active{background:var(--brand-red)!important;color:#fff!important;border-bottom:0!important}
+.rs-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;border-bottom:1px solid var(--border)!important;padding-bottom:10px}
+.rs-search,.ac-search input,.ac-sort,.rs-size,.search-box input{border-radius:10px!important;border:1px solid var(--border)!important;background:var(--bg-card)!important;color:var(--ink)!important;box-shadow:none!important}
+.rs-search:focus-within,.ac-search input:focus,.ac-sort:focus,.rs-size:focus,.search-box input:focus{border-color:var(--brand-red)!important;box-shadow:0 0 0 3px rgba(240,55,82,.08)!important;outline:none!important}
+.rs-stat,.ac-stat{border-radius:10px!important;background:var(--bg-card)!important;border:1px solid var(--border)!important;padding:7px 13px!important}
+.rs-stat b,.ac-stat b{color:var(--brand-red-deep)!important;font-weight:700}
+.rs-note,.ac-note,.note{background:var(--bg-card)!important;border:1px solid var(--border)!important;border-left:3px solid var(--brand-red)!important;color:var(--text-secondary)!important;border-radius:10px!important;padding:11px 15px!important;font-size:12.5px!important;line-height:1.75!important}
+.badge{border-radius:var(--pill)!important}
+.rs-row-label,.ac-label{font-size:12.5px!important;font-weight:650!important;color:var(--text-tertiary)!important}
+.rs-result,.ac-result{font-size:12.5px;color:var(--text-tertiary);margin:12px 0 8px}
+
+/* 工具箱页：完全保留原基准样式，仅收口顶栏与页脚 */
+body#main-content .hero{
+  background:transparent!important;border:0!important;text-align:center!important;
+  padding:14px 24px 0!important;max-width:720px;margin:0 auto!important
+}
+body#main-content .hero h1{font-size:22px!important;font-weight:700!important;color:var(--ink)!important;letter-spacing:-.2px!important}
+body#main-content .hero h1::after{display:block!important;width:22px!important;height:3px!important;border-radius:2px!important;background:var(--brand-red)!important;margin:7px auto 0!important}
+body#main-content .topbar,body#main-content .sheen-header{position:relative!important}
+
+/* 打印：隐藏统一顶栏 */
+@media print{.topbar,.sheen-header{display:none!important}}
+
+/* ========== 5. 统一页脚：白底细分隔 + 品牌标识 ========== */
+.sheen-footer,.foot{
+  background:var(--bg-card)!important;border-top:1px solid var(--border)!important;
+  color:var(--text-tertiary)!important;font-size:12px!important;line-height:1.8!important;
+  text-align:center!important;padding:16px 24px!important;margin-top:8px
+}
+.sheen-footer i,.foot i{color:var(--brand-red)!important}
+.sheen-footer strong,.foot strong{color:var(--ink)!important}
+.sheen-footer .sheen-logo-sm,.sheen-footer .sheen-logo{display:inline-block!important}
+.sheen-footer a,.foot a{color:var(--brand-red-deep)!important;font-weight:600}
+.sheen-footer a:hover,.foot a:hover{text-decoration:underline}
+.tm-disc{color:var(--text-tertiary)!important;font-size:12px!important;text-align:center!important}
+.footer-extras{max-width:1080px}
+
+/* ========== 6. 移动端 ========== */
+@media(max-width:640px){
+  .topbar-in,.sheen-header{padding:8px 16px;min-height:52px;flex-wrap:wrap;gap:6px 12px}
+  .topbar .brand,.sheen-header-brand{font-size:15px;background-size:23px 23px;padding-left:31px}
+  .topbar .nav{width:100%;justify-content:space-between;gap:0}
+  .topbar .nav a{font-size:12.5px}
+  .topbar .nav .sep{padding:0 4px}
+  .portal-back{padding:7px 16px}
+  .wrap,.app-container{padding-left:16px;padding-right:16px}
+  .hero-in{padding:16px 0 8px}
+  .metrics b{font-size:25px!important}
+  .panel{padding:14px 16px}
+  .sheen-footer,.foot{padding:14px 16px;font-size:11.5px}
+}
