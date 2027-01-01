@@ -74,11 +74,11 @@
 
     @media(max-width:640px){
       .wrap{padding:0 18px}
-      .topbar-in{min-height:56px;padding:8px 0;flex-wrap:wrap;gap:6px 16px}
+      .topbar-in{min-height:56px;padding:8px 18px;flex-wrap:wrap;gap:6px 16px}
       .brand{font-size:16px}
       .nav a{font-size:13.5px}
       .nav .sep{padding:0 8px}
-      .hero-in{padding:22px 0 20px}
+      .hero-in{padding:22px 18px 20px}
       .news-list li{grid-template-columns:minmax(0,1fr);gap:6px;padding:14px 16px}
       .np-meta{flex-direction:row;align-items:center;gap:8px}
       .np-title{font-size:14px}
@@ -93,10 +93,11 @@
   <div class="wrap topbar-in">
     <a class="brand" href="/">SHEEN 环境健康安全</a>
     <nav class="nav" aria-label="主导航">
+      <a href="/news/" class="active">合规动态</a><span class="sep" aria-hidden="true">|</span>
       <a href="/laws/">法规标准</a><span class="sep" aria-hidden="true">|</span>
       <a href="/accidents/">事故案例</a><span class="sep" aria-hidden="true">|</span>
-      <a href="/news/" class="active">合规动态</a><span class="sep" aria-hidden="true">|</span>
-      <a href="/sheen-toolbox/">工具箱</a>
+      <a href="/sheen-toolbox/">工具箱</a><span class="sep" aria-hidden="true">|</span>
+      <a href="/about/">关于</a>
     </nav>
   </div>
 </header>
