@@ -30,7 +30,10 @@
   .ac-card:hover{border-color:var(--brand-red,#F03752)}
   .ac-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
   .ac-badge{font-size:11px;padding:2px 9px;border-radius:999px;background:var(--brand-red-light,#FDEEF1);color:var(--brand-red-deep,#C81E3A);font-weight:600}
+  .ac-badge-case{background:#FDF1E0;color:#B36A00}
   .ac-badge-csb{background:#EAF2FD;color:#124E9B}
+  .ac-sort{height:38px;padding:0 12px;border:1px solid var(--border,#E3E6EA);border-radius:10px;background:var(--bg-card,#fff);font-size:13px;color:var(--text-secondary,#5C6470);font-family:inherit;cursor:pointer}
+  .ac-sort:focus{outline:none;border-color:var(--brand-red,#F03752)}
   .ac-src{font-size:11px;padding:2px 9px;border-radius:999px;background:#F1F3F5;color:var(--text-secondary,#5C6470)}
   .ac-title{margin-top:10px;font-size:15px;font-weight:650;line-height:1.5;color:var(--text-primary,#1E2126)}
   .ac-title a{color:inherit;text-decoration:none}
@@ -66,9 +69,15 @@
 
   <div class="ac-bar">
     <div class="ac-search"><i class="fa-solid fa-magnifying-glass"></i><input id="acQ" type="text" aria-label="搜索事故调查报告标题、机构或等级" placeholder="搜索标题 / 机构 / 等级…"></div>
+    <select id="acSort" class="ac-sort" aria-label="排序方式">
+      <option value="date_desc">日期：新 → 旧</option>
+      <option value="date_asc">日期：旧 → 新</option>
+      <option value="level_desc">等级：高 → 低</option>
+    </select>
   </div>
   <div class="ac-row"><span class="ac-label">来源</span><div id="acSources" style="display:flex;gap:8px;flex-wrap:wrap"></div></div>
   <div class="ac-row"><span class="ac-label">报告类型</span><div id="acTypes" style="display:flex;gap:8px;flex-wrap:wrap"></div></div>
+  <div class="ac-row"><span class="ac-label">事故等级</span><div id="acLevels" style="display:flex;gap:8px;flex-wrap:wrap"></div></div>
 
   <div class="ac-result" id="acResult" role="status" aria-live="polite">正在读取清单…</div>
   <div id="acPagerTop"></div>
@@ -86,7 +95,7 @@
 
 <script>
 (function(){
-  var DATA=[], DATA_ALL=[], REVIEWS={}, state={src:'',type:'',q:'',page:1}, PAGE_SIZE=20, LOAD_ERR=false;
+  var DATA=[], DATA_ALL=[], REVIEWS={}, state={src:'',type:'',level:'',sort:'date_desc',q:'',page:1}, PAGE_SIZE=20, LOAD_ERR=false;
   function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
   function parseCSV(txt){
     txt=txt.replace(/^\uFEFF/,'');var rows=[],row=[],cur='',q=false;
@@ -110,6 +119,13 @@
     if(p.indexOf('LOCAL')>=0)return 'LOCAL';
     if(p.indexOf('MEM')>=0||(r['发布机构']||'').indexOf('应急管理部')>=0)return 'MEM';
     return '其他';
+  }
+  var LEVELS=['特别重大','重大','较大','一般','未分级'];
+  var LEVEL_RANK={'特别重大':5,'重大':4,'较大':3,'一般':2,'未分级':1};
+  function levelOf(r){
+    var s=r['事故等级或来源']||'';
+    for(var i=0;i<LEVELS.length-1;i++){if(s.indexOf(LEVELS[i])>=0)return LEVELS[i];}
+    return '未分级';
   }
   function chip(label,active,onclick,disabled){
     var b=document.createElement('button');
@@ -135,15 +151,35 @@
       var n=v==='全部'?DATA_ALL.length:(mt[v]||0);
       typeBox.appendChild(chip(v+' '+n, (state.type||'全部')===v, function(){ state.type=(v==='全部'?'':v); state.page=1; renderFilters(); apply(true); }));
     });
+    var lvlBox=document.getElementById('acLevels');
+    if(lvlBox){
+      lvlBox.innerHTML='';
+      var ml={}; DATA_ALL.forEach(function(r){var l=levelOf(r);ml[l]=(ml[l]||0)+1;});
+      ['全部'].concat(LEVELS).forEach(function(v){
+        var n=v==='全部'?DATA_ALL.length:(ml[v]||0);
+        if(v!=='全部'&&n===0&&state.level!==v)return;
+        lvlBox.appendChild(chip(v+' '+n, (state.level||'全部')===v, function(){ state.level=(v==='全部'?'':v); state.page=1; renderFilters(); apply(true); }, n===0&&v!=='全部'&&state.level!==v));
+      });
+    }
   }
   function filtered(){
     var q=state.q.toLowerCase();
-    return DATA_ALL.filter(function(r){
+    var rows=DATA_ALL.filter(function(r){
       if(state.src&&srcOf(r)!==state.src)return false;
       if(state.type&&(r['报告类型']||'未标注')!==state.type)return false;
+      if(state.level&&levelOf(r)!==state.level)return false;
       if(q){var hay=[r['名称'],r['发布机构'],r['事故等级或来源'],r['报告类型'],r['发布日期']].join(' ').toLowerCase();if(hay.indexOf(q)<0)return false;}
       return true;
-    }).sort(function(a,b){return (b['发布日期']||'').localeCompare(a['发布日期']||'');});
+    });
+    rows.sort(function(a,b){
+      if(state.sort==='date_asc')return (a['发布日期']||'').localeCompare(b['发布日期']||'');
+      if(state.sort==='level_desc'){
+        var d=(LEVEL_RANK[levelOf(b)]||0)-(LEVEL_RANK[levelOf(a)]||0);
+        return d||(b['发布日期']||'').localeCompare(a['发布日期']||'');
+      }
+      return (b['发布日期']||'').localeCompare(a['发布日期']||'');
+    });
+    return rows;
   }
   function pagerHtml(total,pages){
     if(total<=PAGE_SIZE)return '';
@@ -162,14 +198,14 @@
     var start=(state.page-1)*PAGE_SIZE, list=DATA.slice(start,start+PAGE_SIZE);
     var box=document.getElementById('acList');
     if(!total){
-      box.innerHTML='<div class="ac-empty">'+(LOAD_ERR?'清单数据暂不可用，请稍后重试。':'暂无符合条件的调查报告，试试调整来源、类型或关键词。')+'</div>';
+      box.innerHTML='<div class="ac-empty">'+(LOAD_ERR?'清单数据暂不可用，请稍后重试。':'暂无符合条件的调查报告，试试调整来源、类型、等级或关键词。')+'</div>';
     }else{
       box.innerHTML=list.map(function(r){
         var s=srcOf(r),isCSB=s==='CSB';
         var title=r['名称']||'未命名报告';
         var link=r['官方链接']?'<a href="'+esc(r['官方链接'])+'" target="_blank" rel="noopener">'+esc(title)+'</a>':esc(title);
         return '<article class="ac-card">'+
-          '<div class="ac-top"><span class="ac-badge">非法规 · 调查案例</span>'+
+          '<div class="ac-top"><span class="ac-badge ac-badge-case" title="非法规 · 调查案例">调查案例</span>'+
           (isCSB?'<span class="ac-badge ac-badge-csb">含安全建议，非合规依据</span>':'')+
           '<span class="ac-src">'+esc(s)+'</span>'+
           (r['事故等级或来源']?'<span class="ac-src">'+esc(r['事故等级或来源'])+'</span>':'')+'</div>'+
@@ -193,6 +229,8 @@
     var p=new URLSearchParams();
     if(state.src)p.set('src',state.src);
     if(state.type)p.set('type',state.type);
+    if(state.level)p.set('level',state.level);
+    if(state.sort&&state.sort!=='date_desc')p.set('sort',state.sort);
     if(state.q)p.set('q',state.q);
     if(state.page>1)p.set('page',String(state.page));
     var qs=p.toString(), url=location.pathname+(qs?'?'+qs:'');
@@ -201,10 +239,11 @@
   function apply(push){ render(); syncUrl(push?'push':'replace'); }
   function readUrl(){
     var p=new URLSearchParams(location.search);
-    state.src=p.get('src')||''; state.type=p.get('type')||''; state.q=p.get('q')||'';
+    state.src=p.get('src')||''; state.type=p.get('type')||''; state.level=p.get('level')||''; state.q=p.get('q')||'';
+    var s=p.get('sort'); state.sort=(s==='date_asc'||s==='level_desc')?s:'date_desc';
     var pg=parseInt(p.get('page'),10); state.page=(pg>0?pg:1);
   }
-  function clearAll(){ state.src=''; state.type=''; state.q=''; state.page=1; document.getElementById('acQ').value=''; renderFilters(); apply(true); }
+  function clearAll(){ state.src=''; state.type=''; state.level=''; state.sort='date_desc'; state.q=''; state.page=1; document.getElementById('acQ').value=''; document.getElementById('acSort').value='date_desc'; renderFilters(); apply(true); }
 
   document.addEventListener('click',function(e){
     var t=e.target&&e.target.closest?e.target.closest('.ac-pg[data-p]'):null;
@@ -220,7 +259,8 @@
     var v=this.value; clearTimeout(qTimer);
     qTimer=setTimeout(function(){ state.q=v; state.page=1; apply(false); },160);
   });
-  window.addEventListener('popstate',function(){ readUrl(); document.getElementById('acQ').value=state.q; renderFilters(); render(); });
+  document.getElementById('acSort').addEventListener('change',function(){ state.sort=this.value; state.page=1; apply(true); });
+  window.addEventListener('popstate',function(){ readUrl(); document.getElementById('acQ').value=state.q; document.getElementById('acSort').value=state.sort; renderFilters(); render(); });
 
   fetch('reviews/manifest.json',{cache:'no-cache'})
     .then(function(r){return r.ok?r.json():{};})
@@ -240,12 +280,13 @@
         '<span class="ac-stat">MEM<b>'+sum.MEM+'</b></span>'+
         '<span class="ac-stat">LOCAL<b>'+sum.LOCAL+'</b></span>'+
         '<span class="ac-stat">CSB<b>'+sum.CSB+'</b></span>';
-      readUrl(); document.getElementById('acQ').value=state.q;
+      readUrl(); document.getElementById('acQ').value=state.q; document.getElementById('acSort').value=state.sort;
       renderFilters(); render();
     })
     .catch(function(){
       LOAD_ERR=true;
       document.getElementById('acSummary').innerHTML='';
+      readUrl(); document.getElementById('acQ').value=state.q; document.getElementById('acSort').value=state.sort;
       renderFilters(); render();
     });
 })();
