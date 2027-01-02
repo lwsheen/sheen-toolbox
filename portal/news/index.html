@@ -49,6 +49,9 @@
     .np-meta time{font-size:12px;color:var(--text-tertiary);font-variant-numeric:tabular-nums}
     .np-cat{display:inline-block;font-size:11px;font-weight:600;padding:1px 8px;border-radius:5px;white-space:nowrap}
     .np-region{display:inline-block;font-size:10.5px;font-weight:600;padding:1px 7px;border-radius:5px;background:#EEF2FF;color:#3B4E8A;white-space:nowrap}
+    .np-review{display:inline-block;font-size:10.5px;font-weight:600;padding:1px 7px;border-radius:5px;white-space:nowrap}
+    .np-review.pending{background:#FFF6E8;color:#9A6700}
+    .np-review.done{background:#ECFDF3;color:#166534}
     .np-law{background:#EDF1F5;color:#475569}
     .np-accident{background:#FDECEE;color:#B42318}
     .np-enforcement{background:#EEF2FF;color:#3B4E8A}
@@ -117,7 +120,7 @@
     <nav class="nav" aria-label="主导航">
       <a href="/news/" class="active">合规动态</a><span class="sep" aria-hidden="true">|</span>
       <a href="/laws/">法规标准</a><span class="sep" aria-hidden="true">|</span>
-      <a href="/accidents/">事故案例</a><span class="sep" aria-hidden="true">|</span>
+      <a href="/accidents/">事故调查报告</a><span class="sep" aria-hidden="true">|</span>
       <a href="/videos/">培训视频</a><span class="sep" aria-hidden="true">|</span><a href="/sheen-toolbox/">工具箱</a><span class="sep" aria-hidden="true">|</span>
       <a href="/about/">关于</a>
     </nav>
@@ -127,7 +130,7 @@
 <section class="hero">
   <div class="wrap hero-in">
     <h1>合规动态 · 全球 EHS 热点</h1>
-    <p class="lead">AI 每日汇总中国及全球官方监管公开信息（美国 OSHA/EPA/CSB、英国 HSE、欧盟 ECHA、ILO 等） · 更新于 <b id="updatedAt">—</b> · 仅作线索，法规与事故以官方原文为准</p>
+    <p class="lead">AI 每日汇总中国及全球官方监管公开信息（美国 OSHA/EPA/CSB、英国 HSE、欧盟 ECHA、ILO 等） · 更新于 <b id="updatedAt">—</b> · 逐条标注辖区与复核状态，仅作线索，法规与事故以官方原文为准</p>
   </div>
 </section>
 
@@ -250,7 +253,9 @@
     else{
       box.innerHTML = slice.map(function(o){
         var n = o.n, c = catOf(n);
-        var reg = (n.region && n.region!=='中国') ? '<span class="np-region">'+esc(n.region)+'</span>' : '';
+        var reg = '<span class="np-region">'+esc(n.region||'中国')+'</span>';
+        var ok = n.reviewed===true;
+        var rv = '<span class="np-review '+(ok?'done':'pending')+'">'+(ok?'已人工复核':'AI 整理 · 待人工复核')+'</span>';
         var rel = relatedList(sorted, o.i);
         var relHtml = rel.length ? '<div class="np-rel"><span class="np-rel-label">相关动态</span>'+
           rel.map(function(x){return '<a href="?jump='+x.j+'" title="'+esc(x.m.title)+'">'+esc(x.m.title)+'</a>';}).join('<span class="np-rel-sep">·</span>')+'</div>' : '';
@@ -259,7 +264,7 @@
           '<div class="np-body">'+
             '<a class="np-title" href="'+esc(n.url)+'" target="_blank" rel="noopener">'+esc(n.title)+'</a>'+
             aiBlock(n)+
-            '<div class="np-foot"><span>'+esc(n.source||'')+'</span><span class="ext">查看原文 ↗</span></div>'+
+            '<div class="np-foot"><span>'+esc(n.source||'')+'</span>'+rv+'<span class="ext">查看原文 ↗</span></div>'+
             relHtml+
           '</div></li>';
       }).join('');
