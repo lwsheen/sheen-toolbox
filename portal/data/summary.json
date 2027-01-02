@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-02",
+ "updatedAt": "2027-01-03",
  "total": 413,
  "laws": 84,
  "standards": 263,
@@ -13,357 +13,357 @@
    "name": "排污单位自行监测管理办法",
    "type": "法律法规",
    "effective": "2027-02-01",
-   "daysLeft": 30
+   "daysLeft": 29
   },
   {
    "no": "生态环境部令第43号",
    "name": "生态环境监测技术服务机构管理办法",
    "type": "法律法规",
    "effective": "2027-02-01",
-   "daysLeft": 30
+   "daysLeft": 29
   },
   {
    "no": "应急管理部令第24号",
    "name": "尾矿库安全监督管理规定",
    "type": "法律法规",
    "effective": "2027-04-01",
-   "daysLeft": 89
+   "daysLeft": 88
   },
   {
    "no": "AQ3068",
    "name": "AQ 3068—2026 海洋石油天然气开采建设项目安全预评价导则",
    "type": "标准",
    "effective": "2027-07-01",
-   "daysLeft": 180
+   "daysLeft": 179
   },
   {
    "no": "AQ3069",
    "name": "AQ 3069—2026 陆上石油天然气开采建设项目（地面工程）安全设施设计导则",
    "type": "标准",
    "effective": "2027-07-01",
-   "daysLeft": 180
+   "daysLeft": 179
   },
   {
    "no": "AQ3070",
    "name": "AQ 3070—2026 陆上石油天然气开采建设项目（地下储气库）安全设施设计导则",
    "type": "标准",
    "effective": "2027-07-01",
-   "daysLeft": 180
+   "daysLeft": 179
   },
   {
    "no": "AQ3071",
    "name": "AQ 3071—2026 陆上石油天然气开采建设项目（天然气处理厂）安全设施设计导则",
    "type": "标准",
    "effective": "2027-07-01",
-   "daysLeft": 180
+   "daysLeft": 179
   },
   {
    "no": "AQ8006",
    "name": "AQ 8006—2026 安全生产检测检验机构能力的通用要求",
    "type": "标准",
    "effective": "2027-07-01",
-   "daysLeft": 180
+   "daysLeft": 179
   },
   {
    "no": "GB26164-2026",
    "name": "GB 26164-2026 电力安全工作规程  热力和机械部分",
    "type": "标准",
    "effective": "2027-07-01",
-   "daysLeft": 180
+   "daysLeft": 179
   },
   {
    "no": "GB26861-2026",
    "name": "GB 26861-2026 电力安全工作规程  高压试验室部分",
    "type": "标准",
    "effective": "2027-07-01",
-   "daysLeft": 180
+   "daysLeft": 179
   },
   {
    "no": "GB/T43080.6-2026",
    "name": "GB/T 43080.6-2026 通风机 通风机效率等级 第6部分：通风机能效指数的计算",
    "type": "标准",
    "effective": "2027-07-01",
-   "daysLeft": 180
+   "daysLeft": 179
   },
   {
    "no": "GB/T48900-2026",
    "name": "GB/T 48900-2026 工业过程测量和控制系统功能安全数据收集要求",
    "type": "标准",
    "effective": "2027-07-01",
-   "daysLeft": 180
+   "daysLeft": 179
   },
   {
    "no": "GB/T48983-2026",
    "name": "GB/T 48983-2026 超设计使用年限压力容器安全评估导则",
    "type": "标准",
    "effective": "2027-07-01",
-   "daysLeft": 180
+   "daysLeft": 179
   },
   {
    "no": "GB12014-2026",
    "name": "GB 12014-2026 防护服装 防静电服",
    "type": "标准",
    "effective": "2028-01-01",
-   "daysLeft": 364
+   "daysLeft": 363
   },
   {
    "no": "GB20265-2026",
    "name": "GB 20265-2026 足部防护 防化学品鞋",
    "type": "标准",
    "effective": "2028-01-01",
-   "daysLeft": 364
+   "daysLeft": 363
   },
   {
    "no": "GB24543-2026",
    "name": "GB 24543-2026 坠落防护 安全绳",
    "type": "标准",
    "effective": "2028-01-01",
-   "daysLeft": 364
+   "daysLeft": 363
   },
   {
    "no": "GB2811-2026",
    "name": "GB 2811-2026 头部防护 安全帽",
    "type": "标准",
    "effective": "2028-01-01",
-   "daysLeft": 364
+   "daysLeft": 363
   },
   {
    "no": "GB30864-2026",
    "name": "GB 30864-2026 呼吸防护 动力送风过滤式呼吸器",
    "type": "标准",
    "effective": "2028-01-01",
-   "daysLeft": 364
+   "daysLeft": 363
   },
   {
    "no": "GB31241.1-2026",
    "name": "GB 31241.1-2026 电子电器用锂离子电池和电池组安全 第1部分：通用要求",
    "type": "标准",
    "effective": "2028-01-01",
-   "daysLeft": 364
+   "daysLeft": 363
   },
   {
    "no": "GB31241.5-2026",
    "name": "GB 31241.5-2026 电子电器用锂离子电池和电池组安全 第5部分：便携式家用电器",
    "type": "标准",
    "effective": "2028-01-01",
-   "daysLeft": 364
+   "daysLeft": 363
   },
   {
    "no": "GB3838.1",
    "name": "GB 3838.1-2026 饮用水水源地水环境质量标准",
    "type": "标准",
    "effective": "2028-01-01",
-   "daysLeft": 364
+   "daysLeft": 363
   },
   {
    "no": "GB38451-2026",
    "name": "GB 38451-2026 呼吸防护 自给开路式压缩空气逃生呼吸器",
    "type": "标准",
    "effective": "2028-01-01",
-   "daysLeft": 364
+   "daysLeft": 363
   },
   {
    "no": "GB38452-2026",
    "name": "GB 38452-2026 手部防护 电离辐射及放射性污染物防护手套",
    "type": "标准",
    "effective": "2028-01-01",
-   "daysLeft": 364
+   "daysLeft": 363
   },
   {
    "no": "GB38453-2026",
    "name": "GB 38453-2026 防护服装 隔热服",
    "type": "标准",
    "effective": "2028-01-01",
-   "daysLeft": 364
+   "daysLeft": 363
   },
   {
    "no": "GB39800.1-2026",
    "name": "GB 39800.1-2026 个体防护装备配备规范 第1部分：总则",
    "type": "标准",
    "effective": "2028-01-01",
-   "daysLeft": 364
+   "daysLeft": 363
   },
   {
    "no": "GB39800.14-2026",
    "name": "GB 39800.14-2026 个体防护装备配备规范 第14部分：食品",
    "type": "标准",
    "effective": "2028-01-01",
-   "daysLeft": 364
+   "daysLeft": 363
   },
   {
    "no": "GB39800.2-2026",
    "name": "GB 39800.2-2026 个体防护装备配备规范 第2部分：石油、化工、天然气",
    "type": "标准",
    "effective": "2028-01-01",
-   "daysLeft": 364
+   "daysLeft": 363
   },
   {
    "no": "GB39800.3-2026",
    "name": "GB 39800.3-2026 个体防护装备配备规范 第3部分：冶金、有色",
    "type": "标准",
    "effective": "2028-01-01",
-   "daysLeft": 364
+   "daysLeft": 363
   },
   {
    "no": "GB48939-2026",
    "name": "GB 48939-2026 智能个体防护装备 头部防护 智能安全帽",
    "type": "标准",
    "effective": "2028-01-01",
-   "daysLeft": 364
+   "daysLeft": 363
   },
   {
    "no": "GB48940-2026",
    "name": "GB 48940-2026 智能个体防护装备 防护服装 智能加热防护服",
    "type": "标准",
    "effective": "2028-01-01",
-   "daysLeft": 364
+   "daysLeft": 363
   },
   {
    "no": "GB48941-2026",
    "name": "GB 48941-2026 燃气用聚乙烯管道焊接技术规则",
    "type": "标准",
    "effective": "2028-01-01",
-   "daysLeft": 364
+   "daysLeft": 363
   },
   {
    "no": "GB48944-2026",
    "name": "GB 48944-2026 民用无人驾驶航空器数据链路网络安全要求",
    "type": "标准",
    "effective": "2028-01-01",
-   "daysLeft": 364
+   "daysLeft": 363
   },
   {
    "no": "GB48945-2026",
    "name": "GB 48945-2026 人工影响天气地面作业安全管理要求",
    "type": "标准",
    "effective": "2028-01-01",
-   "daysLeft": 364
+   "daysLeft": 363
   },
   {
    "no": "GB48946-2026",
    "name": "GB 48946-2026 手部防护 易燃易爆环境防静电手套",
    "type": "标准",
    "effective": "2028-01-01",
-   "daysLeft": 364
+   "daysLeft": 363
   },
   {
    "no": "GB48947-2026",
    "name": "GB 48947-2026 手部防护 低压辅助绝缘手套",
    "type": "标准",
    "effective": "2028-01-01",
-   "daysLeft": 364
+   "daysLeft": 363
   },
   {
    "no": "GB48948-2026",
    "name": "GB 48948-2026 足部防护 铸造作业防护鞋（靴）",
    "type": "标准",
    "effective": "2028-01-01",
-   "daysLeft": 364
+   "daysLeft": 363
   },
   {
    "no": "GB48949-2026",
    "name": "GB 48949-2026 足部防护 焊接作业防护鞋（靴）",
    "type": "标准",
    "effective": "2028-01-01",
-   "daysLeft": 364
+   "daysLeft": 363
   },
   {
    "no": "GB48950-2026",
    "name": "GB 48950-2026 坠落防护 系带",
    "type": "标准",
    "effective": "2028-01-01",
-   "daysLeft": 364
+   "daysLeft": 363
   },
   {
    "no": "GB48951-2026",
    "name": "GB 48951-2026 防护服装 寒冷和恶劣环境防护服装的选择、使用和维护",
    "type": "标准",
    "effective": "2028-01-01",
-   "daysLeft": 364
+   "daysLeft": 363
   },
   {
    "no": "GB49001.1-2026",
    "name": "GB 49001.1-2026 个体防护装备  防电弧装备  第1部分：头罩和面屏",
    "type": "标准",
    "effective": "2028-01-01",
-   "daysLeft": 364
+   "daysLeft": 363
   },
   {
    "no": "GB49001.2-2026",
    "name": "GB 49001.2-2026 个体防护装备  防电弧装备  第2部分：手套",
    "type": "标准",
    "effective": "2028-01-01",
-   "daysLeft": 364
+   "daysLeft": 363
   },
   {
    "no": "GB49001.3-2026",
    "name": "GB 49001.3-2026 个体防护装备 防电弧装备 第3部分：鞋套",
    "type": "标准",
    "effective": "2028-01-01",
-   "daysLeft": 364
+   "daysLeft": 363
   },
   {
    "no": "GB49001.4-2026",
    "name": "GB 49001.4-2026 个体防护装备 防电弧装备 第4部分：服装",
    "type": "标准",
    "effective": "2028-01-01",
-   "daysLeft": 364
+   "daysLeft": 363
   },
   {
    "no": "GB49025-2026",
    "name": "GB 49025-2026 图像型火灾探测器",
    "type": "标准",
    "effective": "2028-01-01",
-   "daysLeft": 364
+   "daysLeft": 363
   },
   {
    "no": "GB6067.2-2026",
    "name": "GB 6067.2-2026 起重机械安全要求   第2部分：流动式起重机",
    "type": "标准",
    "effective": "2028-01-01",
-   "daysLeft": 364
+   "daysLeft": 363
   },
   {
    "no": "GB6067.3-2026",
    "name": "GB 6067.3-2026 起重机械安全要求   第3部分：塔式起重机",
    "type": "标准",
    "effective": "2028-01-01",
-   "daysLeft": 364
+   "daysLeft": 363
   },
   {
    "no": "GB6067.4-2026",
    "name": "GB 6067.4-2026 起重机械安全要求   第4部分：臂架起重机",
    "type": "标准",
    "effective": "2028-01-01",
-   "daysLeft": 364
+   "daysLeft": 363
   },
   {
    "no": "GB6067.6-2026",
    "name": "GB 6067.6-2026 起重机械安全要求   第6部分：缆索起重机",
    "type": "标准",
    "effective": "2028-01-01",
-   "daysLeft": 364
+   "daysLeft": 363
   },
   {
    "no": "GB31241.3-2026",
    "name": "GB 31241.3-2026 电子电器用锂离子电池和电池组安全 第3部分：电动工具",
    "type": "标准",
    "effective": "2028-07-01",
-   "daysLeft": 546
+   "daysLeft": 545
   },
   {
    "no": "GB48953-2026",
    "name": "GB 48953-2026 重点排放单位碳计量器具配备和管理通则",
    "type": "标准",
    "effective": "2029-01-01",
-   "daysLeft": 730
+   "daysLeft": 729
   },
   {
    "no": "GB9706.285-2026",
    "name": "GB 9706.285-2026 医用电气设备 第2-85部分：脑组织血氧设备的基本安全和基本性能专用要求",
    "type": "标准",
    "effective": "2030-01-01",
-   "daysLeft": 1095
+   "daysLeft": 1094
   }
  ],
  "accidentSources": {
