@@ -55,7 +55,8 @@
   <div class="form-card" id="structure">
     <h3>站点结构</h3>
     <ul style="margin:10px 0 0 20px;line-height:2">
-      <li><a href="/">/</a> — 门户首页，合规速览与频道入口</li>
+      <li><a href="/">/</a> — 门户首页，合规速览、合规动态与频道入口</li>
+      <li><a href="/news/">/news/</a> — 合规动态：AI 每日整理 EHS 热点，四类筛选 + 分页</li>
       <li><a href="/laws/">/laws/</a> — 法律法规与标准清单，级联筛选 + 分页</li>
       <li><a href="/accidents/">/accidents/</a> — MEM / LOCAL / CSB 事故调查报告索引</li>
       <li><a href="/sheen-toolbox/">/sheen-toolbox/</a> — 67 款 EHS 在线计算、查询与检查表工具</li>
@@ -65,13 +66,14 @@
   <div class="form-card" id="updates">
     <h3>数据来源与更新</h3>
     <p style="margin-top:8px;color:var(--text-secondary,#5C6470)">首页速览、<code>/laws/</code>、<code>/accidents/</code> 共读同一份 <code>/data/EHS法规清单.csv</code>（16 列）。清单由订阅知识库与官方公开栏目<strong>按日同步核验</strong>，重大法规与标准生效动态即时更新，经去重与状态核验后发布；标准现行/即将实施/废止状态以官方现行文本为准。</p>
-    <p style="margin-top:8px;color:var(--text-secondary,#5C6470)">事故报告来源：应急管理部「事故及灾害查处 → 调查报告」（MEM）、地方应急管理局 / 政府在线公开报告（LOCAL）、美国 CSB Documents 的 Final Report / Investigation Update（CSB）。地方报告只收录标题含「事故调查报告」且经批复公开的条目；依法应保密、隐藏个人信息或商业秘密的部分不抓、不存。</p>
+    <p style="margin-top:8px;color:var(--text-secondary,#5C6470)">事故案例来源已扩展至全球官方机构：中国应急管理部与地方应急管理局（MEM / LOCAL）、美国化学安全与危害调查委员会（CSB）、美国职业安全与健康管理局（OSHA）、英国健康与安全执行局（HSE）、澳大利亚南澳工作安全局（SafeWork SA）等。地方报告只收录经批复公开的条目，境外收录官方调查报告、执法案例与事故警示；依法应保密、隐藏个人信息或商业秘密的部分不抓、不存。</p>
     <p style="margin-top:8px;color:var(--text-secondary,#5C6470)">当前清单同步日期：<strong id="aboutSync">—</strong>（由构建产物 <code>/data/meta.json</code> 提供）。</p>
+    <p style="margin-top:8px;color:var(--text-secondary,#5C6470)">合规动态由 AI 每日汇总中国及全球官方公开信息，固定分为<strong>法规标准、事故警示、监管动态、实务解读</strong>四类；首页展示 3 条，完整列表见 <a href="/news/">/news/</a>。动态仅作线索，不构成合规依据，法规与事故以官方原文为准。</p>
   </div>
 
   <div class="form-card" id="disclaimer">
     <h3>免责声明</h3>
-    <p style="margin-top:8px;color:var(--text-secondary,#5C6470)">本站内容仅作检索索引与工作辅助，不构成合规结论或法律意见。法律法规与标准以官方现行文本为准，标准原文版权归发布单位。事故调查报告（MEM / LOCAL / CSB）为<strong>调查案例与安全建议，非法规、不可直接作为合规依据</strong>；CSB 报告含安全建议，仅作技术参考。</p>
+    <p style="margin-top:8px;color:var(--text-secondary,#5C6470)">本站内容仅作检索索引与工作辅助，不构成合规结论或法律意见。法律法规与标准以官方现行文本为准，标准原文版权归发布单位。事故调查报告与执法案例（MEM / LOCAL / CSB / OSHA / HSE / SafeWork SA 等）为<strong>调查案例、执法信息与安全警示，非法规、不可直接作为合规依据</strong>；CSB 报告含安全建议，仅作技术参考。</p>
   </div>
 
   <div class="form-card" id="contact">
@@ -81,7 +83,21 @@
       <div class="about-contact-txt">
         <strong>微信公众号：SHEEN 环境健康安全</strong><br>
         法规标准解读、合规工具更新与每日动态，均通过公众号同步发布；扫码关注后可在消息中留言反馈数据勘误与工具建议。<br>
-        内容勘误请以官方现行文本为准，亦可通过首页「进入公众号合集 →」查看历史文章。
+        内容勘误请以官方现行文本为准，亦可通过公众号历史消息查看合集文章。
+      </div>
+    </div>
+    <div class="about-contact" style="margin-top:18px">
+      <img class="about-qr" src="/sheen-toolbox/assets/qrcode-xingqiu.jpg" alt="微信扫码加入 SHEEN 星球" loading="lazy">
+      <div class="about-contact-txt">
+        <strong>微信扫码加入 SHEEN 星球</strong><br>
+        SHEEN 合规交流社区，可参与 EHS 话题讨论、资料交换与同行问答。
+      </div>
+    </div>
+    <div class="about-contact" style="margin-top:18px">
+      <img class="about-qr" src="/sheen-toolbox/assets/qrcode-ima.jpg" alt="扫码订阅 SHEEN IMA 知识库" loading="lazy">
+      <div class="about-contact-txt">
+        <strong>扫码订阅 SHEEN IMA 知识库</strong><br>
+        法规标准清单与实时同步内容，适合在 IMA 中随时检索查阅。
       </div>
     </div>
   </div>
