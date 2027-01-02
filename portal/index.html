@@ -4,141 +4,148 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SHEEN 环境健康安全 · 法规标准、事故案例与 EHS 工具箱</title>
-  <meta name="description" content="依据国家标准与行业规范，提供 EHS 法规标准查询、事故案例分享与 67 款专业工具。303 条法规标准现行版本索引，含待生效与替代关系，每周同步。">
+  <meta name="description" content="依据国家标准与行业规范，提供 EHS 法规标准查询、事故案例分享与 67 款专业工具。303 条法规标准现行版本索引，含待生效与替代关系，每日同步。">
   <link rel="canonical" href="https://lwsheen.pages.dev/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="SHEEN 环境健康安全">
   <meta property="og:title" content="SHEEN 环境健康安全 - 让每一项 EHS 判断都有据可依">
-  <meta property="og:description" content="303 条法规标准现行版本索引 · 12 份公开事故调查报告 · 67 款免费在线 EHS 工具，每周同步。">
+  <meta property="og:description" content="303 条法规标准现行版本索引 · 16 份公开事故调查报告 · 67 款免费在线 EHS 工具。">
   <meta property="og:url" content="https://lwsheen.pages.dev/">
   <meta property="og:image" content="https://lwsheen.pages.dev/sheen-toolbox/assets/icon-512.png">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="SHEEN 环境健康安全">
-  <meta name="twitter:description" content="303 条法规标准现行版本索引 · 67 款免费在线 EHS 工具，每周同步。">
+  <meta name="twitter:description" content="303 条法规标准现行版本索引 · 67 款免费在线 EHS 工具。">
   <link rel="icon" href="/sheen-toolbox/favicon.ico" type="image/x-icon">
   <link rel="icon" type="image/png" sizes="192x192" href="/sheen-toolbox/assets/icon-192.png">
   <link rel="icon" type="image/png" sizes="512x512" href="/sheen-toolbox/assets/icon-512.png">
-  <meta name="theme-color" content="#F03752">
+  <meta name="theme-color" content="#0B0C0E">
   <style>
-    :root{
-      --brand-red:#F03752;
-      --brand-red-light:#FDEEF1; --brand-red-deep:#B3243B;
-      --brand-red-surface:#D12E47; --brand-red-surface-hover:#B3243B;
-      --ink:#1F2937; --text-secondary:#4B5563; --text-tertiary:#6B7280;
-      --bg-page:#F8F9FA; --bg-card:#FFFFFF; --border:#E5E7EB; --border-light:#F3F4F6;
-      --radius:20px; --shadow:0 1px 3px rgba(31,41,55,.04);
-    }
-    *{margin:0;padding:0;box-sizing:border-box}
-    body{background:var(--bg-page);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    body{background:#F7F8FA;color:#1F2937;font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
     a{color:inherit;text-decoration:none}
-    .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+    .wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+    .masthead .wrap{padding-left:24px;padding-right:24px}
 
-    /* 顶栏：海棠红品牌条 */
-    .topbar{background:var(--brand-red-surface);border-bottom:1px solid rgba(255,255,255,.16);position:sticky;top:0;z-index:30}
-    .topbar-in{min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-    .brand{font-weight:800;font-size:17.5px;color:#fff;white-space:nowrap;letter-spacing:.2px}
-    .nav{display:flex;align-items:center;white-space:nowrap}
-    .nav a{font-size:14.5px;font-weight:700;color:#F3F4F6;transition:.18s}
-    .nav a:hover{color:#fff}
-    .nav .sep{color:rgba(255,255,255,.45);padding:0 12px;font-weight:400;user-select:none}
+    /* Hero 口号为王羲之《集字圣教序》真迹集字图，见 assets/fonts/NOTICE-wxz.txt */
 
-    /* Hero：数据指标单栏，数字为主视觉 */
-    .hero{background:linear-gradient(135deg,#FFF4F6 0%,#FFF9FA 52%,#FAFBFC 100%);
-      border-top:3px solid var(--brand-red);border-bottom:1px solid var(--border)}
-    .hero-in{padding:28px 0 26px}
-    .metrics{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 26px;font-size:15px;color:var(--text-secondary);font-variant-numeric:tabular-nums}
-    .metrics a{display:inline-flex;align-items:baseline;border-radius:4px;transition:color .18s}
-    .metrics a:hover,.metrics a:hover b{color:var(--brand-red)}
-    .metrics b{font-size:32px;font-weight:800;color:var(--ink);margin-right:5px;line-height:1.1}
-    .metrics .m-sep{color:#D1D5DB}
+    /* ===== 首页主视觉：深墨底 + 单一海棠红重点 ===== */
+    .masthead{position:relative;overflow:hidden;color:#fff;border-bottom:2px solid #F03752;background:
+      radial-gradient(760px 420px at 88% -12%,rgba(240,55,82,.30),transparent 64%),
+      linear-gradient(160deg,#0B0C0E 0%,#101116 58%,#15161C 100%)}
+    .masthead::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;background-image:
+      linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+      background-size:52px 52px;
+      -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 38%,#000 100%);
+      mask-image:linear-gradient(90deg,transparent 0%,#000 38%,#000 100%)}
+    .masthead .mast-in{position:relative;display:grid;grid-template-columns:minmax(0,1.18fr) minmax(360px,.82fr);gap:64px;align-items:center;padding:30px 0 32px}
+    .mast-copy{min-width:0}
+    .mast-title{margin:0;line-height:0;white-space:nowrap}
+    .mast-title img{display:block;width:min(100%,420px);max-width:100%;height:auto;max-height:108px}
+    .mast-lead{margin-top:14px;max-width:540px;font-size:15.5px;line-height:1.75;color:rgba(255,255,255,.65)}
+    .mast-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+    .mast-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 24px;border-radius:999px;font-size:14px;font-weight:650;letter-spacing:.2px;transition:background .18s,border-color .18s,transform .18s}
+    .mast-btn.primary{background:#D12E47;color:#fff;box-shadow:0 6px 20px rgba(209,46,71,.24)}
+    .mast-btn.primary:hover{background:#B3243B;transform:translateY(-1px)}
+    .mast-btn.ghost{border:1px solid rgba(255,255,255,.22);color:rgba(255,255,255,.9)}
+    .mast-btn.ghost:hover{border-color:rgba(255,255,255,.42);background:rgba(255,255,255,.06)}
 
-    /* 主体：只有两块 */
-    main.wrap{padding-top:24px;padding-bottom:24px}
-    .panel{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 22px;box-shadow:var(--shadow)}
-    .panel + .panel{margin-top:16px}
-    .panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--border-light)}
-    .panel-head h2{font-size:15px;font-weight:720;display:flex;align-items:center;gap:8px;color:var(--ink)}
-    .panel-head .more{font-size:12px;white-space:nowrap}
-    .news-panel{padding:20px 24px}
-    .news-panel .panel-head h2{font-size:17px;font-weight:780}
-    .news-panel .panel-head .more{background:var(--brand-red-surface);color:#fff;padding:5px 15px;border-radius:60px;font-weight:650;transition:background .18s}
-    .news-panel .panel-head .more:hover{background:var(--brand-red-surface-hover);color:#fff}
-    .wx-panel{padding:14px 22px}
-    .wx-panel .panel-head .more{color:var(--text-secondary);font-weight:600}
-    .wx-panel .panel-head .more:hover{color:var(--brand-red)}
-    .wx-albums-inline{display:flex;align-items:center;font-size:11px;color:var(--text-tertiary);white-space:nowrap}
-    .wx-albums-inline a{color:var(--text-tertiary);font-weight:600}
-    .wx-albums-inline a:hover{color:var(--text-secondary)}
-    .wx-albums-inline .sep{color:#D1D5DB;padding:0 7px;font-weight:400;user-select:none}
-    .news-badge{display:inline-flex;align-items:center;padding:2px 9px;border-radius:60px;background:#EDF1F5;color:#475569;font-size:10.5px;font-weight:650;letter-spacing:.3px}
-    .news-hint{font-size:11px;font-weight:400;color:var(--text-tertiary)}
-    .news-prev{list-style:none;margin-top:2px}
-    .news-prev li{display:grid;grid-template-columns:124px minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--border-light)}
-    .news-prev li:last-child{border-bottom:0;padding-bottom:0}
-    .np-meta{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding-top:1px}
-    .np-meta-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;max-width:100%}
-    .np-meta time{font-size:11.5px;color:var(--text-tertiary);font-variant-numeric:tabular-nums;white-space:nowrap}
-    .np-region-inline{font-size:11.5px;color:var(--text-tertiary);white-space:nowrap}
-    .np-cat{display:inline-block;font-size:11px;font-weight:600;padding:1px 9px;border-radius:60px;white-space:nowrap}
-    .np-today{display:inline-block;font-size:10px;font-weight:650;padding:1px 7px;border-radius:60px;background:var(--brand-red-light);color:var(--brand-red-deep);white-space:nowrap}
+    .ms-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .ms-cell{display:block;min-width:0;padding:17px 20px 16px;border:1px solid rgba(255,255,255,.10);border-radius:12px;background:rgba(255,255,255,.045);transition:background .2s,border-color .2s,transform .2s}
+    .ms-cell:hover{background:rgba(255,255,255,.075);border-color:rgba(240,55,82,.52);transform:translateY(-1px)}
+    .ms-num{display:block;font-size:36px;font-weight:800;line-height:1.05;letter-spacing:-.6px;color:#fff;font-variant-numeric:tabular-nums}
+    .ms-cell.is-accent .ms-num{color:#FF7A8C}
+    .ms-label{display:block;margin-top:7px;font-size:12px;font-weight:500;color:rgba(255,255,255,.56);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .ms-sync{margin-top:10px;text-align:right;font-size:11.5px;color:rgba(255,255,255,.40);font-variant-numeric:tabular-nums}
+
+    /* ===== 主体：两栏 + 三码入口 ===== */
+    .home-main{padding-top:34px;padding-bottom:24px}
+    .home-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(350px,.9fr);gap:20px;align-items:stretch}
+    .home-panel{min-width:0;background:#fff;border:1px solid #E7E9EE;border-radius:14px;box-shadow:0 8px 28px rgba(17,24,39,.045);padding:20px 22px}
+    .hp-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:13px;border-bottom:1px solid #EEF1F4}
+    .hp-title{display:flex;align-items:center;gap:9px;min-width:0;font-size:17px;font-weight:780;letter-spacing:-.15px;color:#171B22}
+    .hp-title::before{content:"";flex:0 0 3px;width:3px;height:16px;border-radius:2px;background:#F03752}
+    .news-badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;background:#F1F3F6;color:#556070;font-size:10.5px;font-weight:650;letter-spacing:.2px;white-space:nowrap}
+    .news-date{font-size:11px;font-weight:500;color:#8A93A2;font-variant-numeric:tabular-nums;white-space:nowrap}
+    .hp-more{flex:0 0 auto;font-size:12.5px;font-weight:650;color:#B3243B;white-space:nowrap}
+    .hp-more:hover{text-decoration:underline;text-underline-offset:3px}
+
+    .news-panel{display:flex;flex-direction:column}
+    .news-prev{list-style:none;flex:1;display:flex;flex-direction:column;margin-top:2px}
+    .news-prev li{flex:1;display:grid;align-items:center;grid-template-columns:112px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid #F1F3F6}
+    .news-prev li:last-child{border-bottom:0;padding-bottom:3px}
+    .news-foot{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;margin-top:8px;padding-top:11px;border-top:1px solid #EEF1F4;font-size:11px;line-height:1.6;color:#8A93A2}
+    .news-foot a{color:#8A93A2;text-decoration:underline;text-underline-offset:2px}
+    .news-foot a:hover{color:#B3243B}
+    .np-meta{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding-top:2px;min-width:0}
+    .np-meta-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+    .np-meta time{font-size:11.5px;color:#8A93A2;font-variant-numeric:tabular-nums;white-space:nowrap}
+    .np-region-inline{font-size:11px;color:#8A93A2;white-space:nowrap}
+    .np-cat{display:inline-block;padding:1px 8px;border-radius:999px;font-size:10.5px;font-weight:650;white-space:nowrap}
     .np-law{background:#EDF1F5;color:#475569}
-    .np-standard{background:#E5F5F0;color:#1D6B5B}
     .np-accident{background:#FDECEE;color:#B42318}
+    .np-enforcement{background:#EEF2FF;color:#3B4E8A}
     .np-practice{background:#F6F4EE;color:#6B5B36}
     .np-body{min-width:0}
-    .np-title{display:block;font-size:13.5px;font-weight:650;line-height:1.5;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-    .np-title:hover{color:var(--brand-red)}
-    .np-desc{position:relative}
-    .np-sum{margin-top:3px;font-size:12.5px;color:var(--text-secondary);line-height:1.55;min-height:3.1em;padding-right:82px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-    .np-src{position:absolute;right:0;bottom:0;font-size:11px;font-weight:500;color:var(--text-tertiary);background:var(--bg-card);padding-left:8px;line-height:1.55}
-    .np-src:hover{color:var(--brand-red)}
+    .np-title{display:block;font-size:14.5px;font-weight:680;line-height:1.55;color:#171B22;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .np-title:hover{color:#B3243B}
+    .np-ext{display:inline-block;margin-left:4px;font-size:10px;font-weight:500;color:#A0A8B4}
+    .np-title:hover .np-ext{color:#B3243B}
+    .np-sum{margin-top:4px;font-size:12.5px;line-height:1.62;color:#667080;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 
-    /* 公众号（次级） */
-    .wx-qr-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 20px;margin-top:10px;padding-top:12px;border-top:1px solid var(--border-light)}
-    .wx-qr-item{display:flex;align-items:center;gap:12px}
-    .wx-qr-item img{flex:0 0 82px;width:82px;height:82px;object-fit:contain;border-radius:6px;border:1px solid var(--border-light);background:#fff}
-    .wp-body{display:flex;flex-direction:column;gap:2px;min-width:0}
-    .wp-body strong{font-size:13px;font-weight:650;color:var(--ink)}
-    .wp-body span{font-size:11.5px;color:var(--text-tertiary)}
-    .wx-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:12px}
-    .wx-item{display:flex;gap:10px;align-items:flex-start;min-width:0}
-    .wx-cover{flex:0 0 48px;width:48px;height:48px;object-fit:cover;border-radius:6px;border:1px solid var(--border-light);background:var(--border-light)}
+    /* 公众号：3 篇文章 + 单二维码，保持一栏 */
+    .wx-albums{display:flex;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:12px;color:#8A93A2;white-space:nowrap}
+    .wx-albums a{font-size:12px;font-weight:600;color:#667080}
+    .wx-albums a:hover{color:#B3243B}
+    .wx-albums .sep{color:#D9DEE6;padding:0 8px;font-weight:400;user-select:none}
+    .wx-list{list-style:none;margin-top:6px}
+    .wx-item{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #F1F3F6}
+    .wx-item:last-child{border-bottom:0}
+    .wx-cover{flex:0 0 84px;width:84px;height:56px;object-fit:cover;border-radius:8px;border:1px solid #ECEFF3;background:#F3F4F6}
     .wx-body{min-width:0;flex:1}
-    .wx-meta{font-size:11px;color:var(--text-tertiary);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .wx-title{margin-top:2px;font-size:12.5px;font-weight:600;line-height:1.5;color:var(--text-secondary);min-height:2.85em;
-      display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-    .wx-item:hover .wx-title{color:var(--brand-red)}
-    .empty{color:var(--text-tertiary);font-size:13px;padding:12px 0}
+    .wx-meta{font-size:11px;color:#8A93A2;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .wx-title{margin-top:3px;font-size:13px;font-weight:620;line-height:1.5;color:#1F2937;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .wx-item:hover .wx-title{color:#B3243B}
+    .empty{color:#8A93A2;font-size:13px;padding:16px 0}
 
-    /* 页脚 */
-    .foot{margin-top:16px;padding:0 0 22px;text-align:center;font-size:14.5px;color:var(--text-secondary);line-height:1.8}
-    .foot a{color:#374151;font-weight:600;text-decoration:underline;text-underline-offset:3px}
-    .foot a:hover{color:var(--brand-red)}
-    a:focus-visible{outline:2px solid var(--brand-red);outline-offset:2px;border-radius:6px}
+    .home-main .foot{margin-top:16px}
+    a:focus-visible{outline:2px solid #F03752;outline-offset:3px;border-radius:6px}
 
-    @media(max-width:960px){
-      .wx-list{grid-template-columns:minmax(0,1fr);gap:14px}
+    @media(max-width:1040px){
+      .masthead .mast-in{grid-template-columns:minmax(0,1fr);gap:24px;padding:26px 0 28px}
+      .mast-lead{max-width:620px}
+      .mast-side{max-width:560px}
+      .ms-sync{text-align:left}
+      .home-grid{grid-template-columns:minmax(0,1fr)}
+      .home-panel{padding:18px 20px}
     }
     @media(max-width:640px){
-      .wrap{padding:0 18px}
-      .topbar-in{min-height:56px;padding:8px 18px;flex-wrap:wrap;gap:6px 16px}
-      .brand{font-size:16px}
-      .nav a{font-size:13.5px}
-      .nav .sep{padding:0 8px}
-      .hero-in{padding:22px 18px 20px}
-      .metrics{gap:8px 16px;font-size:14px}
-      .metrics b{font-size:25px;margin-right:4px}
-      .metrics .m-sep{display:none}
-      .foot{font-size:13.5px}
-      .panel{padding:16px}
-      .panel-head{flex-wrap:wrap;gap:6px 12px}
-      .news-hint{display:none}
-      .news-prev li{grid-template-columns:minmax(0,1fr);gap:4px;padding:8px 0}
-      .np-meta{flex-direction:row;align-items:center;gap:8px;flex-wrap:wrap}
-      .np-meta-row{gap:8px}
-      .np-title{white-space:normal}
-      .np-sum{min-height:0;padding-right:0;-webkit-line-clamp:2}
-      .np-src{position:static;display:block;text-align:right;padding-left:0;margin-top:2px}
+      .masthead .mast-in{gap:18px;padding:20px 0 22px}
+      .masthead .wrap{padding-left:18px;padding-right:18px}
+      .mast-title img{width:100%;max-width:225px;max-height:none}
+      .mast-lead{margin-top:11px;font-size:14px;line-height:1.7}
+      .mast-cta{margin-top:18px;gap:9px}
+      .mast-btn{height:42px;padding:0 18px;font-size:13.5px}
+      .ms-grid{gap:8px}
+      .ms-cell{padding:13px 14px 12px;border-radius:10px}
+      .ms-num{font-size:29px}
+      .ms-label{font-size:11px;margin-top:5px}
+      .ms-sync{margin-top:8px}
+      .home-main{padding-top:20px;padding-bottom:18px}
+      .home-grid{gap:14px}
+      .home-panel{padding:16px;border-radius:12px}
+      .hp-head{flex-wrap:wrap;gap:6px 10px;padding-bottom:11px}
+      .hp-title{font-size:16px}
+      .news-date{display:none}
+      .news-prev{flex:none}
+      .news-prev li{flex:none;align-items:start;grid-template-columns:minmax(0,1fr);gap:5px;padding:12px 0}
+      .np-meta{flex-direction:row;align-items:center;gap:8px;padding-top:0}
+      .np-meta-row{gap:6px}
+      .np-title{font-size:13.5px;white-space:normal;line-height:1.5}
+      .np-sum{-webkit-line-clamp:2;font-size:12px}
+      .wx-item{gap:10px;padding:10px 0}
+      .wx-cover{flex-basis:76px;width:76px;height:52px}
+      .wx-title{font-size:12.5px}
     }
     @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
   </style>
@@ -171,59 +178,60 @@
   </div>
 </header>
 
-<section class="hero">
-  <div class="wrap hero-in">
-    <div class="metrics">
-      <a href="/sheen-toolbox/portal/laws/"><b id="stLaws">303</b>条法规标准</a><span class="m-sep">·</span>
-      <a href="/sheen-toolbox/portal/accidents/"><b id="stAcc">12</b>份事故案例</a><span class="m-sep">·</span>
-      <a href="/sheen-toolbox/"><b id="stTools">67</b>款工具</a><span class="m-sep">·</span>
-      <a href="/sheen-toolbox/portal/laws/?st=%E5%8D%B3%E5%B0%86%E5%AE%9E%E6%96%BD"><b id="stSoonN">6</b> 项待生效</a><span class="m-sep">·</span>
-      <span>数据更新至 <span id="stSync">2027-01-02</span></span>
+<section class="masthead">
+  <div class="wrap mast-in">
+    <div class="mast-copy">
+      <h1 class="mast-title"><img src="/sheen-toolbox/assets/fonts/sheen-slogan-hand.png" alt="海棠无香，行动有据" width="2048" height="342" loading="eager" decoding="async"></h1>
+      <p class="mast-lead">法规可溯源 · 案例可参考 · 工具可直接用</p>
+      <div class="mast-cta">
+        <a class="mast-btn primary" href="/sheen-toolbox/portal/laws/">浏览法规标准</a>
+        <a class="mast-btn ghost" href="/sheen-toolbox/">打开工具箱</a>
+      </div>
+    </div>
+    <div class="mast-side">
+      <div class="ms-grid">
+        <a class="ms-cell" href="/sheen-toolbox/portal/laws/"><span class="ms-num" id="stLaws">303</span><span class="ms-label">条法规标准</span></a>
+        <a class="ms-cell" href="/sheen-toolbox/portal/accidents/"><span class="ms-num" id="stAcc">16</span><span class="ms-label">份事故案例</span></a>
+        <a class="ms-cell" href="/sheen-toolbox/"><span class="ms-num" id="stTools">67</span><span class="ms-label">款在线工具</span></a>
+        <a class="ms-cell is-accent" href="/sheen-toolbox/portal/laws/?st=%E5%8D%B3%E5%B0%86%E5%AE%9E%E6%96%BD"><span class="ms-num" id="stSoonN">6</span><span class="ms-label">项待生效</span></a>
+      </div>
+      <div class="ms-sync">数据更新至 <span id="stSync">2027-01-02</span></div>
     </div>
   </div>
 </section>
 
-<main class="wrap">
-  <section class="panel news-panel" aria-labelledby="newsTitle">
-    <div class="panel-head">
-      <h2 id="newsTitle">合规动态 <span class="news-badge">每日合规速递</span><span class="news-hint">｜ AI 辅助梳理，点击查看官方原文</span></h2>
-      <a class="more" href="/sheen-toolbox/portal/news/">查看全部 →</a>
-    </div>
-    <ul class="news-prev" id="newsList">
-      <li><div class="np-meta"><div class="np-meta-row"><time>2027-01-01</time></div><div class="np-meta-row"><span class="np-cat np-law">法规动态</span></div></div><div class="np-body"><a class="np-title" href="https://www.gov.cn/zhengce/content/202612/content_7088989.htm" target="_blank" rel="noopener" title="《生产安全事故隐患排查治理条例》今起施行">《生产安全事故隐患排查治理条例》今起施行</a><div class="np-desc"><p class="np-sum">6章60条落地，全员排查责任与重大隐患倒查机制正式生效</p><a class="np-src" href="https://www.gov.cn/zhengce/content/202612/content_7088989.htm" target="_blank" rel="noopener">官方原文 ↗</a></div></div></li>
-      <li><div class="np-meta"><div class="np-meta-row"><time>2027-01-01</time><span class="np-region-inline">· 英国</span></div><div class="np-meta-row"><span class="np-cat np-law">法规动态</span></div></div><div class="np-body"><a class="np-title" href="https://www.gov.uk/government/news/historic-day-in-fight-against-harms-of-smoking" target="_blank" rel="noopener" title="英国《烟草与电子烟法案》世代禁烟销售条款生效">英国《烟草与电子烟法案》世代禁烟销售条款生效</a><div class="np-desc"><p class="np-sum">英国禁止向2009年及以后出生者售烟，成年人代购亦属违法</p><a class="np-src" href="https://www.gov.uk/government/news/historic-day-in-fight-against-harms-of-smoking" target="_blank" rel="noopener">官方原文 ↗</a></div></div></li>
-      <li><div class="np-meta"><div class="np-meta-row"><time>2027-01-01</time></div><div class="np-meta-row"><span class="np-cat np-standard">标准动态</span></div></div><div class="np-body"><a class="np-title" href="https://www.samr.gov.cn/xw/zj/art/2026/art_58a71e1568d34417936a13ee4153e601.html" target="_blank" rel="noopener" title="55 项强制性国标、133 项推荐性国标今起实施">55 项强制性国标、133 项推荐性国标今起实施</a><div class="np-desc"><p class="np-sum">188项国标今日实施，建材燃烧、金属梯平台、车门把手等强制性要求更新</p><a class="np-src" href="https://www.samr.gov.cn/xw/zj/art/2026/art_58a71e1568d34417936a13ee4153e601.html" target="_blank" rel="noopener">官方原文 ↗</a></div></div></li>
-      <li><div class="np-meta"><div class="np-meta-row"><time>2027-01-01</time></div><div class="np-meta-row"><span class="np-cat np-standard">标准动态</span></div></div><div class="np-body"><a class="np-title" href="https://www.mem.gov.cn/xw/yjglbgzdt/202601/t20260123_592765.shtml" target="_blank" rel="noopener" title="GB 15499—2025《生产安全事故伤害损失工作日判定》今起实施">GB 15499—2025《生产安全事故伤害损失工作日判定》今起实施</a><div class="np-desc"><p class="np-sum">伤害损失工作日判定由推荐性转为强制性，轻伤重伤判定更细化</p><a class="np-src" href="https://www.mem.gov.cn/xw/yjglbgzdt/202601/t20260123_592765.shtml" target="_blank" rel="noopener">官方原文 ↗</a></div></div></li>
-      <li><div class="np-meta"><div class="np-meta-row"><time>2027-01-01</time></div><div class="np-meta-row"><span class="np-cat np-practice">实务问答</span></div></div><div class="np-body"><a class="np-title" href="https://www.mem.gov.cn/xw/yjglbgzdt/202701/t20270101_744602.shtml" target="_blank" rel="noopener" title="国务院安委办等三部门调度元旦假期安全防范工作">国务院安委办等三部门调度元旦假期安全防范工作</a><div class="np-desc"><p class="np-sum">多部门联合部署重点行业排查整治与人群密集场所管控</p><a class="np-src" href="https://www.mem.gov.cn/xw/yjglbgzdt/202701/t20270101_744602.shtml" target="_blank" rel="noopener">官方原文 ↗</a></div></div></li>
-    </ul>
-  </section>
+<main class="wrap home-main">
+  <div class="home-grid">
+    <section class="home-panel news-panel" aria-labelledby="newsTitle">
+      <div class="hp-head">
+        <h2 id="newsTitle" class="hp-title">合规动态 <span class="news-badge">AI 每日整理</span><span class="news-date">· <span id="newsDate">2027-01-02</span></span></h2>
+        <a class="hp-more" href="/sheen-toolbox/portal/news/">查看全部 →</a>
+      </div>
+      <ul class="news-prev" id="newsList">
+      <li><div class="np-meta"><div class="np-meta-row"><time>2027-01-01</time></div><div class="np-meta-row"><span class="np-cat np-law">法规标准</span></div></div><div class="np-body"><a class="np-title" href="https://www.gov.cn/zhengce/content/202612/content_7088989.htm" target="_blank" rel="noopener" title="《生产安全事故隐患排查治理条例》2027-01-01 起施行">《生产安全事故隐患排查治理条例》2027-01-01 起施行<span class="np-ext" aria-hidden="true">↗</span></a><p class="np-sum">6章60条落地，全员排查责任与重大隐患倒查机制正式生效</p></div></li>
+      <li><div class="np-meta"><div class="np-meta-row"><time>2027-01-01</time><span class="np-region-inline">· 英国</span></div><div class="np-meta-row"><span class="np-cat np-law">法规标准</span></div></div><div class="np-body"><a class="np-title" href="https://www.gov.uk/government/news/historic-day-in-fight-against-harms-of-smoking" target="_blank" rel="noopener" title="英国《烟草与电子烟法案》世代禁烟销售条款生效">英国《烟草与电子烟法案》世代禁烟销售条款生效<span class="np-ext" aria-hidden="true">↗</span></a><p class="np-sum">英国禁止向2009年及以后出生者售烟，成年人代购亦属违法</p></div></li>
+      <li><div class="np-meta"><div class="np-meta-row"><time>2027-01-01</time></div><div class="np-meta-row"><span class="np-cat np-enforcement">监管动态</span></div></div><div class="np-body"><a class="np-title" href="https://www.mem.gov.cn/xw/yjglbgzdt/202701/t20270101_744602.shtml" target="_blank" rel="noopener" title="国务院安委办等三部门调度元旦假期安全防范工作">国务院安委办等三部门调度元旦假期安全防范工作<span class="np-ext" aria-hidden="true">↗</span></a><p class="np-sum">多部门联合部署重点行业排查整治与人群密集场所管控</p></div></li>
+      </ul>
+      <div class="news-foot"><span>AI 汇总，仅作线索；法规与事故以官方原文为准。</span><span>共 <span id="newsTotal">39</span> 条</span></div>
+    </section>
 
-  <section class="panel wx-panel">
-    <div class="panel-head">
-      <a class="more" href="https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzUyNTgyMzc0OA==&amp;action=getalbum&amp;album_id=4657970244890918914#wechat_redirect" target="_blank" rel="noopener">进入公众号合集 →</a>
-      <nav class="wx-albums-inline" aria-label="公众号合集">
+    <section class="home-panel wx-panel" aria-labelledby="wxTitle">
+      <div class="hp-head">
+        <h2 id="wxTitle" class="hp-title">SHEEN 环境健康安全 公众号</h2>
+      </div>
+      <nav class="wx-albums" aria-label="公众号合集">
         <a href="https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzUyNTgyMzc0OA==&amp;action=getalbum&amp;album_id=4657970244890918914#wechat_redirect" target="_blank" rel="noopener">视角</a><span class="sep" aria-hidden="true">·</span>
         <a href="https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzUyNTgyMzc0OA==&amp;action=getalbum&amp;album_id=4543295221698396164#wechat_redirect" target="_blank" rel="noopener">工具箱</a><span class="sep" aria-hidden="true">·</span>
         <a href="https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzUyNTgyMzc0OA==&amp;action=getalbum&amp;album_id=4182556833858453517#wechat_redirect" target="_blank" rel="noopener">合规</a><span class="sep" aria-hidden="true">·</span>
         <a href="https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzUyNTgyMzc0OA==&amp;action=getalbum&amp;album_id=4070179784666382355#wechat_redirect" target="_blank" rel="noopener">问答</a>
       </nav>
-    </div>
-    <div class="wx-list" id="wxList"></div>
-    <div class="wx-qr-row" aria-label="扫码关注与加入社区">
-      <div class="wx-qr-item">
-        <img src="/sheen-toolbox/assets/qrcode-mp.jpg" alt="SHEEN 环境健康安全公众号" loading="lazy" decoding="async">
-        <div class="wp-body"><strong>关注公众号</strong><span>SHEEN 环境健康安全</span></div>
-      </div>
-      <div class="wx-qr-item">
-        <img src="/sheen-toolbox/assets/qrcode-xingqiu.jpg" alt="微信扫码加入 SHEEN 星球" loading="lazy" decoding="async">
-        <div class="wp-body"><strong>微信扫码加入星球</strong><span>SHEEN 合规交流社区</span></div>
-      </div>
-      <div class="wx-qr-item">
-        <img src="/sheen-toolbox/assets/qrcode-ima.jpg" alt="扫码订阅 SHEEN IMA 知识库" loading="lazy" decoding="async">
-        <div class="wp-body"><strong>扫码订阅 IMA 知识库</strong><span>法规标准 · 实时同步</span></div>
-      </div>
-    </div>
-  </section>
+      <ul class="wx-list" id="wxList">
+        <li><a class="wx-item" href="https://mp.weixin.qq.com/s?__biz=MzUyNTgyMzc0OA==&amp;mid=2247487889&amp;idx=1&amp;sn=77641422ab3bd911e6d93be29d04c2b2&amp;chksm=fa196bfacd6ee2ec12bfa88e8eda025875f44146c057b96dbc786566ebe7821b477037aa92ea#rd" target="_blank" rel="noopener" title="可燃气体报警装置应如何选型？"><img class="wx-cover" src="/sheen-toolbox/portal/data/wx-covers/4070179784666382355_2247487889_1.jpg" alt="" width="84" height="56" loading="lazy" decoding="async"><div class="wx-body"><div class="wx-meta">2026-12-06 · 问答</div><div class="wx-title">可燃气体报警装置应如何选型？</div></div></a></li>
+        <li><a class="wx-item" href="https://mp.weixin.qq.com/s?__biz=MzUyNTgyMzc0OA==&amp;mid=2247487858&amp;idx=1&amp;sn=65cc8d30ed20c58a220aa34f4e99650b&amp;chksm=fa196b19cd6ee20f1db8899db5c67b3368d8e7b85982c0de6109f782455ca539bf0057728a84#rd" target="_blank" rel="noopener" title="微型消防站的定位是什么？仅配一个微型消防“柜”合规吗？"><img class="wx-cover" src="/sheen-toolbox/portal/data/wx-covers/4070179784666382355_2247487858_1.jpg" alt="" width="84" height="56" loading="lazy" decoding="async"><div class="wx-body"><div class="wx-meta">2026-11-28 · 问答</div><div class="wx-title">微型消防站的定位是什么？仅配一个微型消防“柜”合规吗？</div></div></a></li>
+        <li><a class="wx-item" href="https://mp.weixin.qq.com/s?__biz=MzUyNTgyMzc0OA==&amp;mid=2247487830&amp;idx=1&amp;sn=fdab2b99957a3016672b079bf8f43559&amp;chksm=fa196b3dcd6ee22bd0cb498feb75c2ead483ae94677c034a327299c7857f52e63c01410ac929#rd" target="_blank" rel="noopener" title="灭火毯和防火毯（焊接毯）的区别是什么？你的工作现场有没有被混用？"><img class="wx-cover" src="/sheen-toolbox/portal/data/wx-covers/4070179784666382355_2247487830_1.jpg" alt="" width="84" height="56" loading="lazy" decoding="async"><div class="wx-body"><div class="wx-meta">2026-11-08 · 问答</div><div class="wx-title">灭火毯和防火毯（焊接毯）的区别是什么？你的工作现场有没有被混用？</div></div></a></li>
+      </ul>
+    </section>
+  </div>
 
   <footer class="foot">
     <p>法律法规与标准以官方现行文本为准 · 事故调查报告为调查案例，非合规依据 · <a href="/sheen-toolbox/portal/about/">关于与数据来源 →</a></p>
@@ -234,40 +242,26 @@
 (function(){
   function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
   function set(id,v){var e=document.getElementById(id);if(e&&v!=null)e.textContent=v;}
-  function parseCSV(txt){
-    txt=txt.replace(/^\uFEFF/,'');var rows=[],row=[],cur='',q=false;
-    for(var i=0;i<txt.length;i++){
-      var ch=txt.charAt(i);
-      if(q){ if(ch==='"'){if(txt.charAt(i+1)==='"'){cur+='"';i++;}else q=false;} else cur+=ch; }
-      else { if(ch==='"')q=true; else if(ch===','){row.push(cur);cur='';} else if(ch==='\r'){} else if(ch==='\n'){row.push(cur);rows.push(row);row=[];cur='';} else cur+=ch; }
+  function newsCat(n){
+    var c=n.category||'';
+    if(c==='法规动态'||c==='标准动态')c='法规标准';
+    if(c==='实务问答')c='实务解读';
+    if(['法规标准','事故警示','监管动态','实务解读'].indexOf(c)<0){
+      c=n.kind==='accident'?'事故警示':(n.kind==='practice'?'实务解读':'法规标准');
     }
-    if(cur.length||row.length){row.push(cur);rows.push(row);}
-    return rows;
+    return c;
   }
-  function toObjects(txt){
-    var lines=parseCSV(txt); if(!lines.length)return [];
-    var head=lines.shift().map(function(x){return x.trim();});
-    return lines.filter(function(r){return r.length>1&&r.some(function(x){return x.trim();});})
-      .map(function(r){var o={};head.forEach(function(h,i){o[h]=(r[i]||'').trim();});return o;});
-  }
-  function newsKind(k){return (k==='law'||k==='standard'||k==='accident'||k==='practice')?k:'law';}
-  function todayCN(){
-    try{return new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}
-    catch(e){return new Date().toISOString().slice(0,10);}
-  }
+  function newsClass(c){return c==='事故警示'?'accident':(c==='监管动态'?'enforcement':(c==='实务解读'?'practice':'law'));}
   function newsHTML(list){
-    var today=todayCN();
     return list.map(function(n){
       var attrs=/^https?:\/\//i.test(n.url||'')?' target="_blank" rel="noopener"':'';
       var reg=(n.region && n.region!=='中国')?'<span class="np-region-inline">· '+esc(n.region)+'</span>':'';
-      var todayFlag=(n.date===today && /今起(施行|实施|生效)|今日(施行|实施|生效)/.test(n.title||''))?'<span class="np-today">今日生效</span>':'';
-      var href=esc(n.url||'');
+      var c=newsCat(n), href=esc(n.url||'');
       return '<li>'+
         '<div class="np-meta"><div class="np-meta-row"><time>'+esc(n.date||'')+'</time>'+reg+'</div>'+
-        '<div class="np-meta-row"><span class="np-cat np-'+newsKind(n.kind)+'">'+esc(n.category||'动态')+'</span>'+todayFlag+'</div></div>'+
-        '<div class="np-body"><a class="np-title" href="'+href+'"'+attrs+' title="'+esc(n.title||'')+'">'+esc(n.title||'')+'</a>'+
-        '<div class="np-desc"><p class="np-sum">'+esc(n.takeaway||n.summary||'')+'</p>'+
-        '<a class="np-src" href="'+href+'"'+attrs+'>官方原文 ↗</a></div></div></li>';
+        '<div class="np-meta-row"><span class="np-cat np-'+newsClass(c)+'">'+esc(c)+'</span></div></div>'+
+        '<div class="np-body"><a class="np-title" href="'+href+'"'+attrs+' title="'+esc(n.title||'')+'">'+esc(n.title||'')+'<span class="np-ext" aria-hidden="true">↗</span></a>'+
+        '<p class="np-sum">'+esc(n.takeaway||n.summary||'')+'</p></div></li>';
     }).join('');
   }
   function pickNews(items){
@@ -283,13 +277,17 @@
       if(!intl && r!=='中国')intl=ordered[i];
       if(cn&&intl)break;
     }
-    var picked=[];
-    if(cn)picked.push(cn);
-    if(intl)picked.push(intl);
-    for(var j=0;j<ordered.length&&picked.length<5;j++){
-      if(picked.indexOf(ordered[j])<0)picked.push(ordered[j]);
+    var picked=[], cats={};
+    function add(x){if(x&&picked.indexOf(x)<0){picked.push(x);cats[newsCat(x)]=1;}}
+    add(cn); add(intl);
+    for(var j=0;j<ordered.length&&picked.length<3;j++){
+      var c=newsCat(ordered[j]);
+      if(!cats[c])add(ordered[j]);
     }
-    return picked.sort(function(a,b){return String(b.date||'').localeCompare(String(a.date||''));}).slice(0,5);
+    for(var k=0;k<ordered.length&&picked.length<3;k++){
+      if(picked.indexOf(ordered[k])<0)picked.push(ordered[k]);
+    }
+    return picked.sort(function(a,b){return String(b.date||'').localeCompare(String(a.date||''));}).slice(0,3);
   }
   fetch('data/summary.json',{cache:'no-cache'})
     .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
@@ -306,24 +304,8 @@
       var items=d.items.filter(function(n){return n&&n.title&&n.url;});
       var box=document.getElementById('newsList');
       if(box&&items.length)box.innerHTML=newsHTML(pickNews(items));
-    })
-    .catch(function(){});
-  fetch('data/wechat-articles.csv',{cache:'no-cache'})
-    .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text();})
-    .then(function(t){
-      var list=toObjects(t).filter(function(r){return r['标题']&&r['原文链接'];})
-        .sort(function(a,b){return (b['发布日期']||'').localeCompare(a['发布日期']||'');});
-      var box=document.getElementById('wxList');
-      if(!box||!list.length)return;
-      box.innerHTML=list.slice(0,3).map(function(r){
-        var cov=r['封面图']||'', title=r['标题']||'';
-        var cat=(r['合集名称']||'').split(/\s*[|/／]\s*/)[0].trim();
-        var meta=(r['发布日期']||'')+(cat?' · '+cat:'');
-        return '<a class="wx-item" href="'+esc(r['原文链接'])+'" target="_blank" rel="noopener" title="'+esc(title)+'">'+
-          (cov?'<img class="wx-cover" src="'+esc(cov)+'" alt="" loading="lazy">':'')+
-          '<div class="wx-body"><div class="wx-meta">'+esc(meta)+'</div>'+
-          '<div class="wx-title">'+esc(title)+'</div></div></a>';
-      }).join('');
+      set('newsDate',d.updatedAt||(items[0]&&items[0].date)||'');
+      set('newsTotal',items.length);
     })
     .catch(function(){});
 })();
