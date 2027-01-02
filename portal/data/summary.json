@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-31",
+ "updatedAt": "2027-01-02",
  "total": 365,
  "laws": 82,
  "standards": 221,
@@ -13,42 +13,42 @@
    "name": "尾矿库安全监督管理规定",
    "type": "法律法规",
    "effective": "2027-04-01",
-   "daysLeft": 91
+   "daysLeft": 89
   },
   {
    "no": "AQ3068",
    "name": "AQ 3068—2026 海洋石油天然气开采建设项目安全预评价导则",
    "type": "标准",
    "effective": "2027-07-01",
-   "daysLeft": 182
+   "daysLeft": 180
   },
   {
    "no": "AQ3069",
    "name": "AQ 3069—2026 陆上石油天然气开采建设项目（地面工程）安全设施设计导则",
    "type": "标准",
    "effective": "2027-07-01",
-   "daysLeft": 182
+   "daysLeft": 180
   },
   {
    "no": "AQ3070",
    "name": "AQ 3070—2026 陆上石油天然气开采建设项目（地下储气库）安全设施设计导则",
    "type": "标准",
    "effective": "2027-07-01",
-   "daysLeft": 182
+   "daysLeft": 180
   },
   {
    "no": "AQ3071",
    "name": "AQ 3071—2026 陆上石油天然气开采建设项目（天然气处理厂）安全设施设计导则",
    "type": "标准",
    "effective": "2027-07-01",
-   "daysLeft": 182
+   "daysLeft": 180
   },
   {
    "no": "AQ8006",
    "name": "AQ 8006—2026 安全生产检测检验机构能力的通用要求",
    "type": "标准",
    "effective": "2027-07-01",
-   "daysLeft": 182
+   "daysLeft": 180
   }
  ],
  "accidentSources": {
@@ -87,15 +87,6 @@
    "href": "http://dgsafety.dg.gov.cn/ztzl/aqsczdlyxxgkzl/scaqsgdcbg/content/post_4627583.html",
    "external": true,
    "notEffective": false
-  },
-  {
-   "date": "2026-12-29",
-   "type": "标准",
-   "kind": "standard",
-   "name": "AQ 3068—2026 海洋石油天然气开采建设项目安全预评价导则",
-   "href": "https://www.mem.gov.cn/gk/zfxxgkpt/fdzdgknr/202612/t20261229_744247.shtml",
-   "external": true,
-   "notEffective": true
   }
  ]
 }
