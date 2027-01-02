@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>事故案例 · SHEEN 环境健康安全</title>
-<meta name="description" content="应急管理部（MEM）、地方应急管理局（LOCAL）与美国 CSB 公开事故调查报告索引；均为调查案例，非合规依据。">
+<meta name="description" content="中国应急管理部（MEM）、地方应急管理局（LOCAL）、美国 CSB/OSHA、英国 HSE、澳大利亚 SafeWork SA 等公开事故调查与执法案例索引；均为调查案例，非合规依据。">
 <link rel="canonical" href="https://lwsheen.pages.dev/accidents/">
 <link rel="icon" href="/sheen-toolbox/favicon.ico" type="image/x-icon">
 <link rel="stylesheet" href="/sheen-toolbox/common.css">
@@ -75,7 +75,7 @@
 
 <main class="app-container">
   <h1 class="page-title">事故调查报告分享 <i class="fa-solid fa-file-lines"></i></h1>
-  <p class="page-subtitle">应急管理部（MEM）· 地方应急管理局（LOCAL）· 美国 CSB 公开调查报告索引</p>
+  <p class="page-subtitle">中国 MEM / LOCAL · 美国 CSB / OSHA · 英国 HSE · 澳大利亚 SafeWork SA 公开事故调查与执法案例索引</p>
 
   <div class="ac-summary" id="acSummary"></div>
 
@@ -97,7 +97,7 @@
   <div id="acPager"></div>
 
   <div class="ac-note">
-    <i class="fa-solid fa-circle-info"></i> 事故调查报告（MEM / LOCAL / CSB）均为<strong>调查案例与安全建议，不是法规，不可直接作为合规依据</strong>；CSB 报告含安全建议，仅作技术参考。地方报告依法应保密、隐藏个人信息或商业秘密的部分不抓、不存。数据与法规清单同源（同步日期 <span id="acSync">—</span>），以官方发布原文为准。
+    <i class="fa-solid fa-circle-info"></i> 事故调查报告与执法案例（MEM / LOCAL / CSB / OSHA / HSE / SafeWork SA 等）均为<strong>调查案例、执法信息与安全警示，不是法规，不可直接作为合规依据</strong>；CSB 报告含安全建议，仅作技术参考。地方报告及境外通报依法应保密、隐藏个人信息或商业秘密的部分不抓、不存。数据与法规清单同源（同步日期 <span id="acSync">—</span>），以官方发布原文为准。
   </div>
 </main>
 
@@ -125,12 +125,20 @@
     return lines.filter(function(r){return r.length>1&&r.some(function(x){return x.trim();});})
       .map(function(r){var o={};head.forEach(function(h,i){o[h]=(r[i]||'').trim();});return o;});
   }
+  var SRC_LABELS={MEM:'MEM 中国',LOCAL:'LOCAL 中国',CSB:'CSB 美国',OSHA:'OSHA 美国',HSE:'HSE 英国',SWA:'SafeWork SA',OTHER:'其他'};
+  var SRC_ORDER=['MEM','LOCAL','CSB','OSHA','HSE','SWA','OTHER'];
+  function srcLabel(s){return SRC_LABELS[s]||s;}
   function srcOf(r){
-    var p=r['ima路径']||'';
-    if(p.indexOf('CSB')>=0||(r['发布机构']||'').toUpperCase().indexOf('CSB')>=0)return 'CSB';
+    var p=r['ima路径']||'', org=r['发布机构']||'';
+    var m=p.match(/事故调查报告\/([A-Za-z0-9]+)_/);
+    if(m){var c=m[1].toUpperCase(); return SRC_LABELS[c]?c:'OTHER';}
+    if(/CSB/i.test(org))return 'CSB';
+    if(/OSHA/i.test(org))return 'OSHA';
+    if(/HSE/i.test(org))return 'HSE';
+    if(/SafeWork/i.test(org))return 'SWA';
     if(p.indexOf('LOCAL')>=0)return 'LOCAL';
-    if(p.indexOf('MEM')>=0||(r['发布机构']||'').indexOf('应急管理部')>=0)return 'MEM';
-    return '其他';
+    if(p.indexOf('MEM')>=0||org.indexOf('应急管理部')>=0)return 'MEM';
+    return 'OTHER';
   }
   var LEVELS=['特别重大','重大','较大','一般','未分级'];
   var LEVEL_RANK={'特别重大':5,'重大':4,'较大':3,'一般':2,'未分级':1};
@@ -148,13 +156,15 @@
   }
   function renderFilters(){
     var srcBox=document.getElementById('acSources'); srcBox.innerHTML='';
-    var srcs=['全部','MEM','LOCAL','CSB'];
     var m={}; DATA_ALL.forEach(function(r){var s=srcOf(r);m[s]=(m[s]||0)+1;});
+    var srcs=['全部'].concat(SRC_ORDER.filter(function(s){return m[s];}));
+    Object.keys(m).forEach(function(s){if(SRC_ORDER.indexOf(s)<0&&srcs.indexOf(s)<0)srcs.push(s);});
     srcs.forEach(function(v){
       var n=v==='全部'?DATA_ALL.length:(m[v]||0);
+      var label=v==='全部'?'全部':srcLabel(v);
       var dis=(n===0&&state.src!==v&&v!=='全部');
       if(n===0&&v!=='全部'&&state.src!==v)return;
-      srcBox.appendChild(chip(v+' '+n, (state.src||'全部')===v, function(){ state.src=(v==='全部'?'':v); state.page=1; renderFilters(); apply(true); }, dis));
+      srcBox.appendChild(chip(label+' '+n, (state.src||'全部')===v, function(){ state.src=(v==='全部'?'':v); state.page=1; renderFilters(); apply(true); }, dis));
     });
     var typeBox=document.getElementById('acTypes'); typeBox.innerHTML='';
     var mt={}; DATA_ALL.forEach(function(r){var t=r['报告类型']||'未标注';mt[t]=(mt[t]||0)+1;});
@@ -219,7 +229,7 @@
         return '<article class="ac-card">'+
           '<div class="ac-top"><span class="ac-badge ac-badge-case" title="非法规 · 调查案例">调查案例</span>'+
           (isCSB?'<span class="ac-badge ac-badge-csb">含安全建议，非合规依据</span>':'')+
-          '<span class="ac-src">'+esc(s)+'</span>'+
+          '<span class="ac-src">'+esc(srcLabel(s))+'</span>'+
           (r['事故等级或来源']?'<span class="ac-src">'+esc(r['事故等级或来源'])+'</span>':'')+'</div>'+
           '<div class="ac-title">'+link+'</div>'+
           '<div class="ac-meta">'+
@@ -286,12 +296,11 @@
     .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text();})
     .then(function(t){
       DATA_ALL=toObjects(t).filter(function(r){return r['资料大类']==='事故调查报告';});
-      var sum={MEM:0,LOCAL:0,CSB:0};DATA_ALL.forEach(function(r){var s=srcOf(r);if(sum[s]!=null)sum[s]++;});
-      document.getElementById('acSummary').innerHTML=
-        '<span class="ac-stat">调查报告<b>'+DATA_ALL.length+'</b></span>'+
-        '<span class="ac-stat">MEM<b>'+sum.MEM+'</b></span>'+
-        '<span class="ac-stat">LOCAL<b>'+sum.LOCAL+'</b></span>'+
-        '<span class="ac-stat">CSB<b>'+sum.CSB+'</b></span>';
+      var sum={};DATA_ALL.forEach(function(r){var s=srcOf(r);sum[s]=(sum[s]||0)+1;});
+      var sumHtml='<span class="ac-stat">案例总数<b>'+DATA_ALL.length+'</b></span>';
+      SRC_ORDER.forEach(function(s){if(sum[s])sumHtml+='<span class="ac-stat">'+srcLabel(s)+'<b>'+sum[s]+'</b></span>';});
+      Object.keys(sum).forEach(function(s){if(SRC_ORDER.indexOf(s)<0)sumHtml+='<span class="ac-stat">'+esc(s)+'<b>'+sum[s]+'</b></span>';});
+      document.getElementById('acSummary').innerHTML=sumHtml;
       readUrl(); document.getElementById('acQ').value=state.q; document.getElementById('acSort').value=state.sort;
       renderFilters(); render();
     })
