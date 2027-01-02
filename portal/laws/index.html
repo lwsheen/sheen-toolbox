@@ -265,8 +265,10 @@ var _hmt = _hmt || [];
   .rs-d-sec h4{margin:0 0 10px;font-size:13px;font-weight:650;color:var(--text-secondary)}
   .rs-d-tools{display:flex;gap:6px;flex-wrap:wrap}
   .rs-d-empty{font-size:12.5px;color:var(--text-tertiary)}
-  .rs-d-cta{display:flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px;margin-top:22px;border-radius:8px;background:var(--brand-red);color:#fff;font-size:14px;font-weight:650;text-decoration:none;transition:background .15s}
-  .rs-d-cta:hover{background:#C8253E;color:#fff}
+  .rs-d-cta{display:flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;margin-top:22px;border-radius:8px;background:#fff;border:1px solid var(--border);color:var(--text-secondary);font-size:13px;font-weight:600;text-decoration:none;transition:border-color .15s,color .15s,background .15s}
+  .rs-d-cta:hover{border-color:var(--brand-red);color:var(--brand-red);background:#FFF8F9}
+  .rs-d-no-full{margin-top:14px;padding:11px 14px;border-radius:8px;background:#FFF8F9;border:1px solid #F3D9DD;font-size:12.5px;line-height:1.6;color:#9B3446}
+  .rs-full-tag{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:4px;background:#ECFDF3;color:#166534;font-size:10.5px;font-weight:650;vertical-align:1px}
   .rs-d-disclaimer{margin-top:14px;font-size:11.5px;line-height:1.7;color:var(--text-tertiary)}
   .rs-d-fold{border:1px solid var(--border);border-radius:10px;background:#fff;margin-top:12px;overflow:hidden}
   .rs-d-fold>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;cursor:pointer;font-size:13.5px;font-weight:650;color:var(--text-primary);list-style:none;background:#FFF8F9}
@@ -761,7 +763,8 @@ var _hmt = _hmt || [];
       }).join('');
       var ext = extLinkHtml(r);
       var toolsHtml = (tools || ext) ? '<div class="rs-tools">' + tools + ext + '</div>' : '';
-      var nameHtml = '<button type="button" class="rs-name-link" data-row="' + i + '" title="站内查看详情">' + hl(r['名称']) + '</button>';
+      var nameHtml = '<button type="button" class="rs-name-link" data-row="' + i + '" title="站内查看详情">' + hl(r['名称']) + '</button>'
+        + (FULLTEXT.laws[r['名称']] ? '<span class="rs-full-tag">站内全文</span>' : '');
       h += '<tr data-row="' + i + '">'
         + '<td class="rs-name-cell">' + nameHtml + badges + (sub ? '<div class="rs-sub">' + esc(sub) + '</div>' : '') + '</td>'
         + '<td class="rs-stdno' + (r['标准号或文号'] ? '' : ' is-empty') + '" data-label="标准号">' + (r['标准号或文号'] ? hl(r['标准号或文号']) : '—') + '</td>'
@@ -829,24 +832,27 @@ var _hmt = _hmt || [];
       : '';
     var law = FULLTEXT.laws[CURRENT_DRAWER_TITLE];
     var fullHtml = law
-      ? '<details class="rs-d-fold" id="rsDFull"><summary>站内阅读全文 <span class="rs-d-tag official">' + law.articles.length + ' 条</span></summary>'
-        + '<div class="rs-d-fold-body"><p class="rs-d-src">' + esc(law.version) + ' · 来源：' + esc(law.source)
-        + ' · <a href="' + esc(law.sourceUrl) + '" target="_blank" rel="noopener">官方原文 ↗</a></p>'
+      ? '<details class="rs-d-fold" id="rsDFull" open><summary>站内阅读全文 <span class="rs-d-tag official">' + law.articles.length + ' 条</span></summary>'
+        + '<div class="rs-d-fold-body"><p class="rs-d-src">' + esc(law.version) + ' · 来源：' + esc(law.source) + '</p>'
         + '<input class="rs-d-search" id="rsDSearch" type="search" placeholder="搜索条号或正文关键词，如 第二十一条 / 隐患">'
-        + '<div class="rs-d-arts" id="rsDArts"></div></div></details>'
-      : '';
+        + '<div class="rs-d-arts" id="rsDArts"></div>'
+        + '<p class="rs-d-src" style="margin:12px 0 0"><a href="' + esc(law.sourceUrl) + '" target="_blank" rel="noopener">核对国家法律法规数据库原文 ↗</a></p>'
+        + '</div></details>'
+      : '<div class="rs-d-no-full">该条暂未收录站内全文，可点击下方官方入口查看原文。</div>';
+    var extUrl = u || (law ? law.sourceUrl : '');
     var body = '<h3 class="rs-d-title" id="rsDTitle">' + esc(CURRENT_DRAWER_TITLE) + '</h3>'
       + '<div class="rs-d-badges">' + badges + '</div>'
       + '<div class="rs-d-grid">' + (fields || '<div class="rs-d-empty">暂无结构化字段</div>') + '</div>'
       + fullHtml + kpHtml
       + '<div class="rs-d-sec"><h4>对应工具</h4>' + (tools || '<span class="rs-d-empty">该条暂未关联工具</span>') + '</div>'
-      + (u ? '<a class="rs-d-cta" href="' + esc(u) + '" target="_blank" rel="noopener">'
-        + (isDeepLink(u) ? '打开官方全文 / 题录页' : '前往官方站检索')
+      + (extUrl ? '<a class="rs-d-cta" href="' + esc(extUrl) + '" target="_blank" rel="noopener">'
+        + (law ? '前往官方原站核验' : (isDeepLink(extUrl) ? '前往官方全文 / 题录页' : '前往官方站检索'))
         + ' <i class="fa-solid fa-arrow-up-right-from-square"></i></a>' : '')
-      + '<div class="rs-d-disclaimer">标准原文版权归发布单位，本站仅提供题录与检索索引；实际合规判定请以官方现行文本为准。</div>';
+      + '<div class="rs-d-disclaimer">标准原文版权归发布单位，本站仅提供题录、条文索引与检索服务；实际合规判定请以官方现行文本为准。</div>';
     var d = document.getElementById('rsDrawer');
     document.getElementById('rsDBody').innerHTML = body;
     document.getElementById('rsDBody').scrollTop = 0;
+    if(law) renderDrawerArticles('');
     d.classList.add('open');
     d.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
