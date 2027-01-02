@@ -15,6 +15,7 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="SHEEN 环境健康安全">
   <meta name="twitter:description" content="347 条法规标准现行版本索引 · 67 款免费在线 EHS 工具。">
+  <link rel="alternate" type="application/rss+xml" title="SHEEN 环境健康安全 · 合规动态" href="/sheen-toolbox/portal/feed.xml">
   <link rel="icon" href="/sheen-toolbox/favicon.ico" type="image/x-icon">
   <link rel="icon" type="image/png" sizes="192x192" href="/sheen-toolbox/assets/icon-192.png">
   <link rel="icon" type="image/png" sizes="512x512" href="/sheen-toolbox/assets/icon-512.png">
@@ -69,6 +70,31 @@
     .news-date{font-size:11px;font-weight:500;color:#8A93A2;font-variant-numeric:tabular-nums;white-space:nowrap}
     .hp-more{flex:0 0 auto;font-size:12.5px;font-weight:650;color:#B3243B;white-space:nowrap}
     .hp-more:hover{text-decoration:underline;text-underline-offset:3px}
+    .hp-actions{display:flex;align-items:center;gap:13px;flex:0 0 auto}
+    .hp-sub-btn{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px;border:1px solid #F2C8CF;border-radius:7px;background:#FFF5F6;color:#B3243B;font-size:12px;font-weight:680;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s}
+    .hp-sub-btn:hover{background:#FDECEE;border-color:#B3243B}
+    /* 订阅弹窗：公众号二维码 + RSS */
+    .sub-modal{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:16px}
+    .sub-modal[hidden]{display:none}
+    .sub-backdrop{position:absolute;inset:0;background:rgba(16,20,30,.5);backdrop-filter:blur(2px)}
+    .sub-card{position:relative;width:min(440px,100%);max-height:calc(100vh - 32px);overflow:auto;background:#fff;border:1px solid #E7E9EE;border-radius:14px;box-shadow:0 24px 64px rgba(16,20,30,.22);padding:20px 22px}
+    .sub-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .sub-head h3{margin:0;font-size:17px;font-weight:780;color:#171B22}
+    .sub-close{width:30px;height:30px;border:1px solid #E7E9EE;border-radius:8px;background:#fff;color:#667085;cursor:pointer;font-size:14px;line-height:1}
+    .sub-close:hover{border-color:#B3243B;color:#B3243B}
+    .sub-lead{margin:8px 0 16px;font-size:12.5px;line-height:1.7;color:#667085}
+    .sub-channel{border:1px solid #EEF1F4;border-radius:10px;padding:13px 14px;margin-top:10px}
+    .sub-ch-title{font-size:13px;font-weight:700;color:#171B22;margin-bottom:9px}
+    .sub-ch-body{display:flex;align-items:center;gap:13px}
+    .sub-qr{width:88px;height:88px;border:1px solid #EEF1F4;border-radius:6px;object-fit:cover;flex:none}
+    .sub-ch-body p{margin:0;font-size:11.5px;line-height:1.7;color:#667085}
+    .sub-rss-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+    .sub-rss-row code{font-size:11.5px;color:#334155;background:#F6F7F9;border:1px solid #E7E9EE;border-radius:6px;padding:5px 8px;word-break:break-all}
+    .sub-copy,.sub-open{height:28px;padding:0 10px;border-radius:6px;font-size:11.5px;font-weight:650;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap}
+    .sub-copy{border:1px solid #B3243B;background:#B3243B;color:#fff}
+    .sub-copy:hover{background:#981d32}
+    .sub-open{border:1px solid #E7E9EE;color:#475569;background:#fff}
+    .sub-open:hover{border-color:#B3243B;color:#B3243B}
 
     .news-panel{display:flex;flex-direction:column}
     .news-prev{list-style:none;flex:1;display:flex;flex-direction:column;margin-top:2px}
@@ -138,6 +164,11 @@
       .home-grid{gap:14px}
       .home-panel{padding:16px;border-radius:12px}
       .hp-head{flex-wrap:wrap;gap:6px 10px;padding-bottom:11px}
+      .hp-actions{gap:10px}
+      .hp-sub-btn{height:26px;padding:0 9px;font-size:11.5px}
+      .sub-card{padding:16px}
+      .sub-ch-body{align-items:flex-start}
+      .sub-qr{width:76px;height:76px}
       .hp-title{font-size:16px}
       .news-date{display:none}
       .news-prev{flex:none}
@@ -198,7 +229,7 @@
         <a class="ms-cell" href="/sheen-toolbox/"><span class="ms-num" id="stTools">67</span><span class="ms-label">款在线工具</span></a>
         <a class="ms-cell is-accent" href="/sheen-toolbox/portal/laws/?st=%E5%8D%B3%E5%B0%86%E5%AE%9E%E6%96%BD"><span class="ms-num" id="stSoonN">51</span><span class="ms-label">项即将实施</span></a>
       </div>
-      <div class="ms-sync">数据更新至 <span id="stSync">2027-01-02</span></div>
+      <div class="ms-sync">数据更新至 <span id="stSync">2027-01-03</span></div>
     </div>
   </div>
 </section>
@@ -208,7 +239,10 @@
     <section class="home-panel news-panel" aria-labelledby="newsTitle">
       <div class="hp-head">
         <h2 id="newsTitle" class="hp-title">合规动态 <span class="news-badge">AI 每日整理</span><span class="news-date">· <span id="newsDate">2027-01-02</span></span></h2>
-        <a class="hp-more" href="/sheen-toolbox/portal/news/">查看全部 →</a>
+        <div class="hp-actions">
+          <button type="button" class="hp-sub-btn" id="btnSubscribe" aria-haspopup="dialog" aria-controls="subModal"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none"/></svg>订阅更新</button>
+          <a class="hp-more" href="/sheen-toolbox/portal/news/">查看全部 →</a>
+        </div>
       </div>
       <ul class="news-prev" id="newsList">
       <li><div class="np-meta"><div class="np-meta-row"><time>2027-01-01</time><span class="np-region-inline">中国</span></div><div class="np-meta-row"><span class="np-cat np-law">法规标准</span><span class="np-review pending">待复核</span></div></div><div class="np-body"><a class="np-title" href="https://www.gov.cn/zhengce/content/202612/content_7088989.htm" target="_blank" rel="noopener" title="《生产安全事故隐患排查治理条例》2027-01-01 起施行">《生产安全事故隐患排查治理条例》2027-01-01 起施行<span class="np-ext" aria-hidden="true">↗</span></a><p class="np-sum">6章60条落地，全员排查责任与重大隐患倒查机制正式生效</p></div></li>
@@ -240,6 +274,35 @@
     <p>法律法规与标准以官方现行文本为准 · 事故调查报告为调查案例，非合规依据 · <a href="/sheen-toolbox/portal/about/">关于与数据来源 →</a></p>
   </footer>
 </main>
+
+<div class="sub-modal" id="subModal" hidden>
+  <div class="sub-backdrop" data-close="1"></div>
+  <div class="sub-card" role="dialog" aria-modal="true" aria-labelledby="subTitle">
+    <div class="sub-head">
+      <h3 id="subTitle">订阅 SHEEN 每日更新</h3>
+      <button type="button" class="sub-close" data-close="1" aria-label="关闭订阅窗口">✕</button>
+    </div>
+    <p class="sub-lead">每日 08:00 自动更新法规动态、标准变化与事故警示，选一种方式不再错过。</p>
+    <div class="sub-channel">
+      <div class="sub-ch-title">微信公众号 · SHEEN 环境健康安全</div>
+      <div class="sub-ch-body">
+        <img class="sub-qr" src="/sheen-toolbox/assets/qrcode-mp.jpg" alt="SHEEN 环境健康安全公众号二维码" loading="lazy">
+        <p>扫码关注，查看法规解读、工具更新与合集文章；也可在公众号留言反馈数据勘误与工具建议。</p>
+      </div>
+    </div>
+    <div class="sub-channel">
+      <div class="sub-ch-title">RSS 订阅 · 阅读器自动拉取</div>
+      <div class="sub-ch-body" style="display:block">
+        <div class="sub-rss-row">
+          <code id="subRssPath">/feed.xml</code>
+          <button type="button" class="sub-copy" id="btnCopyRss">复制地址</button>
+          <a class="sub-open" id="linkRss" href="/sheen-toolbox/portal/feed.xml" target="_blank" rel="noopener">打开 ↗</a>
+        </div>
+        <p>支持任意 RSS 阅读器，无需注册；每次更新自动同步全部合规动态。</p>
+      </div>
+    </div>
+  </div>
+</div>
 
 <script>
 (function(){
@@ -313,6 +376,36 @@
       set('newsTotal',items.length);
     })
     .catch(function(){});
+
+  var subModal=document.getElementById('subModal'), btnSub=document.getElementById('btnSubscribe');
+  var feedLink=document.querySelector('link[rel="alternate"][type="application/rss+xml"]');
+  var feedPath=(feedLink&&feedLink.getAttribute('href'))||'/sheen-toolbox/portal/feed.xml';
+  var feedFull=location.origin+feedPath;
+  set('subRssPath',feedFull);
+  var rssA=document.getElementById('linkRss'); if(rssA)rssA.href=feedPath;
+  function closeSub(){if(subModal)subModal.hidden=true;document.body.style.overflow='';}
+  if(btnSub)btnSub.addEventListener('click',function(){
+    if(!subModal)return;subModal.hidden=false;document.body.style.overflow='hidden';
+  });
+  if(subModal)subModal.addEventListener('click',function(e){
+    if(e.target&&e.target.closest&&e.target.closest('[data-close]'))closeSub();
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&subModal&&!subModal.hidden)closeSub();
+  });
+  var btnCopy=document.getElementById('btnCopyRss');
+  if(btnCopy)btnCopy.addEventListener('click',function(){
+    function done(){btnCopy.textContent='已复制 ✓';setTimeout(function(){btnCopy.textContent='复制地址';},1800);}
+    function fallback(){
+      var ta=document.createElement('textarea');ta.value=feedFull;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');done();}catch(err){}
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText)
+      navigator.clipboard.writeText(feedFull).then(done).catch(fallback);
+    else fallback();
+  });
 })();
 </script>
 </body>
