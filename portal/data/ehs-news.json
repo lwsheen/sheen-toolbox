@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01",
+  "updatedAt": "2027-01-02",
   "items": [
     {
       "id": "20270101-01",
@@ -38,6 +38,18 @@
       "region": "中国"
     },
     {
+      "id": "20270101-01",
+      "date": "2027-01-01",
+      "category": "实务问答",
+      "kind": "practice",
+      "title": "国务院安委办等三部门调度元旦假期安全防范工作",
+      "summary": "国务院安委办、国家防减救灾办、应急管理部1月1日视频调度元旦假期安全防范，要求针对矿山、化工、消防、烟花爆竹、工贸、交通运输、建筑施工等重点行业开展排查整治，并强化人群密集场所消防、用电与人流管控。",
+      "source": "应急管理部",
+      "url": "https://www.mem.gov.cn/xw/yjglbgzdt/202701/t20270101_744602.shtml",
+      "region": "中国",
+      "featured": true
+    },
+    {
       "id": "20270101-04",
       "date": "2027-01-01",
       "category": "法规动态",
@@ -48,6 +60,30 @@
       "url": "https://www.legaldaily.com.cn/index/content/2027-01/01/content_9518735.html",
       "featured": false,
       "region": "中国"
+    },
+    {
+      "id": "20270101-02",
+      "date": "2027-01-01",
+      "category": "实务问答",
+      "kind": "practice",
+      "title": "发布2027年1月全国自然灾害风险形势",
+      "summary": "国家防灾减灾救灾委员会办公室、应急管理部会同自然资源部、水利部等部门会商研判，预计1月东北、西北和内蒙古部分地区阶段性雪灾风险高，华东、华中、西南、华南部分地区低温雨雪冰冻风险较高，广东、四川、云南局地森林火险等级高。",
+      "source": "国家防灾减灾救灾委员会办公室、应急管理部",
+      "url": "https://www.mem.gov.cn/xw/yjglbgzdt/202701/t20270101_744606.shtml",
+      "region": "中国",
+      "featured": false
+    },
+    {
+      "id": "20270101-07",
+      "date": "2027-01-01",
+      "category": "法规动态",
+      "kind": "law",
+      "title": "英国《烟草与电子烟法案》世代禁烟销售条款生效",
+      "summary": "自2027年1月1日起，英国禁止向2009年1月1日及以后出生者销售烟草制品、草本吸烟产品和卷烟纸，18岁及以上者代购亦属违法；英格兰和威尔士违规销售可处200英镑定额罚款，经起诉最高可罚2500英镑。",
+      "source": "英国政府（GOV.UK，卫生与社会关怀部）",
+      "url": "https://www.gov.uk/government/news/historic-day-in-fight-against-harms-of-smoking",
+      "region": "英国",
+      "featured": false
     },
     {
       "id": "20261231-05",
@@ -110,6 +146,42 @@
       "featured": false
     },
     {
+      "id": "20261231-03",
+      "date": "2026-12-31",
+      "category": "实务问答",
+      "kind": "practice",
+      "title": "生态环境部发布2027年1月上半月全国空气质量预报会商结果",
+      "summary": "中国环境监测总站联合中央气象台等机构会商1月1日至15日全国空气质量，预计大部地区以优良至轻度污染为主，长三角北部、汾渭平原、东北、西北东部、川渝及湖南中北部可能出现中度污染，新疆天山北坡可能出现重度及以上污染。",
+      "source": "生态环境部",
+      "url": "https://www.mee.gov.cn/ywdt/xwfb/202612/t20261231_1192771.shtml",
+      "region": "中国",
+      "featured": false
+    },
+    {
+      "id": "20261231-04",
+      "date": "2026-12-31",
+      "category": "实务问答",
+      "kind": "practice",
+      "title": "武汉市安委办发布元旦假期安全生产风险防范提示",
+      "summary": "提示聚焦文旅、交通、消防、危化品、工贸、城镇燃气与城市运行，要求危化品管道阀门防冻防凝、粉尘涉爆企业湿式除尘系统防冻、有限空间作业审批与通风检测，并原则上减少或暂停高风险动火、受限空间作业。",
+      "source": "武汉市应急管理局",
+      "url": "https://yjj.wuhan.gov.cn/yjgl_31/aqsc/202612/t20261231_2905678.shtml",
+      "region": "中国",
+      "featured": false
+    },
+    {
+      "id": "20261230-11",
+      "date": "2026-12-30",
+      "category": "实务问答",
+      "kind": "practice",
+      "title": "澳大利亚维州非法烟花致伤上升，WorkSafe 与 CFA 联合发出警示",
+      "summary": "维多利亚州 WorkSafe 与 CFA 提示非法烟花伤害上升，2025—26财年烟花相关急诊就诊22例、较前一年度9例翻倍；州内烟花属爆炸物，仅持牌烟火师可使用，违法销售、购买或使用可面临罚款乃至监禁。",
+      "source": "澳大利亚维多利亚州消防局（CFA，据 WorkSafe Victoria 通报）",
+      "url": "https://news.cfa.vic.gov.au/rise-in-fireworks-related-injuries-sparks-warning",
+      "region": "澳大利亚",
+      "featured": false
+    },
+    {
       "id": "20261229-01",
       "date": "2026-12-29",
       "category": "法规动态",
@@ -120,6 +192,78 @@
       "url": "https://www.osha.gov/news/newsreleases/osha-trade-release/20261229",
       "region": "美国",
       "featured": true
+    },
+    {
+      "id": "20261229-08",
+      "date": "2026-12-29",
+      "category": "法规动态",
+      "kind": "law",
+      "title": "欧盟 (EU) 2026/2655 简化化学品要求与程序修订法规刊登官方公报",
+      "summary": "欧盟官方公报12月29日刊登 (EU) 2026/2655，修订CLP法规、化妆品法规、肥料产品法规及 (EU) 2024/2865，以简化化学品领域部分要求与程序；该条例于公布后第20日生效。",
+      "source": "欧盟官方公报（EUR-Lex）",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202602655",
+      "region": "欧盟",
+      "featured": true
+    },
+    {
+      "id": "20261229-05",
+      "date": "2026-12-29",
+      "category": "法规动态",
+      "kind": "law",
+      "title": "美国 EPA 发布2027及以后车型年重型公路发动机排放合规修订最终规则",
+      "summary": "规则修订2027及以后车型年重型公路发动机合规与测试条款，调整监管使用寿命期与排放相关保修期，并自2027车型年起向中、重型发动机厂商开放非合规罚款（NCP）及修订SCR系统诱导要求；总体于2027年3月1日生效，部分条款于2026年12月29日生效。",
+      "source": "美国环境保护署（EPA）/ 联邦公报",
+      "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26458/amendments-and-nonconformance-penalties-for-model-year-2027-and-later-heavy-duty-highway-engines-and",
+      "region": "美国",
+      "featured": false
+    },
+    {
+      "id": "20261229-06",
+      "date": "2026-12-29",
+      "category": "法规动态",
+      "kind": "law",
+      "title": "美国 EPA 批准新罕布什尔州退出臭氧传输区并取消车辆排放检测项目",
+      "summary": "EPA 批准新罕布什尔州依据《清洁空气法》退出臭氧传输区（OTR）的请愿，并附条件批准其从州实施计划中移除机动车排放检测维护（I/M）项目；EPA 认定该州排放不会显著导致 OTR 区域内臭氧不达标或妨碍维持达标。",
+      "source": "美国环境保护署（EPA）",
+      "url": "https://www.epa.gov/node/302157",
+      "region": "美国",
+      "featured": false
+    },
+    {
+      "id": "20261229-10",
+      "date": "2026-12-29",
+      "category": "事故警示",
+      "kind": "accident",
+      "title": "澳大利亚南澳饲料搅拌机清理截臂事故：企业主被罚3.5万澳元",
+      "summary": "南澳 SafeWork SA 通报，某禽类饲料企业因搅拌机无法锁定在关闭位置、清理作业未落实隔离上锁与书面安全程序，致工人前臂被绞断，企业主于2026年12月16日被判罚3.5万澳元；属执法案例，非合规依据。",
+      "source": "澳大利亚南澳工作安全局（SafeWork SA）",
+      "url": "https://www.safework.sa.gov.au/news-and-alerts/news/news/2025new/poultry-business-owner-fined-$35,000-after-worker-loses-forearm",
+      "region": "澳大利亚",
+      "featured": false
+    },
+    {
+      "id": "20261229-12",
+      "date": "2026-12-29",
+      "category": "标准动态",
+      "kind": "standard",
+      "title": "新版 ISO Guide 84《标准中处理气候变化议题的指南》发布",
+      "summary": "2026年12月修订后的ISO Guide 84正式发布，结合ISO《伦敦宣言》及IPCC第六次评估报告更新碳中和、净零排放等概念，完善管理体系标准中考虑气候变化因素的要求，并进一步关注气候变化对健康与安全的影响。",
+      "source": "中国标准化研究院（据 ISO 消息）",
+      "url": "https://www.cnis.ac.cn/ynbm/gjbzhyjzx/zhxw/202612/t20261229_64685.html",
+      "region": "国际",
+      "featured": false
+    },
+    {
+      "id": "20261228-09",
+      "date": "2026-12-28",
+      "category": "法规动态",
+      "kind": "law",
+      "title": "韩国雇佣劳动部公布2026年第四季度65种新化学物质危害与风险",
+      "summary": "韩国雇佣劳动部公布2026年第四季度制造或进口的65种新化学物质名称、危害与风险及劳动者健康损害预防措施，其中25种确认具有急性毒性、皮肤刺激或严重眼损伤等危害，并通知相关企业落实个体防护装备与局部排风等措施。",
+      "source": "韩国雇佣劳动部（MOEL）",
+      "url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20476",
+      "region": "韩国",
+      "featured": false
     },
     {
       "id": "20261226-07",
@@ -227,7 +371,7 @@
       "source": "海南省市场监管局（据 ECHA 通报）",
       "url": "https://amr.hainan.gov.cn/HAIT/bxs/jsxmycs/jsxmycszszx/202612/t20261223_4201157.html",
       "region": "欧盟",
-      "featured": true
+      "featured": false
     },
     {
       "id": "20261211-12",
