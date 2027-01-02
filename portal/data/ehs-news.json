@@ -11,7 +11,13 @@
       "source": "中国政府网（国务院令第853号）",
       "url": "https://www.gov.cn/zhengce/content/202612/content_7088989.htm",
       "featured": true,
-      "region": "中国"
+      "region": "中国",
+      "takeaway": "6章60条落地，全员排查责任与重大隐患倒查机制正式生效",
+      "keyPoints": [
+        "明确从主要负责人到一线从业人员的排查治理责任",
+        "完善隐患整改验收与内部报告奖励机制",
+        "建立重大事故隐患责任倒查机制"
+      ]
     },
     {
       "id": "20270101-02",
@@ -23,7 +29,13 @@
       "source": "国家市场监督管理总局",
       "url": "https://www.samr.gov.cn/xw/zj/art/2026/art_58a71e1568d34417936a13ee4153e601.html",
       "featured": true,
-      "region": "中国"
+      "region": "中国",
+      "takeaway": "188项国标今日实施，建材燃烧、金属梯平台、车门把手等强制性要求更新",
+      "keyPoints": [
+        "GB 8624—2025 建筑材料及制品燃烧性能分级",
+        "GB 4053.1~3—2025 固定式金属梯及平台安全要求",
+        "GB 48001—2026 汽车车门把手安全技术要求"
+      ]
     },
     {
       "id": "20270101-03",
@@ -35,7 +47,13 @@
       "source": "应急管理部",
       "url": "https://www.mem.gov.cn/xw/yjglbgzdt/202601/t20260123_592765.shtml",
       "featured": true,
-      "region": "中国"
+      "region": "中国",
+      "takeaway": "伤害损失工作日判定由推荐性转为强制性，轻伤重伤判定更细化",
+      "keyPoints": [
+        "由推荐性标准转为强制性标准",
+        "优化人体损伤部位划分及对应损失工作日数值",
+        "适用于事故伤害程度（轻伤 / 重伤）快速判定"
+      ]
     },
     {
       "id": "20270101-01",
@@ -47,7 +65,13 @@
       "source": "应急管理部",
       "url": "https://www.mem.gov.cn/xw/yjglbgzdt/202701/t20270101_744602.shtml",
       "region": "中国",
-      "featured": true
+      "featured": true,
+      "takeaway": "多部门联合部署重点行业排查整治与人群密集场所管控",
+      "keyPoints": [
+        "覆盖矿山、化工、消防、烟花爆竹、工贸、交通运输、建筑施工",
+        "强化人群密集场所消防、用电与人流管控",
+        "1月1日视频调度部署"
+      ]
     },
     {
       "id": "20270101-04",
@@ -59,7 +83,13 @@
       "source": "法治网",
       "url": "https://www.legaldaily.com.cn/index/content/2027-01/01/content_9518735.html",
       "featured": false,
-      "region": "中国"
+      "region": "中国",
+      "takeaway": "7章50条明确消防救援人员身份、职责职权与保障措施",
+      "keyPoints": [
+        "2026年12月31日经全国人大常委会表决通过",
+        "明确身份属性、职责职权",
+        "明确义务纪律与保障措施"
+      ]
     },
     {
       "id": "20270101-02",
@@ -71,7 +101,13 @@
       "source": "国家防灾减灾救灾委员会办公室、应急管理部",
       "url": "https://www.mem.gov.cn/xw/yjglbgzdt/202701/t20270101_744606.shtml",
       "region": "中国",
-      "featured": false
+      "featured": false,
+      "takeaway": "1月雪灾、低温雨雪冰冻与局地森林火险风险需重点防范",
+      "keyPoints": [
+        "东北、西北和内蒙古部分地区阶段性雪灾风险高",
+        "华东、华中、西南、华南部分地区低温雨雪冰冻风险较高",
+        "广东、四川、云南局地森林火险等级高"
+      ]
     },
     {
       "id": "20270101-07",
@@ -83,7 +119,13 @@
       "source": "英国政府（GOV.UK，卫生与社会关怀部）",
       "url": "https://www.gov.uk/government/news/historic-day-in-fight-against-harms-of-smoking",
       "region": "英国",
-      "featured": false
+      "featured": false,
+      "takeaway": "英国禁止向2009年及以后出生者售烟，成年人代购亦属违法",
+      "keyPoints": [
+        "2027年1月1日起禁止向2009-01-01及以后出生者销售烟草制品等",
+        "18岁及以上者代购亦属违法",
+        "英格兰和威尔士违规销售可处200英镑定额罚款，起诉最高2500英镑"
+      ]
     },
     {
       "id": "20261231-05",
@@ -95,7 +137,13 @@
       "source": "生态环境部",
       "url": "https://www.mee.gov.cn/zcwj/gwywj/202612/t20261231_1192772.shtml",
       "featured": false,
-      "region": "中国"
+      "region": "中国",
+      "takeaway": "配合生态环境法典，废止建设项目环保管理条例并修改12部行政法规",
+      "keyPoints": [
+        "为贯彻《中华人民共和国生态环境法典》",
+        "对12部行政法规部分条款予以修改",
+        "废止《建设项目环境保护管理条例》，自公布之日起施行"
+      ]
     },
     {
       "id": "20261231-06",
@@ -107,7 +155,13 @@
       "source": "应急管理部",
       "url": "https://www.mem.gov.cn/fw/jsxx/202612/t20261231_744518.shtml",
       "featured": false,
-      "region": "中国"
+      "region": "中国",
+      "takeaway": "复盘近年1月典型危化事故，提示带压密封、动火与切罐风险",
+      "keyPoints": [
+        "复盘山西运城德鑫化工「12·23」爆炸及近年1月典型危化事故",
+        "提示带压密封作业风险",
+        "提示动火作业与切罐操作风险"
+      ]
     },
     {
       "id": "20261231-15",
@@ -119,7 +173,13 @@
       "source": "江苏省消防救援总队",
       "url": "https://js.119.gov.cn/jsxfww-menu-XXGK_l_1.html",
       "featured": false,
-      "region": "中国"
+      "region": "中国",
+      "takeaway": "消防标志、消防车通道、人员密集场所管理三项新国标已发布",
+      "keyPoints": [
+        "GB 13495.3—2026 消防安全标志设置要求",
+        "GB 48318—2026 消防车通道设置及管理导则",
+        "GB 40248—2026 人员密集场所消防安全管理"
+      ]
     },
     {
       "id": "20261231-16",
@@ -131,7 +191,13 @@
       "source": "全国标准信息查询平台",
       "url": "https://std.sacinfo.org.cn/gnoc/queryInfo?id=1FDD691693BE26D7829F2E95DEB39BAB",
       "featured": false,
-      "region": "中国"
+      "region": "中国",
+      "takeaway": "GB 4053.1~3—2025今日替代2009版，覆盖直梯、斜梯与防护栏杆平台",
+      "keyPoints": [
+        "2027-01-01 替代 2009 版",
+        "覆盖直梯、斜梯、工业防护栏杆及平台",
+        "涉及石化、工贸等高处作业设施"
+      ]
     },
     {
       "id": "20261231-11",
@@ -143,7 +209,13 @@
       "source": "中国政府网",
       "url": "https://www.gov.cn/zhengce/202612/content_7090312.htm",
       "region": "中国",
-      "featured": false
+      "featured": false,
+      "takeaway": "巩固治本攻坚成果，深化违规动火全链条治理",
+      "keyPoints": [
+        "深化违规动火「一件事」全链条治理",
+        "持续抓好烟花爆竹、矿山、交通运输、危化品专项整治",
+        "严格规范外包安全管理与高危场所作业人数控制"
+      ]
     },
     {
       "id": "20261231-03",
@@ -155,7 +227,13 @@
       "source": "生态环境部",
       "url": "https://www.mee.gov.cn/ywdt/xwfb/202612/t20261231_1192771.shtml",
       "region": "中国",
-      "featured": false
+      "featured": false,
+      "takeaway": "1月上半月大部以优良至轻度污染为主，局部中度至重度污染",
+      "keyPoints": [
+        "1月1日至15日全国空气质量会商",
+        "长三角北部、汾渭平原、东北、西北东部、川渝及湖南中北部可能出现中度污染",
+        "新疆天山北坡可能出现重度及以上污染"
+      ]
     },
     {
       "id": "20261231-04",
@@ -167,7 +245,13 @@
       "source": "武汉市应急管理局",
       "url": "https://yjj.wuhan.gov.cn/yjgl_31/aqsc/202612/t20261231_2905678.shtml",
       "region": "中国",
-      "featured": false
+      "featured": false,
+      "takeaway": "聚焦防冻防凝与有限空间管控，原则上减少高风险动火作业",
+      "keyPoints": [
+        "危化品管道阀门防冻防凝、粉尘涉爆湿式除尘系统防冻",
+        "有限空间作业审批与通风检测",
+        "原则上减少或暂停高风险动火、受限空间作业"
+      ]
     },
     {
       "id": "20261230-11",
@@ -179,7 +263,13 @@
       "source": "澳大利亚维多利亚州消防局（CFA，据 WorkSafe Victoria 通报）",
       "url": "https://news.cfa.vic.gov.au/rise-in-fireworks-related-injuries-sparks-warning",
       "region": "澳大利亚",
-      "featured": false
+      "featured": false,
+      "takeaway": "非法烟花相关急诊就诊翻倍，仅持牌烟火师可使用",
+      "keyPoints": [
+        "2025—26财年烟花相关急诊22例，较前一年度9例翻倍",
+        "州内烟花属爆炸物，仅持牌烟火师可使用",
+        "违法销售、购买或使用可面临罚款乃至监禁"
+      ]
     },
     {
       "id": "20261229-01",
@@ -191,7 +281,13 @@
       "source": "美国职业安全与健康管理局（OSHA）",
       "url": "https://www.osha.gov/news/newsreleases/osha-trade-release/20261229",
       "region": "美国",
-      "featured": true
+      "featured": true,
+      "takeaway": "拟新增受控负压 REDON 定量测试选项，公众意见截止2027-02-26",
+      "keyPoints": [
+        "在呼吸防护标准附录 A 新增 REDON 定量测试选项",
+        "减少两项30秒动作并允许省略二次重戴",
+        "公众意见截止 2027-02-26"
+      ]
     },
     {
       "id": "20261229-08",
@@ -203,7 +299,13 @@
       "source": "欧盟官方公报（EUR-Lex）",
       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202602655",
       "region": "欧盟",
-      "featured": true
+      "featured": true,
+      "takeaway": "修订CLP等四项法规简化化学品要求，公布后第20日生效",
+      "keyPoints": [
+        "修订CLP法规、化妆品法规、肥料产品法规及 (EU) 2024/2865",
+        "简化化学品领域部分要求与程序",
+        "公布后第20日生效"
+      ]
     },
     {
       "id": "20261229-05",
@@ -215,7 +317,13 @@
       "source": "美国环境保护署（EPA）/ 联邦公报",
       "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26458/amendments-and-nonconformance-penalties-for-model-year-2027-and-later-heavy-duty-highway-engines-and",
       "region": "美国",
-      "featured": false
+      "featured": false,
+      "takeaway": "修订2027及以后车型年合规测试与保修条款，总体2027-03-01生效",
+      "keyPoints": [
+        "调整监管使用寿命期与排放相关保修期",
+        "自2027车型年起向中、重型发动机厂商开放非合规罚款（NCP）及修订SCR系统诱导要求",
+        "总体于2027年3月1日生效，部分条款于2026年12月29日生效"
+      ]
     },
     {
       "id": "20261229-06",
@@ -227,7 +335,13 @@
       "source": "美国环境保护署（EPA）",
       "url": "https://www.epa.gov/node/302157",
       "region": "美国",
-      "featured": false
+      "featured": false,
+      "takeaway": "批准退出臭氧传输区并附条件取消机动车排放检测项目",
+      "keyPoints": [
+        "依据《清洁空气法》批准退出臭氧传输区（OTR）",
+        "附条件批准从州实施计划中移除机动车排放检测维护（I/M）项目",
+        "认定该州排放不会显著导致OTR区域臭氧不达标或妨碍维持达标"
+      ]
     },
     {
       "id": "20261229-10",
@@ -239,7 +353,13 @@
       "source": "澳大利亚南澳工作安全局（SafeWork SA）",
       "url": "https://www.safework.sa.gov.au/news-and-alerts/news/news/2025new/poultry-business-owner-fined-$35,000-after-worker-loses-forearm",
       "region": "澳大利亚",
-      "featured": false
+      "featured": false,
+      "takeaway": "未落实隔离上锁与书面程序致截臂，企业主被罚3.5万澳元",
+      "keyPoints": [
+        "搅拌机无法锁定在关闭位置，清理作业未落实隔离上锁与书面安全程序",
+        "工人前臂被绞断，企业主于2026-12-16被判罚3.5万澳元",
+        "属执法案例，非合规依据"
+      ]
     },
     {
       "id": "20261229-12",
@@ -251,7 +371,13 @@
       "source": "中国标准化研究院（据 ISO 消息）",
       "url": "https://www.cnis.ac.cn/ynbm/gjbzhyjzx/zhxw/202612/t20261229_64685.html",
       "region": "国际",
-      "featured": false
+      "featured": false,
+      "takeaway": "更新碳中和与净零概念，强化气候变化与健康安全考量",
+      "keyPoints": [
+        "结合ISO《伦敦宣言》及IPCC第六次评估报告更新概念",
+        "完善管理体系标准中考虑气候变化因素的要求",
+        "进一步关注气候变化对健康与安全的影响"
+      ]
     },
     {
       "id": "20261228-09",
@@ -263,7 +389,13 @@
       "source": "韩国雇佣劳动部（MOEL）",
       "url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20476",
       "region": "韩国",
-      "featured": false
+      "featured": false,
+      "takeaway": "公布65种新化学物质危害，25种具急性毒性等危害并要求落实防护",
+      "keyPoints": [
+        "公布2026年第四季度制造或进口的65种新化学物质名称、危害与风险",
+        "其中25种确认具有急性毒性、皮肤刺激或严重眼损伤等危害",
+        "通知企业落实个体防护装备与局部排风等措施"
+      ]
     },
     {
       "id": "20261226-07",
@@ -275,7 +407,13 @@
       "source": "澎湃新闻 / 应急管理部",
       "url": "https://www.thepaper.cn/newsDetail_forward_34797012",
       "featured": false,
-      "region": "中国"
+      "region": "中国",
+      "takeaway": "年度检修倾动炉体倒渣喷爆致4人死亡，应急部发布检维修安全提示",
+      "keyPoints": [
+        "年度检修倾动炉体倒渣时发生喷爆",
+        "造成4人死亡",
+        "应急管理部要求严格审批、安全条件确认与现场人员管控"
+      ]
     },
     {
       "id": "20261225-08",
@@ -287,7 +425,13 @@
       "source": "应急管理部 · 新闻 1+1",
       "url": "https://news.qq.com/rain/a/20261225A0FJR000",
       "featured": false,
-      "region": "中国"
+      "region": "中国",
+      "takeaway": "强调主体责任与整改闭环，重大隐患挂牌督办",
+      "keyPoints": [
+        "结合山西新绛化工爆炸，强调隐患排查不能流于形式",
+        "重大隐患挂牌督办",
+        "推动分类分级监管与整改跟踪到底"
+      ]
     },
     {
       "id": "20261224-09",
@@ -299,7 +443,13 @@
       "source": "应急管理部 / 贵州消防",
       "url": "https://news.qq.com/rain/a/20261224A07K4900",
       "featured": false,
-      "region": "中国"
+      "region": "中国",
+      "takeaway": "气割动火未审批且未清余火引发火灾，2人行拘2人罚款",
+      "keyPoints": [
+        "贵州福泉仓库加高工程气割动火未办理审批、作业后未清理余火",
+        "引发火灾",
+        "依据《消防法》第六十四条追究作业人员与管理人员责任"
+      ]
     },
     {
       "id": "20261222-02",
@@ -311,7 +461,13 @@
       "source": "美国职业安全与健康管理局（OSHA）",
       "url": "https://www.osha.gov/news/newsreleases/chicago/20261222",
       "region": "美国",
-      "featured": false
+      "featured": false,
+      "takeaway": "约7英尺深沟槽无塌方防护与安全出口，拟罚37.7万美元",
+      "keyPoints": [
+        "伊利诺伊州管道承包商在约7英尺深沟槽无防护条件下作业",
+        "被认定2项故意、3项重复违规",
+        "凸显开挖作业防护与培训闭环要求"
+      ]
     },
     {
       "id": "20261222-04",
@@ -323,7 +479,13 @@
       "source": "美国环境保护署（EPA）",
       "url": "https://www.epa.gov/newsreleases/epa-finalizes-amended-framework-rule-tsca-chemical-risk-evaluations",
       "region": "美国",
-      "featured": false
+      "featured": false,
+      "takeaway": "改为按各项使用条件逐一判定风险，并纳入既有劳动者防护措施",
+      "keyPoints": [
+        "由「全化学品单一判定」改为按各项使用条件逐一判定不合理风险",
+        "评估中纳入企业既有劳动者防护措施（含 PPE）",
+        "聚焦风险最高的使用场景"
+      ]
     },
     {
       "id": "20261220-10",
@@ -335,7 +497,13 @@
       "source": "生态环境部",
       "url": "https://mee.gov.cn/xxgk/hjyw/202612/t20261220_1190236.shtml",
       "featured": false,
-      "region": "中国"
+      "region": "中国",
+      "takeaway": "明确下一阶段噪声污染防治目标与重点任务",
+      "keyPoints": [
+        "生态环境部等部门联合印发",
+        "明确噪声污染防治目标与重点任务",
+        "同步发布《中国移动源环境管理年报（2026 年）》"
+      ]
     },
     {
       "id": "20261218-11",
@@ -347,7 +515,13 @@
       "source": "生态环境部",
       "url": "https://www.mee.gov.cn/ywdt/hjywnews/202612/t20261218_1190124.shtml",
       "featured": false,
-      "region": "中国"
+      "region": "中国",
+      "takeaway": "浸出毒性与毒性物质含量两项鉴别标准修订草案原则通过",
+      "keyPoints": [
+        "《危险废物鉴别标准 浸出毒性鉴别》修订草案原则通过",
+        "《毒性物质含量鉴别》修订草案原则通过",
+        "将完善鉴别指标体系和分析方法"
+      ]
     },
     {
       "id": "20261217-03",
@@ -359,7 +533,13 @@
       "source": "美国职业安全与健康管理局（OSHA）",
       "url": "https://www.osha.gov/news/newsreleases/osha-national-news-release/20261217",
       "region": "美国",
-      "featured": false
+      "featured": false,
+      "takeaway": "2024年Walkaround Rule被判无效，OSHA即刻停止执行",
+      "keyPoints": [
+        "得州西区联邦地区法院于12月16日裁定2024年Walkaround Rule无效",
+        "OSHA即刻停止执行",
+        "雇主反对时，检查不得由非雇员第三方陪同"
+      ]
     },
     {
       "id": "20261214-06",
@@ -371,7 +551,13 @@
       "source": "海南省市场监管局（据 ECHA 通报）",
       "url": "https://amr.hainan.gov.cn/HAIT/bxs/jsxmycs/jsxmycszszx/202612/t20261223_4201157.html",
       "region": "欧盟",
-      "featured": false
+      "featured": false,
+      "takeaway": "RAC与SEAC均支持限制逾1万种PFAS，建议无替代用途定向豁免",
+      "keyPoints": [
+        "风险评估委员会（RAC）与社会经济分析委员会（SEAC）均支持限制PFAS",
+        "涉及逾1万种物质",
+        "建议对无替代用途设定向豁免并强化排放监测与供应链沟通"
+      ]
     },
     {
       "id": "20261211-12",
@@ -383,7 +569,13 @@
       "source": "生态环境部",
       "url": "https://mee.gov.cn/ywgz/ssthjbh/swrgl/202612/t20261211_1189282.shtml",
       "featured": false,
-      "region": "中国"
+      "region": "中国",
+      "takeaway": "排查范围拓展至全国工业集聚区，强化化工园区三级防控",
+      "keyPoints": [
+        "排查范围从长江经济带、沿黄河省份拓展至全国其他工业集聚区",
+        "强化化工园区三级防控体系",
+        "强化危险化学品运输安全管理"
+      ]
     },
     {
       "id": "20261209-05",
@@ -395,7 +587,13 @@
       "source": "美国化学安全与危害调查委员会（CSB）",
       "url": "https://csb.gov/horizon-biofuels-explosions/",
       "region": "美国",
-      "featured": false
+      "featured": false,
+      "takeaway": "木屑颗粒厂爆炸致3死，指向设计缺陷、粉尘管理与监管覆盖不足",
+      "keyPoints": [
+        "2025年7月29日内布拉斯加州木屑颗粒厂爆炸致3人死亡",
+        "报告指出原始设计缺陷、逸散粉尘管理失效与安全监管覆盖不足",
+        "提出9项安全建议"
+      ]
     },
     {
       "id": "20261208-07",
@@ -407,7 +605,13 @@
       "source": "英国健康与安全执行局（HSE）",
       "url": "https://content.govdelivery.com/accounts/UKHSE/bulletins/43564bd",
       "region": "英国",
-      "featured": false
+      "featured": false,
+      "takeaway": "拟限总有机氟≥1mg/L消防泡沫，按行业6个月至10年过渡",
+      "keyPoints": [
+        "建议限制总有机氟 ≥1 mg/L 的含 PFAS 消防泡沫销售与使用",
+        "按行业分6个月至10年过渡至无氟替代品",
+        "要求过渡期排放控制与库存废物处置方案"
+      ]
     },
     {
       "id": "20261208-08",
@@ -419,7 +623,13 @@
       "source": "英国健康与安全执行局（HSE）",
       "url": "https://press.hse.gov.uk/2026/12/08/tata-steel-uk-limited-fined-750000-after-workers-exposed-to-toxic-blast-furnace-gas-at-port-talbot/",
       "region": "英国",
-      "featured": false
+      "featured": false,
+      "takeaway": "应急放散阀排入作业区致15人CO暴露，罚75万英镑",
+      "keyPoints": [
+        "塔尔博特港钢厂应急放散阀将含约25% CO的高炉煤气排入作业区",
+        "15人暴露、2人最高达1800 ppm并出现健康损害",
+        "变更管理风险评估缺失为主因"
+      ]
     },
     {
       "id": "20261207-13",
@@ -431,7 +641,13 @@
       "source": "应急管理部",
       "url": "https://www.mem.gov.cn/gk/zfxxgkpt/fdzdgknr/202612/t20261207_741859.shtml",
       "featured": false,
-      "region": "中国"
+      "region": "中国",
+      "takeaway": "隧道内牵引车起火致26死，国务院安委会挂牌督办",
+      "keyPoints": [
+        "重型半挂牵引车在隧道内起火致26人死亡",
+        "安委督〔2026〕4号要求福建省成立省政府事故调查组",
+        "查明原因并严肃追责"
+      ]
     },
     {
       "id": "20261205-14",
@@ -443,7 +659,13 @@
       "source": "应急管理部",
       "url": "https://www.mem.gov.cn/xw/yjyw/202612/t20261205_741711.shtml",
       "featured": false,
-      "region": "中国"
+      "region": "中国",
+      "takeaway": "聚焦道路运输、火灾、化工检维修等重点领域隐患排查",
+      "keyPoints": [
+        "聚焦道路运输、人员密集场所火灾",
+        "聚焦化工开停车与检维修",
+        "聚焦矿山、烟花爆竹全链条及工贸建筑施工"
+      ]
     },
     {
       "id": "20261203-10",
@@ -455,7 +677,13 @@
       "source": "国际劳工组织（ILO）",
       "url": "https://www.ilo.org/resource/news/ilo-and-technowomen-promote-safe-and-inclusive-workplaces-sustainable",
       "region": "国际",
-      "featured": false
+      "featured": false,
+      "takeaway": "推动第190号公约落地，提出暴力骚扰预防四步实施方案",
+      "keyPoints": [
+        "强调C190覆盖差旅、住宿与数字沟通场景",
+        "提出「承诺—评估—行动—跟踪」四步企业实施方案",
+        "联合中亚机构研讨工作场所暴力与骚扰预防"
+      ]
     },
     {
       "id": "20261125-09",
@@ -467,7 +695,13 @@
       "source": "英国健康与安全执行局（HSE）",
       "url": "https://content.govdelivery.com/accounts/UKHSE/bulletins/4351779",
       "region": "英国",
-      "featured": false
+      "featured": false,
+      "takeaway": "持牌清除商不得再委派四阶段清场确认分析员，设12个月过渡期",
+      "keyPoints": [
+        "持牌石棉清除承包商不得再委派执行四阶段清场确认的分析员",
+        "HSE自2027-11-25起正式执法",
+        "2025/26年度89.1万英国劳动者受工作压力相关健康问题影响"
+      ]
     }
   ]
 }
