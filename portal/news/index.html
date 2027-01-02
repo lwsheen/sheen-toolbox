@@ -40,6 +40,8 @@
     .brief-tag{display:inline-block;font-size:10.5px;font-weight:700;color:#fff;background:var(--brand-red);padding:2px 8px;border-radius:60px;white-space:nowrap;letter-spacing:.2px}
     .brief-title{font-size:14px;font-weight:680;color:var(--ink)}
     .brief-note{margin-left:auto;font-size:11.5px;color:var(--text-tertiary)}
+    .brief-more{color:var(--brand-red);font-weight:600;margin-left:10px}
+    .brief-more:hover{text-decoration:underline;text-underline-offset:2px}
     .brief-list{list-style:none;display:flex;flex-direction:column;gap:7px}
     .brief-list li{display:flex;align-items:baseline;gap:9px;font-size:13px;line-height:1.6}
     .brief-region{flex:0 0 auto;min-width:40px;font-size:10.5px;font-weight:600;color:var(--brand-red);background:#FDECEE;padding:1px 6px;border-radius:5px;text-align:center;white-space:nowrap}
@@ -84,6 +86,12 @@
     .np-ai-list > li{display:list-item;margin:2px 0}
     .np-foot{margin-top:7px;display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--text-tertiary)}
     .np-foot .ext{color:var(--brand-red)}
+    .np-rel{margin-top:7px;padding-top:7px;border-top:1px dashed var(--border);font-size:11.5px;color:var(--text-tertiary);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 6px}
+    .np-rel-label{font-weight:600;white-space:nowrap}
+    .np-rel a{color:var(--text-secondary);max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
+    .np-rel a:hover{color:var(--brand-red);text-decoration:underline;text-underline-offset:2px}
+    .np-rel-sep{color:#D1D5DB}
+    #list > li.flash{background:#FFF5F7}
     .empty{padding:36px 22px;text-align:center;color:var(--text-tertiary);font-size:13.5px}
 
     .pager{display:flex;align-items:center;justify-content:center;gap:6px;padding:16px 18px;border-top:1px solid var(--border-light);flex-wrap:wrap}
@@ -108,6 +116,7 @@
       .brief-note{margin-left:0;flex-basis:100%}
       .brief-list li{font-size:12.5px;gap:7px}
       .brief-date{font-size:11px}
+      .np-rel a{max-width:100%}
       .news-list > li{grid-template-columns:minmax(0,1fr);gap:6px;padding:14px 16px}
       .np-meta{flex-direction:row;align-items:center;gap:8px}
       .np-title{font-size:14px}
@@ -141,7 +150,7 @@
 
 <main class="wrap">
   <section class="brief" id="brief" aria-label="AI 速览" hidden>
-    <div class="brief-head"><span class="brief-tag">AI 速览</span><span class="brief-title">全球重点 · 3 地核心结论</span><span class="brief-note">按地区各取最新 1 条 · 点击直达原文</span></div>
+    <div class="brief-head"><span class="brief-tag">AI 速览</span><span class="brief-title">全球重点 · 3 地核心结论</span><span class="brief-note">按地区各取最新 1 条 · 点击直达原文<a class="brief-more" href="../weekly/">每周精选 →</a></span></div>
     <ol class="brief-list" id="briefList"></ol>
   </section>
   <div class="panel">
@@ -166,7 +175,7 @@
 (function(){
   var PER_PAGE = 8;
   var KINDS = {law:'法规动态', standard:'标准动态', accident:'事故警示', practice:'实务问答'};
-  var items = [], kind = 'all', scope = 'all', page = 1;
+  var items = [], sorted = [], kind = 'all', scope = 'all', page = 1, jumpTo = -1;
   function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
   function aiBlock(n){
     var pts = Array.isArray(n.keyPoints) ? n.keyPoints.filter(Boolean) : [];
@@ -184,6 +193,41 @@
       var f=(b.featured?1:0)-(a.featured?1:0); if(f)return f;
       return String(b.date||'').localeCompare(String(a.date||''));
     });
+  }
+  var STOP = {条例:1,办法:1,规定:1,标准:1,动态:1,工作:1,发布:1,实施:1,施行:1,全国:1,我国:1,今起:1,关于:1,通知:1,加强:1,开展:1,有关:1,风险:1,管理:1,安全:1,生产:1,一项:1,三项:1,多项:1};
+  function terms(s){
+    var out = {};
+    (String(s||'').toLowerCase().match(/[a-z]{2,}|\d+(?:\.\d+)?|[\u4e00-\u9fa5]{2,3}/g)||[]).forEach(function(w){
+      if(!STOP[w] && !(w.length<3 && /^\d+$/.test(w))) out[w] = 1;
+    });
+    return out;
+  }
+  function similarity(a,b){
+    var s = 0;
+    if(a.region && a.region===b.region) s += 2;
+    if(a.kind && a.kind===b.kind) s += 1;
+    var ta = terms(a.title+' '+(a.takeaway||'')+' '+(a.summary||''));
+    var tb = terms(b.title+' '+(b.takeaway||'')+' '+(b.summary||''));
+    var shared = 0;
+    Object.keys(ta).forEach(function(w){ if(tb[w]) shared++; });
+    s += Math.min(3, shared) * 0.8;
+    var codes = String(a.title||'').match(/GB\s*\d+[.\d—-]*|OSHA|EPA|HSE|ECHA|CLP|REACH|EU\s*\d+\/\d+|国务院令第\s*\d+\s*号/gi)||[];
+    var bt = String(b.title||'').toLowerCase();
+    codes.forEach(function(c){ if(bt.indexOf(c.toLowerCase())>=0) s += 3; });
+    var da = Date.parse(a.date||''), db = Date.parse(b.date||'');
+    if(!isNaN(da) && !isNaN(db) && Math.abs(da-db) <= 14*86400000) s += 0.4;
+    return s;
+  }
+  function relatedList(sorted, i){
+    var n = sorted[i], scored = [];
+    for(var j=0;j<sorted.length;j++){
+      if(j===i) continue;
+      var m = sorted[j], s = similarity(n,m);
+      if(String(m.date||'') < String(n.date||'')) s += 0.6;
+      scored.push({j:j, s:s, m:m});
+    }
+    scored.sort(function(a,b){ return b.s-a.s || String(b.m.date||'').localeCompare(String(a.m.date||'')); });
+    return scored.filter(function(x){ return x.s >= 2.4; }).slice(0,3);
   }
   function renderBrief(){
     var box = document.getElementById('brief');
@@ -221,13 +265,11 @@
     history.replaceState(null,'',location.pathname + (s?'?'+s:''));
   }
   function filtered(){
-    return items.filter(function(n){
+    return sorted.map(function(n,i){ return {n:n, i:i}; }).filter(function(o){
+      var n = o.n;
       if(kind!=='all' && n.kind!==kind) return false;
       if(scope==='intl' && (!n.region || n.region==='中国')) return false;
       return true;
-    }).sort(function(a,b){
-      var f=(b.featured?1:0)-(a.featured?1:0); if(f)return f;
-      return String(b.date||'').localeCompare(String(a.date||''));
     });
   }
   function render(){
@@ -237,15 +279,19 @@
     var box = document.getElementById('list');
     if(!slice.length){ box.innerHTML = '<li class="empty">该分类暂无动态。</li>'; }
     else{
-      box.innerHTML = slice.map(function(n){
-        var k = KINDS[n.kind] ? n.kind : 'law';
+      box.innerHTML = slice.map(function(o){
+        var n = o.n, k = KINDS[n.kind] ? n.kind : 'law';
         var reg = (n.region && n.region!=='中国') ? '<span class="np-region">'+esc(n.region)+'</span>' : '';
-        return '<li>'+
+        var rel = relatedList(sorted, o.i);
+        var relHtml = rel.length ? '<div class="np-rel"><span class="np-rel-label">相关动态</span>'+
+          rel.map(function(x){return '<a href="?jump='+x.j+'" title="'+esc(x.m.title)+'">'+esc(x.m.title)+'</a>';}).join('<span class="np-rel-sep">·</span>')+'</div>' : '';
+        return '<li id="n'+o.i+'">'+
           '<div class="np-meta"><time>'+esc(n.date)+'</time><span class="np-cat np-'+k+'">'+esc(n.category||KINDS[k])+'</span>'+reg+'</div>'+
           '<div class="np-body">'+
             '<a class="np-title" href="'+esc(n.url)+'" target="_blank" rel="noopener">'+esc(n.title)+'</a>'+
             aiBlock(n)+
             '<div class="np-foot"><span>'+esc(n.source||'')+'</span><span class="ext">查看原文 ↗</span></div>'+
+            relHtml+
           '</div></li>';
       }).join('');
     }
@@ -263,6 +309,12 @@
       else b.classList.toggle('on', scope==='all' && b.dataset.kind===kind);
     });
     syncURL();
+    if(jumpTo>=0){
+      var el = document.getElementById('n'+jumpTo);
+      if(el){ el.classList.add('flash'); el.scrollIntoView({behavior:'smooth',block:'center'}); }
+      history.replaceState(null,'',location.pathname + location.search + '#n' + jumpTo);
+      jumpTo = -1;
+    }
   }
   document.getElementById('filters').addEventListener('click',function(e){
     var sb = e.target.closest('button[data-scope]');
@@ -280,6 +332,11 @@
     .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
     .then(function(d){
       items = (d && d.items ? d.items : []).filter(function(n){return n&&n.title&&n.url;});
+      sorted = sortedItems();
+      var j = parseInt(new URLSearchParams(location.search).get('jump'),10);
+      if(!isNaN(j) && j>=0 && j<sorted.length){
+        jumpTo = j; kind = 'all'; scope = 'all'; page = Math.floor(j/PER_PAGE)+1;
+      }
       document.getElementById('updatedAt').textContent = (d&&d.updatedAt)||'—';
       renderBrief();
       render();
