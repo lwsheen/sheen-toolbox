@@ -493,6 +493,7 @@ var _hmt = _hmt || [];
   var TOOL_MAP = { map:{}, names:{} };
   var FULLTEXT = { laws:{} };
   var CURRENT_DRAWER_TITLE = '';
+  var LAW_LOAD_SEQ = 0;
   var DATA = [];
   var LOAD_ERR = false;
   var state = { big:'', sub:'', attr:'', status:'', q:'', page:1, size:20 };
@@ -792,12 +793,29 @@ var _hmt = _hmt || [];
   function renderDrawerArticles(kw){
     var law = FULLTEXT.laws[CURRENT_DRAWER_TITLE];
     var box = document.getElementById('rsDArts');
-    if(!law || !box) return;
+    if(!law || !box || !law.articles) return;
     var q = (kw || '').trim();
     var arr = law.articles.filter(function(a){ return !q || a.no.indexOf(q) >= 0 || a.text.indexOf(q) >= 0; });
     box.innerHTML = arr.length
       ? arr.map(function(a){ return '<div class="rs-d-art"><b>' + esc(a.no) + '</b>' + esc(a.text) + '</div>'; }).join('')
       : '<div class="rs-d-empty">未找到匹配条文</div>';
+  }
+  function loadLawArticles(law){
+    if(!law || !law.file || law.articles) return;
+    var seq = ++LAW_LOAD_SEQ;
+    fetch('../data/' + law.file, {cache:'no-cache'})
+      .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function(arts){
+        if(seq !== LAW_LOAD_SEQ || CURRENT_DRAWER_TITLE !== law.name) return;
+        law.articles = arts;
+        var s = document.getElementById('rsDSearch');
+        renderDrawerArticles(s ? s.value : '');
+      })
+      .catch(function(){
+        if(seq !== LAW_LOAD_SEQ || CURRENT_DRAWER_TITLE !== law.name) return;
+        var box = document.getElementById('rsDArts');
+        if(box) box.innerHTML = '<div class="rs-d-empty">全文加载失败，请点击下方官方入口查看原文。</div>';
+      });
   }
   function openDrawer(i){
     var r = LAST_ROWS[i];
@@ -832,10 +850,10 @@ var _hmt = _hmt || [];
       : '';
     var law = FULLTEXT.laws[CURRENT_DRAWER_TITLE];
     var fullHtml = law
-      ? '<details class="rs-d-fold" id="rsDFull" open><summary>站内阅读全文 <span class="rs-d-tag official">' + law.articles.length + ' 条</span></summary>'
+      ? '<details class="rs-d-fold" id="rsDFull" open><summary>站内阅读全文 <span class="rs-d-tag official">' + (law.count || (law.articles ? law.articles.length : 0)) + ' 条</span></summary>'
         + '<div class="rs-d-fold-body"><p class="rs-d-src">' + esc(law.version) + ' · 来源：' + esc(law.source) + '</p>'
         + '<input class="rs-d-search" id="rsDSearch" type="search" placeholder="搜索条号或正文关键词，如 第二十一条 / 隐患">'
-        + '<div class="rs-d-arts" id="rsDArts"></div>'
+        + '<div class="rs-d-arts" id="rsDArts">' + (law.articles ? '' : '<div class="rs-d-empty">正在加载条文…</div>') + '</div>'
         + '<p class="rs-d-src" style="margin:12px 0 0"><a href="' + esc(law.sourceUrl) + '" target="_blank" rel="noopener">核对国家法律法规数据库原文 ↗</a></p>'
         + '</div></details>'
       : '<div class="rs-d-no-full">该条暂未收录站内全文，可点击下方官方入口查看原文。</div>';
@@ -852,7 +870,10 @@ var _hmt = _hmt || [];
     var d = document.getElementById('rsDrawer');
     document.getElementById('rsDBody').innerHTML = body;
     document.getElementById('rsDBody').scrollTop = 0;
-    if(law) renderDrawerArticles('');
+    if(law){
+      if(law.articles) renderDrawerArticles('');
+      else loadLawArticles(law);
+    }
     d.classList.add('open');
     d.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
