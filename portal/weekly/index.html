@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>每周精选 · SHEEN 环境健康安全</title>
+  <meta name="description" content="SHEEN 每周精选：从当周中国及全球官方监管公开的 EHS 动态中提炼最值得关注的结论与关键要点，每周五更新。">
+  <link rel="canonical" href="https://lwsheen.pages.dev/weekly/">
+  <link rel="icon" href="/sheen-toolbox/favicon.ico" type="image/x-icon">
+  <style>
+    :root{
+      --brand-red:#F03752; --ink:#1F2937; --text-secondary:#4B5563; --text-tertiary:#6B7280;
+      --bg-page:#F8F9FA; --bg-card:#FFFFFF; --border:#E5E7EB; --border-light:#F3F4F6;
+      --radius:10px; --shadow:0 1px 3px rgba(31,41,55,.04);
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{background:var(--bg-page);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+    .topbar{background:rgba(255,255,255,.96);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:30}
+    .topbar-in{min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .nav{display:flex;align-items:center;white-space:nowrap}
+    .nav .sep{color:#9CA3AF;padding:0 12px;font-weight:400;user-select:none}
+    .hero{border-top:1px solid var(--brand-red);border-bottom:1px solid var(--border)}
+    .hero-in{padding:26px 0 24px}
+    .hero h1{font-size:clamp(24px,3vw,30px);font-weight:780;line-height:1.3}
+    .hero .lead{margin-top:7px;color:var(--text-secondary);font-size:13.5px;line-height:1.7;text-align:center}
+    .hero .lead b{color:var(--ink);font-weight:650}
+    main.wrap{padding-top:22px;padding-bottom:28px;max-width:1080px}
+    .wk-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--bg-card);border:1px solid var(--border);border-left:3px solid var(--brand-red);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px 18px;margin-bottom:16px;font-size:13px;color:var(--text-secondary)}
+    .wk-bar strong{color:var(--ink);font-weight:680}
+    .wk-tag{display:inline-block;font-size:10.5px;font-weight:700;color:#fff;background:var(--brand-red);padding:2px 8px;border-radius:60px;white-space:nowrap}
+    .wk-sep{color:#D1D5DB}
+    .wk-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 22px;margin-bottom:12px}
+    .wk-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+    .wk-region{font-size:10.5px;font-weight:600;color:var(--brand-red);background:#FDECEE;padding:1px 7px;border-radius:5px}
+    .wk-cat{font-size:10.5px;font-weight:600;color:#4B5563;background:#F3F4F6;padding:1px 7px;border-radius:5px}
+    .wk-date{margin-left:auto;font-size:12px;color:var(--text-tertiary);font-variant-numeric:tabular-nums}
+    .wk-title{display:block;font-size:16px;font-weight:700;line-height:1.5;color:var(--ink)}
+    .wk-title:hover{color:var(--brand-red)}
+    .wk-concl{margin-top:6px;font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.65}
+    .wk-list{margin:8px 0 0;padding-left:18px;font-size:12.5px;color:var(--text-secondary);line-height:1.75}
+    .wk-list li{margin:2px 0}
+    .wk-foot{margin-top:10px;padding-top:9px;border-top:1px dashed var(--border);display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--text-tertiary)}
+    .wk-foot .ext{color:var(--brand-red)}
+    .wk-foot .rel{color:var(--text-secondary)}
+    .wk-foot .rel:hover{color:var(--brand-red)}
+    .wk-sec{margin:22px 0 10px;font-size:14px;font-weight:680;color:var(--ink);display:flex;align-items:center;gap:8px}
+    .wk-sec::after{content:'';flex:1;height:1px;background:var(--border)}
+    .wk-index{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 22px}
+    .wk-group{padding:10px 0;border-bottom:1px solid var(--border-light)}
+    .wk-group:last-child{border-bottom:0}
+    .wk-group h3{font-size:12px;font-weight:680;color:var(--text-tertiary);margin-bottom:6px}
+    .wk-items{display:flex;flex-direction:column;gap:5px}
+    .wk-items a{font-size:13px;color:var(--text-secondary);line-height:1.55}
+    .wk-items a:hover{color:var(--brand-red)}
+    .wk-items time{font-size:11.5px;color:var(--text-tertiary);margin-right:8px;font-variant-numeric:tabular-nums}
+    .foot{margin-top:18px;text-align:center;font-size:12px;color:var(--text-tertiary);line-height:1.8}
+    .foot a{color:var(--text-tertiary);text-decoration:underline;text-underline-offset:3px}
+    @media(max-width:640px){
+      .wrap{padding:0 18px}
+      .hero-in{padding:22px 18px 20px}
+      .wk-card{padding:14px 16px}
+      .wk-index{padding:12px 16px}
+      .wk-bar{padding:11px 14px}
+      .wk-title{font-size:14.5px}
+    }
+    @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+  </style>
+<link rel="stylesheet" href="/sheen-toolbox/assets/portal-ui.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="/">SHEEN 环境健康安全</a>
+    <nav class="nav" aria-label="主导航">
+      <a href="/news/">合规动态</a><span class="sep" aria-hidden="true">|</span>
+      <a href="/laws/">法规标准</a><span class="sep" aria-hidden="true">|</span>
+      <a href="/accidents/">事故案例</a><span class="sep" aria-hidden="true">|</span>
+      <a href="/sheen-toolbox/">工具箱</a><span class="sep" aria-hidden="true">|</span>
+      <a href="/about/">关于</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-in">
+    <h1>每周精选 · 全球 EHS 合规要点</h1>
+    <p class="lead">每周五更新 · 从当周官方监管公开信息中精选最值得关注的结论 · <b>仅作线索，以官方原文为准</b></p>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="wk-bar" id="wkBar">加载中…</div>
+  <div id="wkTop"></div>
+  <h2 class="wk-sec">本周其他动态索引</h2>
+  <div class="wk-index" id="wkIndex"></div>
+  <footer class="foot">
+    <p>来源为中国及全球官方监管公开信息（应急管理部、生态环境部、市场监管总局、OSHA、EPA、CSB、HSE、ECHA、ILO 等） · <a href="/news/">查看全部合规动态 →</a></p>
+  </footer>
+</main>
+
+<script>
+(function(){
+  function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function K(n){
+    var map={law:'法规动态',standard:'标准动态',accident:'事故警示',practice:'实务问答'};
+    return map[n.kind]||n.category||'动态';
+  }
+  fetch('../data/ehs-news.json',{cache:'no-cache'})
+    .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+    .then(function(d){
+      var all=(d&&d.items?d.items:[]).filter(function(n){return n&&n.title&&n.url;});
+      var sorted=all.slice().sort(function(a,b){
+        var f=(b.featured?1:0)-(a.featured?1:0);
+        return f||String(b.date||'').localeCompare(String(a.date||''));
+      });
+      var byDate=all.slice().sort(function(a,b){return String(b.date||'').localeCompare(String(a.date||''));});
+      var ref=byDate[0]&&byDate[0].date?Date.parse(byDate[0].date):Date.now();
+      var week=byDate.filter(function(n){
+        var t=Date.parse(n.date||'');
+        return !isNaN(t)&&!isNaN(ref)&&(ref-t)<=7*86400000&&(ref-t)>=-86400000;
+      });
+      if(!week.length) week=byDate.slice(0,12);
+      var start=week[week.length-1].date, end=week[0].date;
+      var regions={}; week.forEach(function(n){regions[n.region||'其他']=1;});
+      var regionN=Object.keys(regions).length;
+      var cats={}; week.forEach(function(n){cats[K(n)]=(cats[K(n)]||0)+1;});
+      document.getElementById('wkBar').innerHTML=
+        '<span class="wk-tag">本周速览</span><strong>'+esc(start)+' — '+esc(end)+'</strong>'+
+        '<span class="wk-sep">|</span>共 <strong>'+week.length+'</strong> 条'+
+        '<span class="wk-sep">|</span>覆盖 <strong>'+regionN+'</strong> 个地区'+
+        '<span class="wk-sep">|</span>'+Object.keys(cats).map(function(k){return esc(k)+' '+cats[k];}).join(' · ');
+
+      var picked=[], used={};
+      week.slice().sort(function(a,b){
+        var f=(b.featured?1:0)-(a.featured?1:0);
+        return f||String(b.date||'').localeCompare(String(a.date||''));
+      }).forEach(function(n){
+        var r=n.region||'其他';
+        if(picked.length<5 && !used[r]){ used[r]=1; picked.push(n); }
+      });
+      week.slice().sort(function(a,b){
+        var f=(b.featured?1:0)-(a.featured?1:0);
+        return f||String(b.date||'').localeCompare(String(a.date||''));
+      }).forEach(function(n){
+        if(picked.length<5 && picked.indexOf(n)<0) picked.push(n);
+      });
+      picked.sort(function(a,b){
+        var f=(b.featured?1:0)-(a.featured?1:0);
+        return f||String(b.date||'').localeCompare(String(a.date||''));
+      });
+      var idx={}; sorted.forEach(function(n,i){idx[n.url]=i;});
+      document.getElementById('wkTop').innerHTML=picked.map(function(n){
+        var pts=Array.isArray(n.keyPoints)?n.keyPoints.filter(Boolean):[];
+        var j=idx[n.url];
+        return '<article class="wk-card">'+
+          '<div class="wk-head"><span class="wk-region">'+esc(n.region||'其他')+'</span><span class="wk-cat">'+esc(K(n))+'</span>'+
+            (n.featured?'<span class="wk-cat" style="color:#B42318;background:#FDECEE">重点</span>':'')+
+            '<span class="wk-date">'+esc(n.date)+'</span></div>'+
+          '<a class="wk-title" href="'+esc(n.url)+'" target="_blank" rel="noopener">'+esc(n.title)+'</a>'+
+          (n.takeaway?'<p class="wk-concl">'+esc(n.takeaway)+'</p>':'')+
+          (pts.length?'<ul class="wk-list">'+pts.map(function(p){return '<li>'+esc(p)+'</li>';}).join('')+'</ul>':'')+
+          '<div class="wk-foot"><span>'+esc(n.source||'')+'</span><a class="ext" href="'+esc(n.url)+'" target="_blank" rel="noopener">官方原文 ↗</a>'+
+            (j!=null?'<a class="rel" href="../news/?jump='+j+'">站内关联 →</a>':'')+'</div>'+
+        '</article>';
+      }).join('');
+      var rest=week.filter(function(n){return picked.indexOf(n)<0;});
+      var groups={}, order=[];
+      rest.forEach(function(n){
+        var r=n.region||'其他';
+        if(!groups[r]){groups[r]=[];order.push(r);}
+        groups[r].push(n);
+      });
+      order.sort(function(a,b){return (a==='中国'?-1:b==='中国'?1:0)||groups[b].length-groups[a].length;});
+      document.getElementById('wkIndex').innerHTML=order.length?order.map(function(r){
+        return '<div class="wk-group"><h3>'+esc(r)+' · '+groups[r].length+' 条</h3><div class="wk-items">'+
+          groups[r].map(function(n){
+            return '<a href="'+esc(n.url)+'" target="_blank" rel="noopener"><time>'+esc(n.date)+'</time>'+esc(n.title)+'</a>';
+          }).join('')+'</div></div>';
+      }).join(''):'<div class="wk-items">本周精选已覆盖全部动态。</div>';
+    })
+    .catch(function(){
+      document.getElementById('wkBar').textContent='本周精选暂未加载成功，请稍后刷新。';
+    });
+})();
+</script>
+</body>
+</html>
