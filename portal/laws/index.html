@@ -92,8 +92,6 @@
   .rs-ext{font-size:11.5px;color:var(--brand-red);text-decoration:none;margin-left:8px;white-space:nowrap}
   .rs-ext:hover{text-decoration:underline}
   .rs-ext.is-view{font-weight:500}
-  .rs-name-link{color:inherit;text-decoration:none}
-  .rs-name-link:hover{color:var(--brand-red);text-decoration:underline}
   .rs-table td.rs-name-cell{min-width:260px}
   .ce-input{width:100%;min-height:84px;resize:vertical;font-size:14px;line-height:1.6;padding:10px 12px;border:1.5px solid var(--border);border-radius:var(--radius-md);font-family:inherit;color:var(--text-primary);background:var(--bg-card)}
   .ce-input:focus{outline:none;border-color:var(--brand-red)}
@@ -239,6 +237,72 @@ var _hmt = _hmt || [];
     .rs-pager{justify-content:center;gap:8px;margin:12px 0}
     .rs-pg-info{flex:1 1 100%;text-align:center}
     .rs-pg-btns{justify-content:center}
+    .rs-dl-grid{grid-template-columns:1fr 1fr}
+  }
+  /* 站内法规详情抽屉 */
+  #rsDrawer{position:fixed;inset:0;z-index:200;display:none}
+  #rsDrawer.open{display:block}
+  .rs-drawer-mask{position:absolute;inset:0;background:rgba(16,20,30,.46);backdrop-filter:blur(2px)}
+  .rs-drawer{position:absolute;top:0;right:0;bottom:0;width:min(920px,78vw);background:#fff;box-shadow:-12px 0 42px rgba(16,20,30,.18);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .22s ease,width .22s ease}
+  #rsDrawer.open .rs-drawer{transform:translateX(0)}
+  #rsDrawer.is-wide .rs-drawer{width:100vw}
+  .rs-drawer-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 22px;border-bottom:1px solid var(--border);flex:none}
+  .rs-drawer-head .rs-dkicker{font-size:12px;font-weight:650;color:var(--brand-red);letter-spacing:.4px}
+  .rs-drawer-actions{display:flex;align-items:center;gap:8px}
+  .rs-drawer-close,.rs-drawer-expand{width:32px;height:32px;border:1px solid var(--border);border-radius:8px;background:#fff;color:var(--text-secondary);cursor:pointer;font-size:16px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+  .rs-drawer-close:hover,.rs-drawer-expand:hover{border-color:var(--brand-red);color:var(--brand-red)}
+  #rsDrawer.is-wide .rs-drawer-expand{border-color:var(--brand-red);color:var(--brand-red);background:#FFF8F9}
+  .rs-drawer-body{flex:1;overflow:auto;padding:22px 24px 28px}
+  .rs-d-title{margin:0;font-size:20px;line-height:1.45;font-weight:700;color:var(--text-primary)}
+  .rs-d-badges{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 18px}
+  .rs-d-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;padding:16px 18px;background:var(--bg-page);border:1px solid var(--border);border-radius:10px}
+  .rs-dl{margin:0;min-width:0}
+  .rs-dl dt{font-size:11.5px;color:var(--text-tertiary);margin-bottom:4px}
+  .rs-dl dd{margin:0;font-size:13.5px;color:var(--text-primary);font-weight:550;line-height:1.5;word-break:break-word}
+  .rs-dl dd.is-mono{font-family:var(--font-mono,monospace);font-size:12.5px}
+  .rs-dl.is-wide{grid-column:1/-1}
+  .rs-d-sec{margin-top:22px}
+  .rs-d-sec h4{margin:0 0 10px;font-size:13px;font-weight:650;color:var(--text-secondary)}
+  .rs-d-tools{display:flex;gap:6px;flex-wrap:wrap}
+  .rs-d-empty{font-size:12.5px;color:var(--text-tertiary)}
+  .rs-d-cta{display:flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px;margin-top:22px;border-radius:8px;background:var(--brand-red);color:#fff;font-size:14px;font-weight:650;text-decoration:none;transition:background .15s}
+  .rs-d-cta:hover{background:#C8253E;color:#fff}
+  .rs-d-disclaimer{margin-top:14px;font-size:11.5px;line-height:1.7;color:var(--text-tertiary)}
+  .rs-d-fold{border:1px solid var(--border);border-radius:10px;background:#fff;margin-top:12px;overflow:hidden}
+  .rs-d-fold>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;cursor:pointer;font-size:13.5px;font-weight:650;color:var(--text-primary);list-style:none;background:#FFF8F9}
+  .rs-d-fold>summary::-webkit-details-marker{display:none}
+  .rs-d-fold>summary::after{content:"▾";font-size:11px;color:var(--brand-red)}
+  .rs-d-fold:not([open])>summary::after{content:"▸"}
+  .rs-d-fold .rs-d-fold-body{padding:12px 14px 14px;border-top:1px solid var(--border)}
+  .rs-d-tag{display:inline-block;font-size:10.5px;font-weight:600;padding:1px 6px;border-radius:4px;background:#FFF6E8;color:#9A6700;margin-left:6px}
+  .rs-d-tag.official{background:#ECFDF3;color:#166534}
+  .rs-d-kp{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px}
+  .rs-d-kp li{padding:9px 11px;border-radius:8px;background:var(--bg-page);font-size:12.5px;line-height:1.65;color:var(--text-primary)}
+  .rs-d-kp li b{color:var(--brand-red);font-weight:650;margin-right:6px}
+  .rs-d-kp li p{margin:3px 0 0;color:var(--text-secondary)}
+  .rs-d-search{width:100%;box-sizing:border-box;height:36px;padding:0 11px;border:1px solid var(--border);border-radius:7px;font:inherit;font-size:13px;color:var(--text-primary);outline:none;margin-bottom:10px}
+  .rs-d-search:focus{border-color:var(--brand-red)}
+  .rs-d-arts{max-height:420px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding-right:2px}
+  .rs-d-art{font-size:13px;line-height:1.85;color:var(--text-primary)}
+  .rs-d-art b{color:var(--brand-red);font-weight:650;margin-right:6px}
+  .rs-d-src{font-size:11.5px;color:var(--text-tertiary);line-height:1.7;margin:0 0 10px}
+  .rs-d-src a{color:var(--brand-red);text-decoration:none}
+  .rs-d-src a:hover{text-decoration:underline}
+  #rsList .rs-table tbody tr[data-row]{cursor:pointer}
+  #rsList .rs-table tbody tr[data-row]:hover{background:#FFF8F9}
+  .rs-name-link{display:inline;text-align:left;border:0;background:none;padding:0;font:inherit;font-weight:600;color:var(--text-primary);cursor:pointer}
+  .rs-name-link:hover{color:var(--brand-red);text-decoration:underline}
+  @media (min-width:1024px){
+    .rs-drawer-body{padding:26px 34px 36px}
+    .rs-drawer-head{padding:16px 34px}
+    .rs-d-title{font-size:23px}
+    .rs-d-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .rs-d-arts{max-height:min(62vh,720px)}
+    .rs-d-art{font-size:14px;line-height:1.9}
+  }
+  @media (max-width:900px){
+    #rsDrawer .rs-drawer{width:100vw}
+    .rs-drawer-expand{display:none}
   }
 </style>
 <link rel="stylesheet" href="/sheen-toolbox/assets/portal-ui.css">
@@ -250,7 +314,7 @@ var _hmt = _hmt || [];
     <nav class="nav" aria-label="主导航">
       <a href="/news/">合规动态</a><span class="sep" aria-hidden="true">|</span>
       <a href="/laws/" class="active">法规标准</a><span class="sep" aria-hidden="true">|</span>
-      <a href="/accidents/">事故调查报告</a><span class="sep" aria-hidden="true">|</span>
+      <a href="/accidents/">事故案例</a><span class="sep" aria-hidden="true">|</span>
       <a href="/videos/">培训视频</a><span class="sep" aria-hidden="true">|</span><a href="/sheen-toolbox/">工具箱</a><span class="sep" aria-hidden="true">|</span>
       <a href="/about/">关于</a>
     </nav>
@@ -292,8 +356,22 @@ var _hmt = _hmt || [];
     <div id="rsPager" class="rs-pager-slot"></div>
 
     <div class="rs-note">
-      <i class="fa-solid fa-circle-info"></i> 数据由 EHS 法规清单 CSV 驱动（当前共 <span id="rsTotal"></span> 条 · 同步日期 <span id="rsSync">—</span>）；点名称或「在线查看 ↗」直达官方全文/题录页，「官方检索 ↗」需到官网检索。法律法规以官方现行版本为准，标准原文版权归发布单位，本站仅作检索索引；部分条目未收录标准号或日期，请以官方发布为准。
+      <i class="fa-solid fa-circle-info"></i> 数据由 EHS 法规清单 CSV 驱动（当前共 <span id="rsTotal"></span> 条 · 同步日期 <span id="rsSync">—</span>）；点名称或列表行在站内查看详情，「在线查看 ↗」直达官方全文/题录页，「官方检索 ↗」需到官网检索。法律法规以官方现行版本为准，标准原文版权归发布单位，本站仅作检索索引；部分条目未收录标准号或日期，请以官方发布为准。
     </div>
+
+  <div id="rsDrawer" role="dialog" aria-modal="true" aria-labelledby="rsDTitle" aria-hidden="true">
+    <div class="rs-drawer-mask" data-close="1"></div>
+    <div class="rs-drawer">
+      <div class="rs-drawer-head">
+        <span class="rs-dkicker">法规标准详情</span>
+        <div class="rs-drawer-actions">
+          <button type="button" class="rs-drawer-expand" id="rsDExpand" aria-label="放大至全屏" aria-pressed="false" title="放大至全屏"><i class="fa-solid fa-expand"></i></button>
+          <button type="button" class="rs-drawer-close" data-close="1" aria-label="关闭详情">✕</button>
+        </div>
+      </div>
+      <div class="rs-drawer-body" id="rsDBody"></div>
+    </div>
+  </div>
   </div>
 
   <div id="tabEval" style="display:none">
@@ -411,6 +489,8 @@ var _hmt = _hmt || [];
   var STATUS_CLS = {"现行":"rs-status-on","即将实施":"rs-status-soon","废止":"rs-status-off"};
   var PAGE_SIZES = [20,50,100];
   var TOOL_MAP = { map:{}, names:{} };
+  var FULLTEXT = { laws:{} };
+  var CURRENT_DRAWER_TITLE = '';
   var DATA = [];
   var LOAD_ERR = false;
   var state = { big:'', sub:'', attr:'', status:'', q:'', page:1, size:20 };
@@ -664,9 +744,11 @@ var _hmt = _hmt || [];
   }
 
   /* ---------- 列表渲染（只渲染当前页） ---------- */
+  var LAST_ROWS = [];
   function tableFor(rows){
+    LAST_ROWS = rows;
     var h = '<table class="rs-table"><thead><tr><th style="width:44%">法规/标准</th><th style="width:18%">标准号/文号</th><th style="width:16%">属性/类型</th><th>对应工具 · 来源</th></tr></thead><tbody>';
-    rows.forEach(function(r){
+    rows.forEach(function(r, i){
       var isCase = r['资料大类'] === '事故调查报告';
       var badges = statusTag(effStatus(r));
       if(isCase) badges += '<span class="rs-badge rs-badge-case">非法规 · 调查案例</span>';
@@ -679,10 +761,8 @@ var _hmt = _hmt || [];
       }).join('');
       var ext = extLinkHtml(r);
       var toolsHtml = (tools || ext) ? '<div class="rs-tools">' + tools + ext + '</div>' : '';
-      var u = r['官方链接'] || '';
-      var nameHtml = hl(r['名称']);
-      if(isDeepLink(u)) nameHtml = '<a class="rs-name-link" href="' + esc(u) + '" target="_blank" rel="noopener" title="打开官方在线阅读页">' + nameHtml + '</a>';
-      h += '<tr>'
+      var nameHtml = '<button type="button" class="rs-name-link" data-row="' + i + '" title="站内查看详情">' + hl(r['名称']) + '</button>';
+      h += '<tr data-row="' + i + '">'
         + '<td class="rs-name-cell">' + nameHtml + badges + (sub ? '<div class="rs-sub">' + esc(sub) + '</div>' : '') + '</td>'
         + '<td class="rs-stdno' + (r['标准号或文号'] ? '' : ' is-empty') + '" data-label="标准号">' + (r['标准号或文号'] ? hl(r['标准号或文号']) : '—') + '</td>'
         + '<td' + (attr ? ' data-label="属性/类型"' : ' class="is-empty" data-label="属性/类型"') + '>' + (attr ? esc(attr) : '—') + '</td>'
@@ -691,6 +771,131 @@ var _hmt = _hmt || [];
     });
     return h + '</tbody></table>';
   }
+
+  /* ---------- 站内详情抽屉 ---------- */
+  function dlField(label, val, cls, wide){
+    if(!val) return '';
+    return '<div class="rs-dl' + (wide ? ' is-wide' : '') + '"><dt>' + esc(label) + '</dt>'
+      + '<dd' + (cls ? ' class="' + cls + '"' : '') + '>' + esc(val) + '</dd></div>';
+  }
+  function keyPointsOf(title){
+    if(typeof SAMPLES === 'undefined' || !title) return [];
+    var out = [];
+    Object.keys(SAMPLES).forEach(function(k){
+      (SAMPLES[k] || []).forEach(function(a){ if(a.law === title) out.push(a); });
+    });
+    return out.slice(0, 6);
+  }
+  function renderDrawerArticles(kw){
+    var law = FULLTEXT.laws[CURRENT_DRAWER_TITLE];
+    var box = document.getElementById('rsDArts');
+    if(!law || !box) return;
+    var q = (kw || '').trim();
+    var arr = law.articles.filter(function(a){ return !q || a.no.indexOf(q) >= 0 || a.text.indexOf(q) >= 0; });
+    box.innerHTML = arr.length
+      ? arr.map(function(a){ return '<div class="rs-d-art"><b>' + esc(a.no) + '</b>' + esc(a.text) + '</div>'; }).join('')
+      : '<div class="rs-d-empty">未找到匹配条文</div>';
+  }
+  function openDrawer(i){
+    var r = LAST_ROWS[i];
+    if(!r) return;
+    CURRENT_DRAWER_TITLE = r['名称'] || '';
+    var isCase = r['资料大类'] === '事故调查报告';
+    var badges = statusTag(effStatus(r));
+    if(isCase) badges += '<span class="rs-badge rs-badge-case">非法规 · 调查案例</span>';
+    if(isCase && (r['ima路径'] || '').indexOf('CSB') >= 0) badges += '<span class="rs-badge rs-badge-csb">含安全建议，非合规依据</span>';
+    var fields = dlField('标准号 / 文号', r['标准号或文号'], 'is-mono')
+      + dlField('资料大类', r['资料大类'])
+      + dlField('标准属性 / 报告类型', attrOf(r))
+      + dlField('原分类', r['原分类名称'] || r['原分类编号'])
+      + dlField('发布机构', r['发布机构'])
+      + dlField('发布日期', r['发布日期'])
+      + dlField('实施日期', r['实施日期'])
+      + dlField('替代关系', r['替代关系'], '', true)
+      + dlField('资料属性', r['资料属性'], '', true)
+      + (isCase ? dlField('事故等级或来源', r['事故等级或来源'], '', true) : '');
+    var tools = (TOOL_MAP.map[r['名称']] || []).map(function(t){
+      var tn = TOOL_MAP.names[t] || t;
+      return '<a class="rs-tool" href="/sheen-toolbox/' + encodeURI(t) + '/" title="' + esc(tn) + '">' + esc(tn) + '</a>';
+    }).join('');
+    var u = r['官方链接'] || '';
+    var kps = keyPointsOf(CURRENT_DRAWER_TITLE);
+    var kpHtml = kps.length
+      ? '<details class="rs-d-fold"><summary>关键条文速览 <span class="rs-d-tag">AI 整理 · 非全文</span></summary>'
+        + '<div class="rs-d-fold-body"><ul class="rs-d-kp">' + kps.map(function(a){
+            return '<li><b>' + esc(a.no) + '</b>' + esc(a.summary)
+              + (a.requirement ? '<p>' + esc(a.requirement) + '</p>' : '') + '</li>';
+          }).join('') + '</ul><div class="rs-d-disclaimer">由 AI 从真实条文中提炼，仅供检索参考；完整表述与合规判定以官方原文为准。</div></div></details>'
+      : '';
+    var law = FULLTEXT.laws[CURRENT_DRAWER_TITLE];
+    var fullHtml = law
+      ? '<details class="rs-d-fold" id="rsDFull"><summary>站内阅读全文 <span class="rs-d-tag official">' + law.articles.length + ' 条</span></summary>'
+        + '<div class="rs-d-fold-body"><p class="rs-d-src">' + esc(law.version) + ' · 来源：' + esc(law.source)
+        + ' · <a href="' + esc(law.sourceUrl) + '" target="_blank" rel="noopener">官方原文 ↗</a></p>'
+        + '<input class="rs-d-search" id="rsDSearch" type="search" placeholder="搜索条号或正文关键词，如 第二十一条 / 隐患">'
+        + '<div class="rs-d-arts" id="rsDArts"></div></div></details>'
+      : '';
+    var body = '<h3 class="rs-d-title" id="rsDTitle">' + esc(CURRENT_DRAWER_TITLE) + '</h3>'
+      + '<div class="rs-d-badges">' + badges + '</div>'
+      + '<div class="rs-d-grid">' + (fields || '<div class="rs-d-empty">暂无结构化字段</div>') + '</div>'
+      + fullHtml + kpHtml
+      + '<div class="rs-d-sec"><h4>对应工具</h4>' + (tools || '<span class="rs-d-empty">该条暂未关联工具</span>') + '</div>'
+      + (u ? '<a class="rs-d-cta" href="' + esc(u) + '" target="_blank" rel="noopener">'
+        + (isDeepLink(u) ? '打开官方全文 / 题录页' : '前往官方站检索')
+        + ' <i class="fa-solid fa-arrow-up-right-from-square"></i></a>' : '')
+      + '<div class="rs-d-disclaimer">标准原文版权归发布单位，本站仅提供题录与检索索引；实际合规判定请以官方现行文本为准。</div>';
+    var d = document.getElementById('rsDrawer');
+    document.getElementById('rsDBody').innerHTML = body;
+    document.getElementById('rsDBody').scrollTop = 0;
+    d.classList.add('open');
+    d.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    var closeBtn = d.querySelector('.rs-drawer-close');
+    if(closeBtn) closeBtn.focus();
+  }
+  function closeDrawer(){
+    var d = document.getElementById('rsDrawer');
+    if(!d) return;
+    d.classList.remove('open', 'is-wide');
+    d.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    var exp = document.getElementById('rsDExpand');
+    if(exp){ exp.innerHTML = '<i class="fa-solid fa-expand"></i>'; exp.setAttribute('aria-pressed', 'false'); exp.setAttribute('aria-label', '放大至全屏'); exp.title = '放大至全屏'; }
+  }
+  document.addEventListener('click', function(e){
+    if(!e.target || !e.target.closest) return;
+    var expBtn = e.target.closest('#rsDExpand');
+    if(expBtn){
+      var dw = document.getElementById('rsDrawer');
+      var wide = dw.classList.toggle('is-wide');
+      expBtn.innerHTML = wide ? '<i class="fa-solid fa-compress"></i>' : '<i class="fa-solid fa-expand"></i>';
+      expBtn.setAttribute('aria-pressed', wide ? 'true' : 'false');
+      expBtn.setAttribute('aria-label', wide ? '还原抽屉宽度' : '放大至全屏');
+      expBtn.title = wide ? '还原宽度' : '放大至全屏';
+      return;
+    }
+    var cls = e.target.closest('#rsDrawer [data-close]');
+    if(cls){ closeDrawer(); return; }
+    var row = e.target.closest('#rsList [data-row]');
+    if(!row || e.target.closest('a')) return;
+    openDrawer(parseInt(row.getAttribute('data-row'), 10));
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && document.getElementById('rsDrawer').classList.contains('open')) closeDrawer();
+  });
+  (function(){
+    var bodyEl = document.getElementById('rsDBody');
+    bodyEl.addEventListener('input', function(e){
+      if(e.target && e.target.id === 'rsDSearch') renderDrawerArticles(e.target.value);
+    });
+    bodyEl.addEventListener('toggle', function(e){
+      if(e.target && e.target.id === 'rsDFull' && e.target.open){
+        var s = document.getElementById('rsDSearch');
+        renderDrawerArticles(s ? s.value : '');
+      }
+    }, true);
+  })();
+
   function pageList(cur, pages){
     var out = [], i;
     if(pages <= 7){ for(i = 1; i <= pages; i++) out.push(i); return out; }
@@ -860,9 +1065,14 @@ var _hmt = _hmt || [];
   var pMap = fetch('../data/tool-map.json', {cache:'no-cache'})
     .then(function(r){ return r.ok ? r.json() : {}; })
     .catch(function(){ return {}; });
-  Promise.all([pCsv, pMap]).then(function(res){
+  var pFull = fetch('../data/law-fulltext.json', {cache:'no-cache'})
+    .then(function(r){ return r.ok ? r.json() : {laws:[]}; })
+    .catch(function(){ return {laws:[]}; });
+  Promise.all([pCsv, pMap, pFull]).then(function(res){
     var tm = res[1] || {};
     TOOL_MAP = { map: (tm && tm.map) || {}, names: (tm && tm.names) || {} };
+    FULLTEXT.laws = {};
+    (((res[2] || {}).laws) || []).forEach(function(l){ if(l && l.name) FULLTEXT.laws[l.name] = l; });
     init(res[0]);
   });
 })();
