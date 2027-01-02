@@ -613,6 +613,7 @@ var _hmt = _hmt || [];
         if(st.big === '标准' && r['标准属性'] !== st.attr) return false;
         else if(st.big === '事故调查报告' && r['报告类型'] !== st.attr) return false;
       }
+      if(st.excludeRepealed && effStatus(r) === '废止') return false;
       if(st.status && effStatus(r) !== st.status) return false;
       if(q){
         var hay = norm([r['名称'], r['标准号或文号'], r['发布机构'], r['原分类名称'], attrOf(r)].join(' ')).toLowerCase();
@@ -629,7 +630,7 @@ var _hmt = _hmt || [];
 
   /* ---------- 汇总 ---------- */
   function renderSummary(){
-    var c = countBy(DATA, function(r){ return r['资料大类']; });
+    var c = countBy(DATA.filter(function(r){ return effStatus(r) !== '废止'; }), function(r){ return r['资料大类']; });
     document.getElementById('rsSummary').innerHTML =
       '<span class="rs-stat">法律法规 <b>' + (c['法律法规'] || 0) + '</b></span>' +
       '<span class="rs-stat">标准 <b>' + (c['标准'] || 0) + '</b></span>';
@@ -740,7 +741,7 @@ var _hmt = _hmt || [];
 
     var baseForStatus = baseFilter({big:state.big, sub:state.sub, attr:state.attr, q:state.q});
     var ms = countBy(baseForStatus, effStatus);
-    var statusItems = [{val:'', label:'全部', n: baseForStatus.length}].concat(STATUSES.map(function(s){
+    var statusItems = [{val:'', label:'有效', n: baseForStatus.length - (ms['废止'] || 0)}].concat(STATUSES.map(function(s){
       return {val:s, label:s, n: ms[s] || 0, hideZero:true};
     }));
     fill(document.getElementById('fStatus'), statusItems, state.status, function(v){ state.status = v; state.page = 1; renderFilters(); apply(true); });
@@ -955,7 +956,7 @@ var _hmt = _hmt || [];
     if(b) b.innerHTML = html;
   }
   function render(){
-    var rows = baseFilter(state);
+    var rows = baseFilter(Object.assign({}, state, {excludeRepealed: !state.status}));
     rows.sort(function(a, b){ var ka = sortKey(a), kb = sortKey(b); return ka < kb ? -1 : ka > kb ? 1 : 0; });
     var total = rows.length, size = state.size;
     var pages = Math.max(1, Math.ceil(total / size));
