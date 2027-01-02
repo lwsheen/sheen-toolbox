@@ -53,18 +53,21 @@ html,body{background:var(--bg-page)!important}
 .portal-back a{color:var(--brand-red-deep);font-weight:600}
 .portal-back a:hover{text-decoration:underline}
 
-/* ========== 2. 页面抬头：居中主标题 + 22×3px 短红线 ========== */
+/* ========== 2. 页面抬头：功能页左对齐紧凑 / Hero 页保持居中 ========== */
 .page-title,.hero-in h1{
-  display:block!important;text-align:center!important;font-size:22px!important;font-weight:700!important;
-  color:var(--ink)!important;letter-spacing:-.2px!important;line-height:1.4!important;
-  margin:18px 0 14px!important
+  display:block!important;font-size:22px!important;font-weight:700!important;
+  color:var(--ink)!important;letter-spacing:-.2px!important;line-height:1.4!important
 }
+.page-title{text-align:left!important;margin:22px 0 7px!important}
+.hero-in h1{text-align:center!important;margin:18px 0 14px!important}
 .page-title::before{display:none!important}
 .page-title::after,.hero-in h1::after{
-  content:"";display:block;width:22px;height:3px;border-radius:2px;background:var(--brand-red);margin:7px auto 0
+  content:"";display:block;width:22px;height:3px;border-radius:2px;background:var(--brand-red)
 }
+.page-title::after{margin:8px 0 0!important}
+.hero-in h1::after{margin:7px auto 0}
 .page-title i{color:var(--brand-red);font-size:17px;margin-left:4px}
-.page-subtitle{text-align:center;font-size:13px;color:var(--text-tertiary)!important;margin:0 0 18px;line-height:1.6}
+.page-subtitle{text-align:left!important;font-size:13px;color:var(--text-tertiary)!important;margin:0 0 18px;line-height:1.7;max-width:920px}
 .hero{background:transparent!important;border:0!important}
 .hero-in{padding:18px 0 10px}
 .hero-in .lead{text-align:center;font-size:13px;color:var(--text-tertiary);margin-top:6px;line-height:1.6}
@@ -147,6 +150,34 @@ body#main-content .topbar,body#main-content .sheen-header{position:relative!impo
 .sheen-footer a:hover,.foot a:hover{text-decoration:underline}
 .tm-disc{color:var(--text-tertiary)!important;font-size:12px!important;text-align:center!important}
 .footer-extras{max-width:1080px}
+
+/* ========== 5b. 布局精修：红色克制 + 顶栏统一 + 表格/索引降噪 ========== */
+/* 红色只留给当前选中 / 主 CTA / 关键提示；来源外链与页脚回中性灰 */
+.rs-tools a,.foot a,.sheen-footer a{color:var(--text-tertiary)!important;font-weight:500!important}
+.rs-tools a:hover,.foot a:hover,.sheen-footer a:hover{color:var(--brand-red-deep)!important;font-weight:600!important}
+.rs-tab:hover{color:var(--ink)!important}
+.rs-note,.ac-note,.note{
+  background:var(--bg-card)!important;border:1px solid var(--border)!important;
+  border-left:3px solid var(--brand-red)!important;color:var(--text-secondary)!important
+}
+/* 法规表空值与来源降噪 */
+.rs-table td.is-empty{color:#C3C9D2!important}
+.rs-table td{line-height:1.65!important}
+/* 工具箱顶栏与门户顶栏统一：同尺寸红盾牌、同字重、收起独立白色返回条 */
+.sheen-header-brand .sheen-logo{width:26px!important;height:26px!important;border-radius:5px!important}
+.sheen-header-brand strong{font-size:16px!important;font-weight:800!important;letter-spacing:.5px!important}
+.sheen-header-brand .brand-wordmark span{color:rgba(255,255,255,.48)!important}
+.sheen-header{position:sticky!important;top:0!important;z-index:40!important}
+.toolbar-portal-link{
+  display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;
+  color:rgba(255,255,255,.78)!important;padding:5px 11px;border:1px solid rgba(255,255,255,.18);
+  border-radius:60px;margin-left:14px;transition:color .18s,border-color .18s,background .18s
+}
+.toolbar-portal-link:hover{color:#fff!important;border-color:var(--brand-red);background:rgba(240,55,82,.12)}
+/* 每周精选长索引：收紧行距、加强分组节奏 */
+.wk-index,.wk-group{margin-bottom:14px}
+.wk-group + .wk-group{padding-top:12px;border-top:1px solid var(--border-light)}
+.wk-sec{margin:20px 0 12px;font-size:16px;font-weight:700;color:var(--ink)}
 
 /* ========== 6. 移动端 ========== */
 @media(max-width:640px){
