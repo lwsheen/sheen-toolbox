@@ -1,10 +1,10 @@
 {
  "updatedAt": "2027-01-02",
- "total": 365,
+ "total": 369,
  "laws": 82,
  "standards": 221,
  "aux": 50,
- "accidents": 12,
+ "accidents": 16,
  "core": 303,
  "tools": 67,
  "upcoming": [
@@ -54,7 +54,10 @@
  "accidentSources": {
   "MEM": 1,
   "LOCAL": 10,
-  "CSB": 1
+  "CSB": 2,
+  "HSE": 1,
+  "OSHA": 1,
+  "SWA": 1
  },
  "latestAccident": {
   "date": "2026-12-31",
