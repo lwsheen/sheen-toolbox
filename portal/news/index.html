@@ -35,19 +35,6 @@
     .hero .lead b{color:var(--ink);font-weight:650}
 
     main.wrap{padding-top:22px;padding-bottom:28px}
-    .brief{background:var(--bg-card);border:1px solid var(--border);border-left:3px solid var(--brand-red);border-radius:10px;box-shadow:var(--shadow);padding:14px 20px;margin-bottom:16px}
-    .brief-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:9px}
-    .brief-tag{display:inline-block;font-size:10.5px;font-weight:700;color:#fff;background:var(--brand-red);padding:2px 8px;border-radius:60px;white-space:nowrap;letter-spacing:.2px}
-    .brief-title{font-size:14px;font-weight:680;color:var(--ink)}
-    .brief-note{margin-left:auto;font-size:11.5px;color:var(--text-tertiary)}
-    .brief-more{color:var(--brand-red);font-weight:600;margin-left:10px}
-    .brief-more:hover{text-decoration:underline;text-underline-offset:2px}
-    .brief-list{list-style:none;display:flex;flex-direction:column;gap:7px}
-    .brief-list li{display:flex;align-items:baseline;gap:9px;font-size:13px;line-height:1.6}
-    .brief-region{flex:0 0 auto;min-width:40px;font-size:10.5px;font-weight:600;color:var(--brand-red);background:#FDECEE;padding:1px 6px;border-radius:5px;text-align:center;white-space:nowrap}
-    .brief-list a{flex:1;min-width:0;color:var(--ink)}
-    .brief-list a:hover{color:var(--brand-red)}
-    .brief-date{flex:0 0 auto;font-size:11.5px;color:var(--text-tertiary);font-variant-numeric:tabular-nums}
     .panel{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
     .filters{display:flex;align-items:center;gap:4px;padding:12px 18px;border-bottom:1px solid var(--border-light);flex-wrap:wrap}
     .filters button{background:transparent;border:0;cursor:pointer;font:inherit;font-size:13px;font-weight:650;color:var(--text-secondary);padding:5px 12px;border-radius:7px;transition:.15s}
@@ -62,9 +49,9 @@
     .np-meta time{font-size:12px;color:var(--text-tertiary);font-variant-numeric:tabular-nums}
     .np-cat{display:inline-block;font-size:11px;font-weight:600;padding:1px 8px;border-radius:5px;white-space:nowrap}
     .np-region{display:inline-block;font-size:10.5px;font-weight:600;padding:1px 7px;border-radius:5px;background:#EEF2FF;color:#3B4E8A;white-space:nowrap}
-    .np-law{background:#F3F4F6;color:#4B5563}
-    .np-standard{background:#EDF3F7;color:#1F5673}
+    .np-law{background:#EDF1F5;color:#475569}
     .np-accident{background:#FDECEE;color:#B42318}
+    .np-enforcement{background:#EEF2FF;color:#3B4E8A}
     .np-practice{background:#F6F4EE;color:#6B5B36}
     .np-body{min-width:0}
     .np-title{display:block;font-size:15px;font-weight:680;line-height:1.5;color:var(--ink)}
@@ -112,10 +99,6 @@
       .nav a{font-size:13.5px}
       .nav .sep{padding:0 8px}
       .hero-in{padding:22px 18px 20px}
-      .brief{padding:12px 14px}
-      .brief-note{margin-left:0;flex-basis:100%}
-      .brief-list li{font-size:12.5px;gap:7px}
-      .brief-date{font-size:11px}
       .np-rel a{max-width:100%}
       .news-list > li{grid-template-columns:minmax(0,1fr);gap:6px;padding:14px 16px}
       .np-meta{flex-direction:row;align-items:center;gap:8px}
@@ -149,17 +132,13 @@
 </section>
 
 <main class="wrap">
-  <section class="brief" id="brief" aria-label="AI 速览" hidden>
-    <div class="brief-head"><span class="brief-tag">AI 速览</span><span class="brief-title">全球重点 · 3 地核心结论</span><span class="brief-note">按地区各取最新 1 条 · 点击直达原文<a class="brief-more" href="../weekly/">每周精选 →</a></span></div>
-    <ol class="brief-list" id="briefList"></ol>
-  </section>
   <div class="panel">
     <div class="filters" id="filters" role="tablist" aria-label="动态分类">
-      <button type="button" data-kind="all" class="on">全部</button>
-      <button type="button" data-kind="law">法规动态</button>
-      <button type="button" data-kind="standard">标准动态</button>
-      <button type="button" data-kind="accident">事故警示</button>
-      <button type="button" data-kind="practice">实务问答</button>
+      <button type="button" data-cat="all" class="on">全部</button>
+      <button type="button" data-cat="法规标准">法规标准</button>
+      <button type="button" data-cat="事故警示">事故警示</button>
+      <button type="button" data-cat="监管动态">监管动态</button>
+      <button type="button" data-cat="实务解读">实务解读</button>
       <button type="button" data-scope="intl">国际动态</button>
       <span class="stat" id="stat">—</span>
     </div>
@@ -174,8 +153,16 @@
 <script>
 (function(){
   var PER_PAGE = 8;
-  var KINDS = {law:'法规动态', standard:'标准动态', accident:'事故警示', practice:'实务问答'};
-  var items = [], sorted = [], kind = 'all', scope = 'all', page = 1, jumpTo = -1;
+  var CATS = ['法规标准','事故警示','监管动态','实务解读'];
+  var CAT_CLASS = {'法规标准':'law','事故警示':'accident','监管动态':'enforcement','实务解读':'practice'};
+  var CAT_ALIAS = {'法规动态':'法规标准','标准动态':'法规标准','实务问答':'实务解读'};
+  var items = [], sorted = [], cat = 'all', scope = 'all', page = 1, jumpTo = -1;
+  function catOf(n){
+    var c = CAT_ALIAS[n.category] || n.category || '';
+    if(CATS.indexOf(c) >= 0) return c;
+    return n.kind === 'accident' ? '事故警示' : (n.kind === 'practice' ? '实务解读' : '法规标准');
+  }
+  function catClass(c){ return CAT_CLASS[c] || 'law'; }
   function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
   function aiBlock(n){
     var pts = Array.isArray(n.keyPoints) ? n.keyPoints.filter(Boolean) : [];
@@ -205,7 +192,7 @@
   function similarity(a,b){
     var s = 0;
     if(a.region && a.region===b.region) s += 2;
-    if(a.kind && a.kind===b.kind) s += 1;
+    if(catOf(a)===catOf(b)) s += 1;
     var ta = terms(a.title+' '+(a.takeaway||'')+' '+(a.summary||''));
     var tb = terms(b.title+' '+(b.takeaway||'')+' '+(b.summary||''));
     var shared = 0;
@@ -229,36 +216,18 @@
     scored.sort(function(a,b){ return b.s-a.s || String(b.m.date||'').localeCompare(String(a.m.date||'')); });
     return scored.filter(function(x){ return x.s >= 2.4; }).slice(0,3);
   }
-  function renderBrief(){
-    var box = document.getElementById('brief');
-    var sorted = sortedItems(), top = [], regionCount = {}, used = {};
-    sorted.forEach(function(n){
-      var r = n.region || '其他';
-      if(!n.takeaway || (regionCount[r]||0) >= 1) return;
-      regionCount[r] = 1; top.push(n); used[n.url] = 1;
-    });
-    top = top.slice(0,3);
-    if(top.length < 3){
-      sorted.forEach(function(n){
-        if(top.length >= 3 || !n.takeaway || used[n.url]) return;
-        used[n.url] = 1; top.push(n);
-      });
-    }
-    if(!top.length){ box.hidden = true; return; }
-    box.hidden = false;
-    document.getElementById('briefList').innerHTML = top.map(function(n){
-      return '<li><span class="brief-region">'+esc(n.region||'其他')+'</span><a href="'+esc(n.url)+'" target="_blank" rel="noopener">'+esc(n.takeaway)+'</a><span class="brief-date">'+esc(n.date)+'</span></li>';
-    }).join('');
-  }
   function params(){
     var q = new URLSearchParams(location.search);
-    kind = KINDS[q.get('kind')] ? q.get('kind') : 'all';
+    var c = q.get('cat') || q.get('kind');
+    if(c==='law'||c==='standard') c='法规标准';
+    else if(c==='practice') c='实务解读';
+    cat = CATS.indexOf(c) >= 0 ? c : 'all';
     scope = q.get('scope') === 'intl' ? 'intl' : 'all';
     page = Math.max(1, parseInt(q.get('page'),10) || 1);
   }
   function syncURL(){
     var q = new URLSearchParams();
-    if(kind!=='all') q.set('kind',kind);
+    if(cat!=='all') q.set('cat',cat);
     if(scope!=='all') q.set('scope',scope);
     if(page>1) q.set('page',String(page));
     var s = q.toString();
@@ -267,7 +236,7 @@
   function filtered(){
     return sorted.map(function(n,i){ return {n:n, i:i}; }).filter(function(o){
       var n = o.n;
-      if(kind!=='all' && n.kind!==kind) return false;
+      if(cat!=='all' && catOf(n)!==cat) return false;
       if(scope==='intl' && (!n.region || n.region==='中国')) return false;
       return true;
     });
@@ -280,13 +249,13 @@
     if(!slice.length){ box.innerHTML = '<li class="empty">该分类暂无动态。</li>'; }
     else{
       box.innerHTML = slice.map(function(o){
-        var n = o.n, k = KINDS[n.kind] ? n.kind : 'law';
+        var n = o.n, c = catOf(n);
         var reg = (n.region && n.region!=='中国') ? '<span class="np-region">'+esc(n.region)+'</span>' : '';
         var rel = relatedList(sorted, o.i);
         var relHtml = rel.length ? '<div class="np-rel"><span class="np-rel-label">相关动态</span>'+
           rel.map(function(x){return '<a href="?jump='+x.j+'" title="'+esc(x.m.title)+'">'+esc(x.m.title)+'</a>';}).join('<span class="np-rel-sep">·</span>')+'</div>' : '';
         return '<li id="n'+o.i+'">'+
-          '<div class="np-meta"><time>'+esc(n.date)+'</time><span class="np-cat np-'+k+'">'+esc(n.category||KINDS[k])+'</span>'+reg+'</div>'+
+          '<div class="np-meta"><time>'+esc(n.date)+'</time><span class="np-cat np-'+catClass(c)+'">'+esc(c)+'</span>'+reg+'</div>'+
           '<div class="np-body">'+
             '<a class="np-title" href="'+esc(n.url)+'" target="_blank" rel="noopener">'+esc(n.title)+'</a>'+
             aiBlock(n)+
@@ -306,7 +275,7 @@
     pg.innerHTML = h;
     document.querySelectorAll('#filters button').forEach(function(b){
       if(b.dataset.scope) b.classList.toggle('on', b.dataset.scope===scope);
-      else b.classList.toggle('on', scope==='all' && b.dataset.kind===kind);
+      else b.classList.toggle('on', scope==='all' && b.dataset.cat===(cat==='all'?'all':cat));
     });
     syncURL();
     if(jumpTo>=0){
@@ -318,9 +287,9 @@
   }
   document.getElementById('filters').addEventListener('click',function(e){
     var sb = e.target.closest('button[data-scope]');
-    if(sb){ scope = sb.dataset.scope==='intl' && scope!=='intl' ? 'intl' : 'all'; kind = 'all'; page = 1; render(); return; }
-    var b = e.target.closest('button[data-kind]'); if(!b)return;
-    kind = b.dataset.kind; scope = 'all'; page = 1; render();
+    if(sb){ scope = sb.dataset.scope==='intl' && scope!=='intl' ? 'intl' : 'all'; cat = 'all'; page = 1; render(); return; }
+    var b = e.target.closest('button[data-cat]'); if(!b)return;
+    cat = b.dataset.cat; scope = 'all'; page = 1; render();
   });
   document.getElementById('pager').addEventListener('click',function(e){
     var b = e.target.closest('button[data-p]'); if(!b||b.disabled)return;
@@ -335,10 +304,9 @@
       sorted = sortedItems();
       var j = parseInt(new URLSearchParams(location.search).get('jump'),10);
       if(!isNaN(j) && j>=0 && j<sorted.length){
-        jumpTo = j; kind = 'all'; scope = 'all'; page = Math.floor(j/PER_PAGE)+1;
+        jumpTo = j; cat = 'all'; scope = 'all'; page = Math.floor(j/PER_PAGE)+1;
       }
       document.getElementById('updatedAt').textContent = (d&&d.updatedAt)||'—';
-      renderBrief();
       render();
     })
     .catch(function(){
