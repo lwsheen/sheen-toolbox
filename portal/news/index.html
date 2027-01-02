@@ -75,7 +75,6 @@
     .np-ai-list{display:block;width:100%;margin:0;padding-left:17px;font-size:12.5px;color:var(--text-secondary);line-height:1.7}
     .np-ai-list > li{display:list-item;margin:2px 0}
     .np-foot{margin-top:7px;display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--text-tertiary)}
-    .np-foot .ext{color:var(--brand-red)}
     .np-rel{margin-top:7px;padding-top:7px;border-top:1px dashed var(--border);font-size:11.5px;color:var(--text-tertiary);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 6px}
     .np-rel-label{font-weight:600;white-space:nowrap}
     .np-rel a{color:var(--text-secondary);max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
@@ -264,7 +263,7 @@
           '<div class="np-body">'+
             '<a class="np-title" href="'+esc(n.url)+'" target="_blank" rel="noopener">'+esc(n.title)+'</a>'+
             aiBlock(n)+
-            '<div class="np-foot"><span>'+esc(n.source||'')+'</span>'+rv+'<span class="ext">查看原文 ↗</span></div>'+
+            '<div class="np-foot"><span>'+esc(n.source||'')+'</span>'+rv+'</div>'+
             relHtml+
           '</div></li>';
       }).join('');
