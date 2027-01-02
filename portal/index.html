@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SHEEN 环境健康安全 · 法规标准、事故案例与 EHS 工具箱</title>
-  <meta name="description" content="依据国家标准与行业规范，提供 EHS 法规标准查询、事故案例分享与 67 款专业工具。303 条法规标准现行版本索引，含待生效与替代关系，每日同步。">
+  <title>SHEEN 环境健康安全 · 法规标准、事故调查报告与 EHS 工具箱</title>
+  <meta name="description" content="依据国家标准与行业规范，提供 EHS 法规标准查询、事故调查报告与 67 款专业工具。303 条法规标准现行版本索引，含即将实施与替代关系，每日同步。">
   <link rel="canonical" href="https://lwsheen.pages.dev/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="SHEEN 环境健康安全">
@@ -80,7 +80,10 @@
     .np-meta{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding-top:2px;min-width:0}
     .np-meta-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
     .np-meta time{font-size:11.5px;color:#8A93A2;font-variant-numeric:tabular-nums;white-space:nowrap}
-    .np-region-inline{font-size:11px;color:#8A93A2;white-space:nowrap}
+    .np-region-inline{display:inline-block;padding:1px 6px;border-radius:4px;background:#EEF2FF;color:#3B4E8A;font-size:10px;font-weight:600;white-space:nowrap}
+    .np-review{display:inline-block;padding:1px 6px;border-radius:4px;font-size:10px;font-weight:600;white-space:nowrap}
+    .np-review.pending{background:#FFF6E8;color:#9A6700}
+    .np-review.done{background:#ECFDF3;color:#166534}
     .np-cat{display:inline-block;padding:1px 8px;border-radius:999px;font-size:10.5px;font-weight:650;white-space:nowrap}
     .np-law{background:#EDF1F5;color:#475569}
     .np-accident{background:#FDECEE;color:#B42318}
@@ -171,7 +174,7 @@
     <nav class="nav" aria-label="主导航">
       <a href="/sheen-toolbox/portal/news/">合规动态</a><span class="sep" aria-hidden="true">|</span>
       <a href="/sheen-toolbox/portal/laws/">法规标准</a><span class="sep" aria-hidden="true">|</span>
-      <a href="/sheen-toolbox/portal/accidents/">事故案例</a><span class="sep" aria-hidden="true">|</span>
+      <a href="/sheen-toolbox/portal/accidents/">事故调查报告</a><span class="sep" aria-hidden="true">|</span>
       <a href="/sheen-toolbox/portal/videos/">培训视频</a><span class="sep" aria-hidden="true">|</span><a href="/sheen-toolbox/">工具箱</a><span class="sep" aria-hidden="true">|</span>
       <a href="/sheen-toolbox/portal/about/">关于</a>
     </nav>
@@ -191,9 +194,9 @@
     <div class="mast-side">
       <div class="ms-grid">
         <a class="ms-cell" href="/sheen-toolbox/portal/laws/"><span class="ms-num" id="stLaws">303</span><span class="ms-label">条法规标准</span></a>
-        <a class="ms-cell" href="/sheen-toolbox/portal/accidents/"><span class="ms-num" id="stAcc">16</span><span class="ms-label">份事故案例</span></a>
+        <a class="ms-cell" href="/sheen-toolbox/portal/accidents/"><span class="ms-num" id="stAcc">16</span><span class="ms-label">份事故调查报告</span></a>
         <a class="ms-cell" href="/sheen-toolbox/"><span class="ms-num" id="stTools">67</span><span class="ms-label">款在线工具</span></a>
-        <a class="ms-cell is-accent" href="/sheen-toolbox/portal/laws/?st=%E5%8D%B3%E5%B0%86%E5%AE%9E%E6%96%BD"><span class="ms-num" id="stSoonN">6</span><span class="ms-label">项待生效</span></a>
+        <a class="ms-cell is-accent" href="/sheen-toolbox/portal/laws/?st=%E5%8D%B3%E5%B0%86%E5%AE%9E%E6%96%BD"><span class="ms-num" id="stSoonN">6</span><span class="ms-label">项即将实施</span></a>
       </div>
       <div class="ms-sync">数据更新至 <span id="stSync">2027-01-02</span></div>
     </div>
@@ -212,7 +215,7 @@
       <li><div class="np-meta"><div class="np-meta-row"><time>2027-01-01</time><span class="np-region-inline">· 英国</span></div><div class="np-meta-row"><span class="np-cat np-law">法规标准</span></div></div><div class="np-body"><a class="np-title" href="https://www.gov.uk/government/news/historic-day-in-fight-against-harms-of-smoking" target="_blank" rel="noopener" title="英国《烟草与电子烟法案》世代禁烟销售条款生效">英国《烟草与电子烟法案》世代禁烟销售条款生效<span class="np-ext" aria-hidden="true">↗</span></a><p class="np-sum">英国禁止向2009年及以后出生者售烟，成年人代购亦属违法</p></div></li>
       <li><div class="np-meta"><div class="np-meta-row"><time>2027-01-01</time></div><div class="np-meta-row"><span class="np-cat np-enforcement">监管动态</span></div></div><div class="np-body"><a class="np-title" href="https://www.mem.gov.cn/xw/yjglbgzdt/202701/t20270101_744602.shtml" target="_blank" rel="noopener" title="国务院安委办等三部门调度元旦假期安全防范工作">国务院安委办等三部门调度元旦假期安全防范工作<span class="np-ext" aria-hidden="true">↗</span></a><p class="np-sum">多部门联合部署重点行业排查整治与人群密集场所管控</p></div></li>
       </ul>
-      <div class="news-foot"><span>AI 汇总，仅作线索；法规与事故以官方原文为准。</span><span>共 <span id="newsTotal">39</span> 条</span></div>
+      <div class="news-foot"><span>AI 汇总并逐条标注辖区与复核状态，仅作线索；法规与事故以官方原文为准。</span><span>共 <span id="newsTotal">39</span> 条</span></div>
     </section>
 
     <section class="home-panel wx-panel" aria-labelledby="wxTitle">
@@ -255,11 +258,13 @@
   function newsHTML(list){
     return list.map(function(n){
       var attrs=/^https?:\/\//i.test(n.url||'')?' target="_blank" rel="noopener"':'';
-      var reg=(n.region && n.region!=='中国')?'<span class="np-region-inline">· '+esc(n.region)+'</span>':'';
+      var reg='<span class="np-region-inline">'+esc(n.region||'中国')+'</span>';
+      var ok=n.reviewed===true;
+      var rv='<span class="np-review '+(ok?'done':'pending')+'" title="'+(ok?'已人工复核':'AI 整理 · 待人工复核')+'">'+(ok?'已复核':'待复核')+'</span>';
       var c=newsCat(n), href=esc(n.url||'');
       return '<li>'+
         '<div class="np-meta"><div class="np-meta-row"><time>'+esc(n.date||'')+'</time>'+reg+'</div>'+
-        '<div class="np-meta-row"><span class="np-cat np-'+newsClass(c)+'">'+esc(c)+'</span></div></div>'+
+        '<div class="np-meta-row"><span class="np-cat np-'+newsClass(c)+'">'+esc(c)+'</span>'+rv+'</div></div>'+
         '<div class="np-body"><a class="np-title" href="'+href+'"'+attrs+' title="'+esc(n.title||'')+'">'+esc(n.title||'')+'<span class="np-ext" aria-hidden="true">↗</span></a>'+
         '<p class="np-sum">'+esc(n.takeaway||n.summary||'')+'</p></div></li>';
     }).join('');
